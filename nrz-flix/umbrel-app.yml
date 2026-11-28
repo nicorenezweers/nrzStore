@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-flix
 category: "media"
 name: "nrzFlix"
-version: "1.1.1"
+version: "1.1.2"
 tagline: "Jellyfin mit nrzUI - eingebaut, aktualisiert sich selbst, neue Oberflaeche auf allen Geraeten"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-flix/icon.png"
 port: 8590
