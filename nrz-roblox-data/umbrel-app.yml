@@ -2,9 +2,9 @@ manifestVersion: 1
 id: nrz-roblox-data
 category: gaming
 name: nrzRobloxData
-version: "1.0.1"
+version: "1.0.2"
 tagline: "Roblox-Statistiken aus Rolimons, RoMonitor und op.gg mit Einnahmen-Schaetzung"
-icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-roblox-data/icon.png
+icon: http://100.78.107.162:8390/nicorenezweers/nrzPrivatStore/raw/branch/main/nrz-roblox-data/icon.png
 port: 8780
 path: ""
 description: >-
@@ -42,11 +42,11 @@ description: >-
   Die Daten werden serverseitig geladen und 5 bis 60 Minuten zwischengespeichert;
   die App braucht Internetzugang.
 releaseNotes: >-
-  Sicherheits-Updates: quinn-proto, rustls, h2, url, cookie (nrzSecurity)
+  nrzRobloxData 1.0.1: Sicherheits-Updates (quinn-proto, rustls, h2, url, cookie)
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzRobloxData
 submitter: nrz
-submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+submission: http://100.78.107.162:8390/nicorenezweers/nrzPrivatStore
 repo: http://100.78.107.162:8390/nicorenezweers/nrzRobloxData
 support: http://100.78.107.162:8390/nicorenezweers/nrzRobloxData/issues
 dependencies:
