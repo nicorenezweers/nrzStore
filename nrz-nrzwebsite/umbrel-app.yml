@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-nrzwebsite
 category: "social"
 name: "nrzWebsite"
-version: "1.7.14"
+version: "1.7.15"
 tagline: "Persönliche Website, Inhalt nur aus Markdown"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzwebsite/icon.png"
 port: 8440
