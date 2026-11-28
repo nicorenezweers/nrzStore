@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-gamehost
 category: gaming
 name: "nrzGameHost"
-version: "1.2.0"
+version: "1.2.1"
 tagline: "Browser-Spiele selbst hosten - HTML5, WebAssembly, WebGPU, im Host-Modus"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-gamehost/icon.png"
 port: 8600
@@ -77,9 +77,9 @@ description: >-
   Einstellungen; Spiele aus den Umbrel-Dateien importierst du unter "Spiel hinzufuegen".
   Bitte nur Spiele hinzufuegen, die du verwenden darfst.
 releaseNotes: >-
-  Grand-V-Launcher eingebaut: selbst bereitgestelltes Grand-V-Paket wird erkannt und auf
-  Port 8604 (HTTPS) bzw. 8603 ausgeliefert, mit Spielstaenden, Batch-Daten, Protokoll
-  und Mehrspieler-Relay. Spieldaten sind nicht enthalten.
+  Grand-V-Launcher: selbst bereitgestelltes Grand-V-Paket wird erkannt und auf
+  Port 8604 (HTTPS) bzw. 8603 ausgeliefert, mit Spielstaenden, Batch-Daten,
+  Protokoll und Mehrspieler-Relay. Spieldaten sind nicht enthalten.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzGameHost-umbrel
 submitter: nrz
