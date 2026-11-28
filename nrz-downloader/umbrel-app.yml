@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-downloader
 category: "files"
 name: "nrzDownloader"
-version: "1.1.1"
+version: "1.1.2"
 tagline: "Schneller Download-Manager fuer den Server - mit allen JDownloader-Plugins"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-downloader/icon.png"
 port: 8610
