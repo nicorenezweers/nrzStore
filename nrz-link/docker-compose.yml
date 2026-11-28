@@ -1,0 +1,56 @@
+services:
+  # Injected by umbrelOS. nrzLink hat eine eigene Admin-Anmeldung; die Kurzlinks
+  # müssen ohne umbrelOS-Login weiterleiten. settings.yml schaltet die Anmeldung ab.
+  app_proxy:
+    environment:
+      APP_HOST: nrz-link_web_1
+      APP_PORT: 8730
+    container_name: nrz-link_app_proxy_1
+
+  web:
+    # Gepinntes Debian (Multi-Arch-Manifest). nrzLink ist kein eigenes Image: hooks/pre-start
+    # lädt das Programm für die Architektur dieses Geräts aus dem nrzLink-Repo
+    # (Zweig umbrel, Tag umbrel-<version>) nach ${APP_DATA_DIR}/app.
+    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    container_name: nrz-link_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    working_dir: /app
+    command: ["/app/nrzlink"]
+    stop_grace_period: 10s
+    ports:
+      # admin.link.zweers.ch zeigt auf diesen Host-Port. Der öffentliche Port 8730
+      # ist der App-Proxy (link.zweers.ch), nicht noch einmal hier veröffentlicht.
+      - "8731:8731"
+    environment:
+      - TZ=Europe/Zurich
+      - NRZLINK_PUBLIC_ADDR=0.0.0.0:8730
+      - NRZLINK_ADMIN_ADDR=0.0.0.0:8731
+      - NRZLINK_PUBLIC_URL=https://link.zweers.ch
+      - NRZLINK_DATA=/data
+      - NRZLINK_ADMIN_USER=admin
+      - NRZLINK_ADMIN_PASSWORD=${APP_PASSWORD}
+      - NRZLINK_COOKIE_SECURE=1
+      - APP_VERSION=${APP_VERSION}
+    volumes:
+      - ${APP_DATA_DIR}/app:/app:ro
+      - ${APP_DATA_DIR}/data:/data
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/nrzlink", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

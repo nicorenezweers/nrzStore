@@ -1,0 +1,66 @@
+manifestVersion: 1
+id: nrz-atlas
+category: networking
+name: nrzAtlas
+version: "0.1.2"
+tagline: "Live-Weltkarte aus oeffentlichen Daten: Fluege, Schiffe, Kameras, Erdbeben, Feuer, News"
+icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-atlas/icon.png
+port: 8640
+path: ""
+description: >-
+  nrzAtlas ist eine Live-Weltkarte, gebaut nur aus oeffentlichen Daten -
+  komplett in Rust (Dioxus fullstack, nrzUI, eigene Karten-Engine ohne
+  JavaScript-Bibliothek).
+
+
+  ## Ebenen
+
+
+  - **Fluege (ADS-B)** von adsb.lol ab Zoomstufe 5, Militaer- und
+  Notfall-Flugzeuge (Squawk 7500/7600/7700) immer sichtbar.
+
+
+  - **Schiffe (AIS)** von Fintraffic Digitraffic (Ostsee); weltweit mit einem
+  kostenlosen aisstream.io-Schluessel (`AISSTREAM_API_KEY`).
+
+
+  - **Live-Kameras** (ca. 4.250) aus Finnland und Kalifornien, mit Videowall
+  fuer bis zu 16 Kameras.
+
+
+  - **Ereignisse**: USGS-Erdbeben, NASA-EONET-Waldbraende, -Vulkane und
+  -Stuerme mit Zugbahnen, GDACS-Katastrophenwarnungen, GDELT-News,
+  Konvergenz-Zonen, ISS.
+
+
+  - **Infrastruktur**: Flughaefen, Kraftwerke, Atomkraftwerke,
+  Unterseekabel.
+
+
+  - **Sanktionen**: Schiffe und Flugzeuge auf der OFAC-Liste werden markiert.
+
+
+  ## Bedienung
+
+
+  Objekt anklicken oeffnet eine Karte mit Details und Objekten in der Naehe,
+  ein Klick auf die leere Karte zeigt eine Laenderkarte (Weltbank-Kennzahlen,
+  Instabilitaets-Index). Suche, Verfolgen von Fluegen/Schiffen, vier
+  Kartenstile und teilbare Links (`#lat,lon,zoom`).
+
+
+  Die App speichert nichts auf dem Geraet; alle Daten kommen live aus den
+  oeffentlichen Quellen und werden nur im Speicher zwischengespeichert.
+releaseNotes: >-
+  Sicherheits-Updates: cookie 0.18.3, url 2.5.9
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/nrzAtlas
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/nrzAtlas
+support: http://100.78.107.162:8390/nicorenezweers/nrzAtlas/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []

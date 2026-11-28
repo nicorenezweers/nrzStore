@@ -1,0 +1,5 @@
+dependencies: {}
+autoStart: true
+# Der App-Knopf (Port 8440) liegt hinter dem Umbrel-Login.
+# Port 8441 ist die öffentliche Seite.
+appProxyAuthEnabled: true

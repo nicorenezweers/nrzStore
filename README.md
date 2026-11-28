@@ -1,14 +1,14 @@
 # nrzStore
 
-**English** — Public app store for umbrelOS with the open-source nrz apps. Add this repository's
+**English** — App store for umbrelOS with every nrz app. Add this repository's
 URL under *App Store → Community App Stores* in umbrelOS.
 
-**Deutsch** — Öffentlicher App-Store für umbrelOS mit den Open-Source-nrz-Apps. Die URL dieses
+**Deutsch** — App-Store für umbrelOS mit allen nrz-Apps. Die URL dieses
 Repos in umbrelOS unter *App Store → Community App Stores* hinzufügen.
 
-**Español** — Tienda de aplicaciones pública para umbrelOS con las apps nrz de código abierto.
+**Español** — Tienda de aplicaciones para umbrelOS con todas las apps nrz.
 
-Most apps download their program from nrzGit and depend on `nrz-git` (from nrzPrivatStore).
+Most apps download their program from nrzGit and depend on `nrz-git` (also in this store). The former nrzPrivatStore is merged into this store – remove it from umbrelOS if you added it.
 
 | App | Source (git.zweers.ch, mirrored to GitHub) |
 |-----|--------|
@@ -32,3 +32,25 @@ Most apps download their program from nrzGit and depend on `nrz-git` (from nrzPr
 | nrzLearn (`nrz-rust-learn`) | https://git.zweers.ch/nicorenezweers/nrzLearn |
 | nrzTube (`nrz-tube`) | https://git.zweers.ch/nicorenezweers/nrzTube |
 | nrzVPS (`nrz-vps`) | https://git.zweers.ch/nicorenezweers/nrzVPS |
+| nrzAtlas (`nrz-atlas`) | https://git.zweers.ch/nicorenezweers/nrzAtlas |
+| nrzBench (`nrz-bench`) | https://git.zweers.ch/nicorenezweers/nrzBench |
+| nrzBook (`nrz-book`) | https://git.zweers.ch/nicorenezweers/nrzBook |
+| nrzBudget (`nrz-budget`) | https://github.com/nicorenezweers/nrzBudget |
+| Bunker (`nrz-bunker-social`) | https://git.zweers.ch/nicorenezweers/Bunker |
+| nrzBunker (`nrz-bunker`) | https://git.zweers.ch/nicorenezweers/nrzBunker |
+| nrzBusiness (`nrz-business`) | https://git.zweers.ch/nicorenezweers/nrzBusiness |
+| nrzDownloader (`nrz-downloader`) | https://git.zweers.ch/nicorenezweers/nrzDownloader |
+| nrzFlix (`nrz-flix`) | https://git.zweers.ch/nicorenezweers/nrzFlix |
+| nrzGameHost (`nrz-gamehost`) | https://git.zweers.ch/nicorenezweers/nrzGameHost-umbrel |
+| nrzGames (`nrz-games`) | https://git.zweers.ch/nicorenezweers/nrzGames |
+| nrzGit (`nrz-git`) | https://git.zweers.ch/nicorenezweers/nrzGit |
+| nrzLink (`nrz-link`) | https://git.zweers.ch/nicorenezweers/nrzLink |
+| MAZ-Studio (`nrz-maz-studio`) | https://git.zweers.ch/MikeAdam/MAZ-Studio |
+| nrzMedia (`nrz-media`) | https://git.zweers.ch/nicorenezweers/nrzMedia |
+| nrzNotes (`nrz-notes`) | https://github.com/nicorenezweers/nrzNotes |
+| nrzWebsite (`nrz-nrzwebsite`) | https://git.zweers.ch/nicorenezweers/nrzWebsite |
+| nrzRobloxData (`nrz-roblox-data`) | https://git.zweers.ch/nicorenezweers/nrzRobloxData |
+| nrzSecurity (`nrz-security`) | https://git.zweers.ch/nicorenezweers/nrzSecurity |
+| nrzSimulation (`nrz-simulation`) | https://git.zweers.ch/nicorenezweers/nrzSimulation |
+| nrzStammbaum (`nrz-stammbaum`) | https://git.zweers.ch/nicorenezweers/nrzStammbaum |
+| nrzStream (`nrz-stream`) | https://git.zweers.ch/nicorenezweers/nrzStream |

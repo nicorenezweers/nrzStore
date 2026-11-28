@@ -1,0 +1,66 @@
+version: "3.8"
+
+services:
+  # Injected by umbrelOS. Privater Port 8620 (Admin-Oberflaeche, Deploy-API) liegt hinter der
+  # umbrelOS-Anmeldung. Ausgenommen sind der MCP-Server (/mcp, Bearer-Token aus nrzGames) und die
+  # Push-Webhooks (/hooks/deploy/<slug>, HMAC-Signatur oder Token je Spiel).
+  app_proxy:
+    environment:
+      APP_HOST: nrz-games_web_1
+      APP_PORT: 8620
+      PROXY_AUTH_WHITELIST: "/mcp,/hooks/*"
+    container_name: nrz-games_app_proxy_1
+
+  web:
+    # Gepinntes buildpack-deps:bookworm-scm (Debian + git + curl + CA-Zertifikate, Multi-Arch).
+    # nrzGames ist kein eigenes Image: hooks/pre-start laedt Server und Oberflaeche fuer die
+    # Architektur dieses Geraets aus dem nrzGames-Repo auf nrzGit (Zweig umbrel) nach
+    # ${APP_DATA_DIR}/app - ohne Registry-Login. git klont die Spiele-Repos.
+    image: buildpack-deps:bookworm-scm@sha256:b5e40d97255739ddf46ddaace0cc99d3b18ed1cf593aa764deb89aac1e10be49
+    container_name: nrz-games_web_1
+    restart: unless-stopped
+    init: true
+    # Laeuft als root (kein user:): nrzGames spricht mit Docker des Hosts, baut die Images der Spiele
+    # und startet deren Container im Netzwerk "nrzgames".
+    working_dir: /app
+    command: ["/app/nrzgames"]
+    stop_grace_period: 15s
+    ports:
+      # Oeffentlicher Port: Spieleportal + Spiele unter /<slug>/ (Ziel des NetBird-Proxys fuer
+      # games.zweers.ch). Ohne Admin-API und ohne MCP.
+      - "8621:8621/tcp"
+    extra_hosts:
+      # Spiele-Repos auf nrzGit sind so als http://host.docker.internal:8390/... erreichbar.
+      - "host.docker.internal:host-gateway"
+    environment:
+      - TZ=Europe/Zurich
+      - IP=0.0.0.0
+      - PUBLIC_PORT=8621
+      - PRIVATE_PORT=8620
+      - DATA_DIR=/data
+      - WEB_DIR=/app/public
+      - PUBLIC_BASE_URL=https://games.zweers.ch
+      - NRZGAMES_NET_MODE=network
+      - NRZGAMES_NETWORK=nrzgames
+      - NRZGAMES_SELF_CONTAINER=nrz-games_web_1
+      - RUST_LOG=info,hyper=warn,bollard=warn
+      # Erzwingt pro Release einen frischen Container.
+      - APP_VERSION=${APP_VERSION}
+    volumes:
+      - ${APP_DATA_DIR}/app:/app:ro
+      # SQLite (Spiele, Deployments, Einstellungen, API-Token), statische Spiele, Vorschaubilder.
+      - ${APP_DATA_DIR}/data:/data
+      # Docker des Hosts: Images bauen, Spiele-Container starten/stoppen. Volle Rechte auf dem
+      # Geraet - nur vertrauenswuerdige Repos deployen.
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "/app/nrzgames", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

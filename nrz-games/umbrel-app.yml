@@ -1,0 +1,73 @@
+manifestVersion: 1
+id: nrz-games
+category: gaming
+name: nrzGames
+version: "1.1.0"
+tagline: "Eigenes Spieleportal wie CrazyGames - Spiele per Git und Docker deployen, mit MCP"
+icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-games/icon.png
+port: 8620
+path: ""
+description: >-
+  nrzGames ist dein eigenes Browser-Spieleportal - komplett in Rust (axum +
+  Dioxus/WASM mit nrzUI). Spiele kommen aus Git-Repositories, werden mit
+  Docker gebaut und sind danach unter <deine Adresse>/<slug> spielbar.
+
+
+  ## Zwei Ports
+
+
+  - **8621 (oeffentlich)** - das Portal: Startseite mit Featured-Spielen,
+  Karussells je Kategorie, Suche, Spielseiten mit Vollbild, Bewertung und
+  aehnlichen Spielen. Die Spiele selbst laufen unter /<slug>/. Ziel fuer den
+  NetBird-Proxy von games.zweers.ch.
+
+
+  - **8620 (privat, hinter der umbrelOS-Anmeldung)** - Admin: Spiele anlegen,
+  Repo pruefen, deployen, Build-Logs live, Rollback, Start/Stopp,
+  Container-Logs, Webhooks und Einstellungen.
+
+
+  ## Deployen
+
+
+  - **Docker**: Repo mit Dockerfile - nrzGames baut das Image, startet den
+  Container im Netzwerk "nrzgames" und leitet /<slug>/ intern dorthin weiter
+  (inkl. WebSockets).
+
+
+  - **Static**: Repo mit index.html - nrzGames liefert die Dateien selbst aus.
+
+
+  - Updates ohne Ausfall: der alte Container laeuft, bis der neue gesund ist.
+  Push-Webhook (nrzGit/Gitea/GitHub) deployt automatisch.
+
+
+  - Optionale Datei nrzgames.json im Repo fuellt Titel, Beschreibung,
+  Kategorie, Port usw.
+
+
+  ## MCP
+
+
+  Der MCP-Server unter http://<geraet>:8620/mcp (Header
+  Authorization: Bearer <Token aus Admin -> Einstellungen>) kann Spiele
+  pruefen, anlegen, deployen, auf das Ergebnis warten, Logs lesen,
+  zurueckrollen und verwalten.
+
+
+  Hinweis: nrzGames braucht Zugriff auf Docker des Geraets
+  (/var/run/docker.sock). Nur vertrauenswuerdige Repos deployen.
+releaseNotes: >-
+  nrzGames 1.1.0: Sicherheits-Updates der Abhaengigkeiten (SQLite/rusqlite
+  0.41, cookie 0.18.3)
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/nrzGames
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/nrzGames
+support: http://100.78.107.162:8390/nicorenezweers/nrzGames/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []

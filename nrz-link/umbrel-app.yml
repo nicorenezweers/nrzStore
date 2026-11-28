@@ -1,0 +1,50 @@
+manifestVersion: 1
+id: nrz-link
+category: "networking"
+name: "nrzLink"
+version: "1.0.0"
+tagline: "Kurzlinks für link.zweers.ch, Admin auf admin.link.zweers.ch"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-link/icon.png"
+port: 8730
+path: ""
+description: >-
+  nrzLink macht aus langen Adressen kurze Links auf link.zweers.ch. Die
+  Verwaltung liegt auf einem zweiten Port, damit ein Reverse Proxy
+  admin.link.zweers.ch getrennt davor schalten kann.
+
+
+  ## Was die App kann
+
+
+  - **Weiterleitung** auf Port 8730: link.zweers.ch/kurzname springt auf die
+  Zieladresse und zählt den Aufruf.
+
+
+  - **Admin** auf Port 8731: Link anlegen, Kurzname oder Titel setzen,
+  kopieren, abschalten, Ablaufdatum, löschen, letzte Aufrufe sehen.
+
+
+  - **API** auf dem Admin-Port: POST /api/v1/links mit dem Token aus der
+  Oberfläche.
+
+
+  ## Erste Schritte
+
+
+  Benutzer `admin`, Passwort ist das von umbrelOS angezeigte App-Passwort. Im
+  Proxy zeigt link.zweers.ch auf Port 8730 und admin.link.zweers.ch auf Port
+  8731. Die öffentliche Adresse der Kurzlinks ist https://link.zweers.ch.
+releaseNotes: >-
+  Erste Version: Kurzlinks auf link.zweers.ch (Port 8730) und Admin auf
+  admin.link.zweers.ch (Port 8731).
+developer: "nrz"
+website: "http://100.78.107.162:8390/nicorenezweers/nrzLink"
+submitter: "nrz"
+submission: "http://100.78.107.162:8390/nicorenezweers/nrzStore"
+repo: "http://100.78.107.162:8390/nicorenezweers/nrzLink"
+support: "http://100.78.107.162:8390/nicorenezweers/nrzLink/issues"
+dependencies:
+  - nrz-git
+defaultUsername: "admin"
+defaultPassword: ""
+gallery: []

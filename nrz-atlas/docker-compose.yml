@@ -1,0 +1,49 @@
+services:
+  # Injected by umbrelOS. Die Oberflaeche bleibt hinter der umbrelOS-Anmeldung.
+  app_proxy:
+    environment:
+      APP_HOST: nrz-atlas_web_1
+      APP_PORT: 8640
+    container_name: nrz-atlas_app_proxy_1
+
+  web:
+    # Gepinntes Debian (Multi-Arch-Manifest). nrzAtlas ist kein eigenes Image: hooks/pre-start
+    # laedt Server und Oberflaeche fuer die Architektur dieses Geraets aus dem nrzAtlas-Repo
+    # (Zweig umbrel) nach ${APP_DATA_DIR}/app - ohne Registry-Login.
+    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    container_name: nrz-atlas_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    working_dir: /app
+    command: ["/app/nrzatlas"]
+    stop_grace_period: 10s
+    environment:
+      - TZ=Europe/Zurich
+      - IP=0.0.0.0
+      - PORT=8640
+      # Optional: weltweite AIS-Schiffsdaten mit kostenlosem Schluessel von aisstream.io.
+      - AISSTREAM_API_KEY=${NRZATLAS_AISSTREAM_API_KEY:-}
+      # Erzwingt pro Release einen frischen Container.
+      - APP_VERSION=${APP_VERSION}
+    volumes:
+      # Programm und Oberflaeche (pre-start); nrzAtlas speichert keine Daten, nur Zwischenspeicher im RAM.
+      - ${APP_DATA_DIR}/app:/app:ro
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/nrzatlas", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

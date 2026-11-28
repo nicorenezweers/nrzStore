@@ -1,0 +1,56 @@
+manifestVersion: 1
+id: nrz-roblox-data
+category: gaming
+name: nrzRobloxData
+version: "1.0.1"
+tagline: "Roblox-Statistiken aus Rolimons, RoMonitor und op.gg mit Einnahmen-Schaetzung"
+icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-roblox-data/icon.png
+port: 8780
+path: ""
+description: >-
+  nrzRobloxData sammelt Roblox-Statistiken aus mehreren Quellen und schaetzt,
+  wie viel ein Spiel verdient - komplett in Rust (Dioxus fullstack, nrzUI).
+
+
+  ## Quellen
+
+
+  - **Rolimons** - komplette Spieleliste (rund 8000 Spiele) und alle Limiteds
+  mit Value, RAP, Nachfrage und Trend.
+
+
+  - **RoMonitor Stats** - Top-Experiences, Top-Entwickler, durchschnittliche
+  und hoechste Spielerzahl der letzten 14 Tage, Session-Laenge, DevEx-Kurs und
+  Wechselkurse.
+
+
+  - **op.gg** - Ranglisten "Meistgespielt" und "Im Trend" sowie Spieldetails.
+
+
+  - **Roblox-API** - Game Passes mit Preisen.
+
+
+  ## Einnahmen-Schaetzung
+
+
+  Taegliche Spieler = durchschnittlich gleichzeitige Spieler x 1440 /
+  Session-Minuten. Robux pro Tag = taegliche Spieler x Robux pro Spieler
+  (drei Szenarien, anpassbar). Umrechnung zum aktuellen DevEx-Kurs in USD,
+  EUR und CHF. Es sind Schaetzungen, keine offiziellen Zahlen.
+
+
+  Die Daten werden serverseitig geladen und 5 bis 60 Minuten zwischengespeichert;
+  die App braucht Internetzugang.
+releaseNotes: >-
+  Sicherheits-Updates: quinn-proto, rustls, h2, url, cookie (nrzSecurity)
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/nrzRobloxData
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/nrzRobloxData
+support: http://100.78.107.162:8390/nicorenezweers/nrzRobloxData/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []
