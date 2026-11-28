@@ -2,9 +2,9 @@ manifestVersion: 1
 id: nrz-security
 category: developer
 name: nrzSecurity
-version: "1.2.0"
+version: "1.2.1"
 tagline: "Welche Pakete in welchen Projekten stecken, welche CVEs sie betreffen und was zu tun ist - plus Rust-News"
-icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-security/icon.png
+icon: http://100.78.107.162:8390/nicorenezweers/nrzPrivatStore/raw/branch/main/nrz-security/icon.png
 port: 8660
 path: ""
 description: >-
@@ -67,11 +67,14 @@ description: >-
   angegebenen Benutzers) und optional einen GitHub-Token fuer die GitHub
   Advisory Database. Der erste Scan startet kurz nach dem Start von selbst.
 releaseNotes: >-
-  Sicherheits-Updates: sqlx 0.9.1 (ohne rsa 0.9), libsqlite3-sys 0.40
+  Erste Version: Projekte aus nrzGit, Ordnern und eingefuegten Lockfiles,
+  zehn Lockfile-Formate, Schwachstellen aus OSV, GitHub, RustSec und
+  OSV-Export mit NVD-, KEV- und EPSS-Einstufung, konkrete Empfehlungen mit
+  Befehlen, Paketuebersicht, News-Feed und Webhook-Benachrichtigung.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzSecurity
 submitter: nrz
-submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+submission: http://100.78.107.162:8390/nicorenezweers/nrzPrivatStore
 repo: http://100.78.107.162:8390/nicorenezweers/nrzSecurity
 support: http://100.78.107.162:8390/nicorenezweers/nrzSecurity/issues
 dependencies:
