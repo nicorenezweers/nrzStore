@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-bench
 category: developer
 name: nrzBench
-version: "1.3.0"
+version: "1.3.1"
 tagline: "Benchmarks, Spiele-FPS, PC-Builder und KI-Redaktion: KI, Grafikkarten, CPUs, Programmiersprachen"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-bench/icon.png
 port: 8550
@@ -92,14 +92,16 @@ description: >-
   schreiben oder als NRZBENCH_SITE_URL setzen. Aufrufe ueber http leitet die
   App dauerhaft auf https um.
 releaseNotes: >-
-  1.3.0: Technische SEO. Alle Adressen (Canonical, hreflang, Open Graph,
-  robots.txt, Sitemaps) fest mit https, http wird dauerhaft auf https
-  umgeleitet, HSTS. Sitemaps je Sprache und Thema ohne Doppelte, lastmod mit
-  echtem Aenderungsdatum. Titel hoechstens 60 und Beschreibungen hoechstens
-  155 Zeichen, Startseite neu getextet. Strukturierte Daten: WebSite,
-  Organization, Brotkrumen auf jeder Seite, Product fuer Hardware. Vergleiche
-  in anderer Reihenfolge leiten um, nur ausgewaehlte Paare werden indexiert.
-  favicon.ico, Apple-Touch-Icon und Web-App-Manifest.
+  1.13.0: Neuer Bereich Programmiersprachen (Geschwindigkeit und
+  Speichereffizienz aus Benchmarks Game und Programming Language Benchmarks,
+  Beliebtheit laut TIOBE Index). KI-Redaktion mit mehreren Reportern (Name,
+  Themen, Takt, Budget im Admin), die die Spitze der Ranglisten beobachten und
+  nur bei Aenderungen schreiben; Anbieter OpenRouter, OpenAI, xAI, Anthropic,
+  Claude Code und Codex; interne Datenabfrage. PC-Builder neu: Arbeitsspeicher
+  und Laufwerk nur nach Groesse, Mainboard/Netzteil/Gehaeuse als Hinweis,
+  ganzer Preis mit Schaetzungen, Budgets bis 40 000. Seiten fuer jede
+  PC-Kombination und jedes Spiel, Vorschaubilder fuer alle Seiten,
+  Seiten-Index im Admin. Daten exklusiv: keine oeffentliche API mehr.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzBench
 submitter: nrz
