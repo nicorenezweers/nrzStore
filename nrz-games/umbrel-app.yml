@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-games
 category: gaming
 name: nrzGames
-version: "1.1.0"
+version: "1.1.1"
 tagline: "Eigenes Spieleportal wie CrazyGames - Spiele per Git und Docker deployen, mit MCP"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-games/icon.png
 port: 8620
@@ -58,8 +58,7 @@ description: >-
   Hinweis: nrzGames braucht Zugriff auf Docker des Geraets
   (/var/run/docker.sock). Nur vertrauenswuerdige Repos deployen.
 releaseNotes: >-
-  nrzGames 1.1.0: Sicherheits-Updates der Abhaengigkeiten (SQLite/rusqlite
-  0.41, cookie 0.18.3)
+  nrzGames 1.1.0: Sicherheits-Updates der Abhaengigkeiten (SQLite/rusqlite 0.41, cookie 0.18.3)
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzGames
 submitter: nrz
