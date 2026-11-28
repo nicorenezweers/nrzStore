@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-link
 category: "networking"
 name: "nrzLink"
-version: "1.0.0"
+version: "1.0.1"
 tagline: "Kurzlinks für link.zweers.ch, Admin auf admin.link.zweers.ch"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-link/icon.png"
 port: 8730
@@ -35,8 +35,8 @@ description: >-
   Proxy zeigt link.zweers.ch auf Port 8730 und admin.link.zweers.ch auf Port
   8731. Die öffentliche Adresse der Kurzlinks ist https://link.zweers.ch.
 releaseNotes: >-
-  Erste Version: Kurzlinks auf link.zweers.ch (Port 8730) und Admin auf
-  admin.link.zweers.ch (Port 8731).
+  Erste Version: Kurzlinks auf link.zweers.ch und Admin auf einem zweiten
+  Port.
 developer: "nrz"
 website: "http://100.78.107.162:8390/nicorenezweers/nrzLink"
 submitter: "nrz"
