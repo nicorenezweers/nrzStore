@@ -2,15 +2,15 @@ manifestVersion: 1
 id: nrz-gta
 category: gaming
 name: "nrzGTA"
-version: "1.0.1"
+version: "1.0.2"
 tagline: "Dein GTA V im Browser, mit Spielstaenden und Lobbys"
 icon: "https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-gta/icon.png"
 port: 8670
 path: ""
 description: >-
   nrzGTA stellt genau ein Spiel bereit: dein eigenes, lizenziertes GTA V als
-  Browser-Version (Grand-V-Paket). Die Spieldaten stecken im Image -
-  installieren, Spielen druecken, fertig.
+  Browser-Version (Grand-V-Paket). Die Installation holt nur das Programm.
+  Die Spieldaten laedt die App danach aus der Registry auf den Umbrel.
 
 
   ## Was die App kann
@@ -42,7 +42,8 @@ description: >-
 
   - **8672** - HTTPS mit eigener lokaler CA (empfohlen zum Spielen)
 releaseNotes: >-
-  Das Image ist oeffentlich in der Registry. Der Umbrel laedt es ohne docker login.
+  Installation laedt nur das Programm. Spieldaten kommen danach aus Image 1.0.0,
+  damit Umbrel nicht mit Unknown error abbricht.
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzGTA
 submitter: nrz

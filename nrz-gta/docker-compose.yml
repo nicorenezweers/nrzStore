@@ -8,12 +8,12 @@ services:
     container_name: nrz-gta_app_proxy_1
 
   web:
-    # Image mit den Spieldaten (/assets), Programm (/app/nrz-gta) und Oberflaeche (/app/web).
+    # Nur Programm und Oberflaeche. Die Spieldaten holt die App aus dem Image 1.0.0.
     # Oeffentlich in der Registry, der Umbrel zieht es ohne docker login.
-    image: localhost:8390/nicorenezweers/nrzgta:1.0.0@sha256:8315b540327e87e1ac231eeb18c76f4d0821e52a25cd2e3e5a0c49ebeac19d43
+    image: localhost:8390/nicorenezweers/nrzgta:1.0.2@sha256:610991d2f7089a574932c1aee1dfaa84d1216428e9ffc4fb3bfaebfdc2e9eea8
     container_name: nrz-gta_web_1
     restart: unless-stopped
-    init: true
+    # Kein init: das Image hat kein Betriebssystem, docker-init ist nicht drin.
     user: "1000:1000"
     # Host-Modus: 8671 (HTTP) und 8672 (HTTPS mit eigener CA) liegen direkt auf dem Umbrel.
     network_mode: host
@@ -26,7 +26,13 @@ services:
       - NRZ_GH_PROXY_PORT=8670
       - NRZ_GH_DATA=/data
       - NRZ_GH_WEB=/app/web
-      - NRZ_GTA_ASSETS=/assets
+      # Spieldaten kommen nach der Installation aus dem Image 1.0.0 (die Layer
+      # bleiben in der Registry). Das App-Image selbst ist nur das Programm,
+      # damit Umbrel die Installation nicht mitten im 16-GB-Download abbricht.
+      - NRZ_GTA_ASSETS=/data/assets
+      - NRZ_GTA_REGISTRY=http://127.0.0.1:8390
+      - NRZ_GTA_REPO=nicorenezweers/nrzgta
+      - NRZ_GTA_ASSETS_TAG=1.0.0
       - NRZ_GH_PUBLIC_HOST=${DEVICE_DOMAIN_NAME}
       - NRZ_GH_UMBREL=1
       - HOME=/data
