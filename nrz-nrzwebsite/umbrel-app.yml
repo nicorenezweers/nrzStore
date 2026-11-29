@@ -19,10 +19,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Die Seite besteht jetzt aus schlichten HTML-Dateien statt Markdown. Alle
-  Seiten haben das neue Design: Projekte als Karten, Listen mit Punkten, Blog
-  und Socials angepasst. Der Ordner content/ im Datenordner wird nicht mehr
-  gelesen.
+  Neues Image nicorenezweers/nrz-website:1.9.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
