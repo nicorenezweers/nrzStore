@@ -1,0 +1,45 @@
+services:
+  # nrzGTA laeuft im Host-Netzwerk (siehe unten) und ist damit nicht im Docker-DNS.
+  # Der Proxy erreicht die App ueber das Gateway des Umbrel-Netzes (10.21.0.1), Port 8671.
+  app_proxy:
+    environment:
+      APP_HOST: 10.21.0.1
+      APP_PORT: 8671
+    container_name: nrz-gta_app_proxy_1
+
+  web:
+    # PRIVATES Image mit den lizenzierten Spieldaten (/assets), Programm (/app/nrz-gta) und
+    # Oberflaeche (/app/web); gebaut mit scripts/release.sh. Einmalig auf dem Umbrel:
+    #   sudo docker login localhost:8390   (Benutzer nicorenezweers, Passwort = nrzGit-Token)
+    image: localhost:8390/nicorenezweers/nrzgta:1.0.0@sha256:8315b540327e87e1ac231eeb18c76f4d0821e52a25cd2e3e5a0c49ebeac19d43
+    container_name: nrz-gta_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    # Host-Modus: 8671 (HTTP) und 8672 (HTTPS mit eigener CA) liegen direkt auf dem Umbrel.
+    network_mode: host
+    stop_grace_period: 20s
+    environment:
+      - TZ=Europe/Zurich
+      - RUST_LOG=info
+      - NRZ_GH_BIND=0.0.0.0:8671
+      - NRZ_GH_HTTPS_PORT=8672
+      - NRZ_GH_PROXY_PORT=8670
+      - NRZ_GH_DATA=/data
+      - NRZ_GH_WEB=/app/web
+      - NRZ_GTA_ASSETS=/assets
+      - NRZ_GH_PUBLIC_HOST=${DEVICE_DOMAIN_NAME}
+      - NRZ_GH_UMBREL=1
+      - HOME=/data
+      - TMPDIR=/data/tmp
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

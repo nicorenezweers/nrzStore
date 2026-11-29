@@ -1,0 +1,5 @@
+dependencies: {}
+autoStart: true
+# nrzGTA hat eine eigene Anmeldung (Admin-Konto bei der Ersteinrichtung, optional Gastzugang).
+# Die direkten Ports 8671/8672 umgehen den App-Proxy ohnehin.
+appProxyAuthEnabled: false

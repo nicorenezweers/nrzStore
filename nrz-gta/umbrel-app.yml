@@ -1,0 +1,64 @@
+manifestVersion: 1
+id: nrz-gta
+category: gaming
+name: "nrzGTA"
+version: "1.0.0"
+tagline: "Dein GTA V im Browser - privat, mit Spielstaenden und Lobbys"
+icon: "https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-gta/icon.png"
+port: 8670
+path: ""
+description: >-
+  nrzGTA stellt genau ein Spiel bereit: dein eigenes, lizenziertes GTA V als
+  Browser-Version (Grand-V-Paket). Die Spieldaten stecken in einem privaten Image -
+  installieren, Spielen druecken, fertig.
+
+
+  ## Was die App kann
+
+
+  - **Spielen ohne Umweg** - ein Klick startet direkt ins Spiel (Sandbox oder Story).
+
+
+  - **Einstellungen an einem Ort** - Grafik-Voreinstellungen, Bildrate, Aufloesung,
+  Sprache, Steuerung und alle Grafikregler werden auf dem Umbrel gespeichert.
+
+
+  - **Mehrspieler** - Sandbox-Spieler kommen automatisch in eine Lobby (2 bis 16
+  Plaetze), ohne Code.
+
+
+  - **Spielstaende auf dem Umbrel** - zusaetzlich zum Browser gesichert.
+
+
+  - **HTTPS mit eigener CA** - noetig fuer WebGPU und Threads im LAN.
+
+
+  ## Einmalig vor der Installation
+
+
+  Das Image ist privat. Auf dem Umbrel einmal anmelden:
+  `sudo docker login localhost:8390` (Benutzer nicorenezweers, Passwort ist ein nrzGit-Token).
+
+
+  ## Ports (Host-Modus)
+
+
+  - **8670** - Oberflaeche ueber den umbrelOS-App-Proxy
+
+  - **8671** - HTTP direkt
+
+  - **8672** - HTTPS mit eigener lokaler CA (empfohlen zum Spielen)
+releaseNotes: >-
+  Erste Version: nrzGTA ersetzt nrzGameHost und stellt nur noch dein GTA V
+  bereit, mit den Spieldaten im privaten Image.
+developer: nrz
+website: https://git.zweers.ch/nicorenezweers/nrzGTA
+submitter: nrz
+submission: https://git.zweers.ch/nicorenezweers/nrzStore
+repo: https://git.zweers.ch/nicorenezweers/nrzGTA
+support: https://git.zweers.ch/nicorenezweers/nrzGTA/issues
+gallery: []
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
