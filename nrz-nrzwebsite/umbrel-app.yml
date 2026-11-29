@@ -2,27 +2,27 @@ manifestVersion: 1
 id: nrz-nrzwebsite
 category: "social"
 name: "nrzWebsite"
-version: "1.8.3"
-tagline: "Persönliche Website, Inhalt nur aus Markdown"
+version: "1.9.0"
+tagline: "Persönliche Website aus schlichten HTML-Dateien"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzwebsite/icon.png"
 port: 8440
 path: ""
 description: >-
-  nrzWebsite ist die persönliche Website. Du schreibst nur Markdown in einen
-  Ordner, der Server liest ihn alle paar Sekunden neu. Speichern genügt.
+  nrzWebsite ist die persönliche Website von zweers.ch. Jede Seite ist eine
+  fertige HTML-Datei mit einem gemeinsamen Stylesheet in den Farben des Logos.
+  Der kleine Rust-Server liefert sie aus.
 
 
-  Eine neue Seite ist eine neue Datei: content/reise.md wird zu /reise und
-  steht im Menü. Beiträge liegen in content/blog/, Bilder in content/bilder/.
-  Name, SEO und die Link-Vorschau stehen in content/site.md.
+  Änderungen an der Seite kommen mit einem Update der App.
 
 
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
-  öffnet dieselbe Seite. Der Inhalt liegt im Datenordner und bleibt beim
-  Update erhalten.
+  öffnet dieselbe Seite.
 releaseNotes: >-
-  Die Seite hat jetzt die Farben des Logos: Grau, Schwarz und Weiss statt
-  Petrol und Mint. Der Text auf der Startseite ist vorerst ausgeblendet.
+  Die Seite besteht jetzt aus schlichten HTML-Dateien statt Markdown. Alle
+  Seiten haben das neue Design: Projekte als Karten, Listen mit Punkten, Blog
+  und Socials angepasst. Der Ordner content/ im Datenordner wird nicht mehr
+  gelesen.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
