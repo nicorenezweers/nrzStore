@@ -20,9 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  zweers.ch ist jetzt nur noch ein Link-Tree: YouTube, TikTok, Twitch und X,
-  unten das Impressum. Blog, Projekte, Now, Uses und Socials sind entfernt und
-  leiten auf die Startseite.
+  Neues Image nicorenezweers/nrz-website:1.10.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
