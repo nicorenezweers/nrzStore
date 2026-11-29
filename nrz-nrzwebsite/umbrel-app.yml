@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-nrzwebsite
 category: "social"
 name: "nrzWebsite"
-version: "1.8.1"
+version: "1.8.2"
 tagline: "Persönliche Website, Inhalt nur aus Markdown"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzwebsite/icon.png"
 port: 8440
@@ -21,9 +21,8 @@ description: >-
   öffnet dieselbe Seite. Der Inhalt liegt im Datenordner und bleibt beim
   Update erhalten.
 releaseNotes: >-
-  Neues Design: Petrol und Mint, schwarze Rahmen mit harten Schatten. Die
-  Startseite zeigt Logo, Name und die Profile als grosse Schaltflächen, alle
-  Seiten liegen auf weissen Karten.
+  Die Seite hat jetzt die Farben des Logos: Grau, Schwarz und Weiss statt
+  Petrol und Mint. Der Text auf der Startseite ist vorerst ausgeblendet.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
