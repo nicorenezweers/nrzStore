@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-gta
 category: gaming
 name: "nrzGTA"
-version: "1.0.5"
+version: "1.1.0"
 tagline: "Dein GTA V im Browser, mit Spielstaenden und Lobbys"
 icon: "https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-gta/icon.png"
 port: 8670
@@ -42,8 +42,8 @@ description: >-
 
   - **8672** - HTTPS mit eigener lokaler CA (empfohlen zum Spielen)
 releaseNotes: >-
-  Lobby immer erzwungen; Relay-Adresse aus der echten Seitenadresse (wss hinter
-  Proxy), Ursprung gta.zweers.ch erlaubt
+  Online komplett neu: Spiel verbindet sich selbst mit dem Relay, Mitspieler
+  erscheinen in der Welt, Esc/Pause pausiert nicht mehr
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzGTA
 submitter: nrz
