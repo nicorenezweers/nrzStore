@@ -67,8 +67,6 @@ description: >-
 
   - **8602** - HTTPS mit eigener lokaler CA (empfohlen zum Spielen)
 
-  - **8603** / **8604** - Grand-V-Launcher (HTTP nur localhost / HTTPS fuers Netz)
-
 
   ## Erste Schritte
 
