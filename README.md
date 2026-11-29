@@ -41,7 +41,6 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzBusiness (`nrz-business`) | https://git.zweers.ch/nicorenezweers/nrzBusiness |
 | nrzDownloader (`nrz-downloader`) | https://git.zweers.ch/nicorenezweers/nrzDownloader |
 | nrzFlix (`nrz-flix`) | https://git.zweers.ch/nicorenezweers/nrzFlix |
-| nrzGameHost (`nrz-gamehost`) | https://git.zweers.ch/nicorenezweers/nrzGameHost-umbrel |
 | nrzGames (`nrz-games`) | https://git.zweers.ch/nicorenezweers/nrzGames |
 | nrzGit (`nrz-git`) | https://git.zweers.ch/nicorenezweers/nrzGit |
 | nrzLink (`nrz-link`) | https://git.zweers.ch/nicorenezweers/nrzLink |
