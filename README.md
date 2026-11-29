@@ -53,4 +53,4 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzSimulation (`nrz-simulation`) | https://git.zweers.ch/nicorenezweers/nrzSimulation |
 | nrzStammbaum (`nrz-stammbaum`) | https://git.zweers.ch/nicorenezweers/nrzStammbaum |
 | nrzStream (`nrz-stream`) | https://git.zweers.ch/nicorenezweers/nrzStream |
-| nrzGTA (`nrz-gta`) | https://git.zweers.ch/nicorenezweers/nrzGTA (privates Image, einmalig `sudo docker login localhost:8390` auf dem Umbrel) |
+| nrzGTA (`nrz-gta`) | https://git.zweers.ch/nicorenezweers/nrzGTA |
