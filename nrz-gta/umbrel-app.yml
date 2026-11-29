@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-gta
 category: gaming
 name: "nrzGTA"
-version: "1.2.0"
+version: "1.3.0"
 tagline: "Dein GTA V im Browser, mit Spielstaenden und Lobbys"
 icon: "https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-gta/icon.png"
 port: 8670
@@ -42,8 +42,9 @@ description: >-
 
   - **8672** - HTTPS mit eigener lokaler CA (empfohlen zum Spielen)
 releaseNotes: >-
-  Online im Spiel: Lobby-Anzeige, Spielerliste mit Entfernung und Richtung, Chat
-  (T), Online-Menue mit Esc ohne Pause, Lobbys fuellen der Reihe nach auf
+  Online neu: Trainer-Engine mit Natives, Mitspieler erscheinen als Figuren mit
+  Blip, Positionen aus der Engine, Esc oeffnet das Menue im Spiel ohne Pause,
+  Chat mit T
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzGTA
 submitter: nrz
