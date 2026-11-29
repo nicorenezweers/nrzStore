@@ -10,7 +10,7 @@ services:
   web:
     # Nur Programm und Oberflaeche. Die Spieldaten holt die App aus dem Image 1.0.0.
     # Oeffentlich in der Registry, der Umbrel zieht es ohne docker login.
-    image: localhost:8390/nicorenezweers/nrzgta:1.0.2@sha256:610991d2f7089a574932c1aee1dfaa84d1216428e9ffc4fb3bfaebfdc2e9eea8
+    image: localhost:8390/nicorenezweers/nrzgta:1.0.3@sha256:d9543e17f7315e1804b1161e3f4253781b0bebeb9d746399fdc2b11c7ee02ed0
     container_name: nrz-gta_web_1
     restart: unless-stopped
     # Kein init: das Image hat kein Betriebssystem, docker-init ist nicht drin.
@@ -33,6 +33,7 @@ services:
       - NRZ_GTA_REGISTRY=http://127.0.0.1:8390
       - NRZ_GTA_REPO=nicorenezweers/nrzgta
       - NRZ_GTA_ASSETS_TAG=1.0.0
+      - NRZ_GTA_PLAY_HOST=gta.zweers.ch
       - NRZ_GH_PUBLIC_HOST=${DEVICE_DOMAIN_NAME}
       - NRZ_GH_UMBREL=1
       - HOME=/data

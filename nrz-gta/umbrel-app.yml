@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-gta
 category: gaming
 name: "nrzGTA"
-version: "1.0.2"
+version: "1.0.3"
 tagline: "Dein GTA V im Browser, mit Spielstaenden und Lobbys"
 icon: "https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-gta/icon.png"
 port: 8670
@@ -42,8 +42,8 @@ description: >-
 
   - **8672** - HTTPS mit eigener lokaler CA (empfohlen zum Spielen)
 releaseNotes: >-
-  Installation laedt nur das Programm. Spieldaten kommen danach aus Image 1.0.0,
-  damit Umbrel nicht mit Unknown error abbricht.
+  gta.zweers.ch startet das Spiel ohne Einstellungsliste. Profile wie /nico/
+  traegt der Admin, dort liegen die Spielstaende.
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzGTA
 submitter: nrz
