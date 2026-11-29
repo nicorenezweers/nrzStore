@@ -21,9 +21,7 @@ description: >-
   öffnet dieselbe Seite. Der Inhalt liegt im Datenordner und bleibt beim
   Update erhalten.
 releaseNotes: >-
-  Neues Design: Petrol und Mint, schwarze Rahmen mit harten Schatten. Die
-  Startseite zeigt Logo, Name und die Profile als grosse Schaltflächen, alle
-  Seiten liegen auf weissen Karten.
+  Neues Image nicorenezweers/nrz-website:1.8.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
