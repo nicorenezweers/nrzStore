@@ -2,15 +2,16 @@ manifestVersion: 1
 id: nrz-nrzwebsite
 category: "social"
 name: "nrzWebsite"
-version: "1.9.0"
-tagline: "Persönliche Website aus schlichten HTML-Dateien"
+version: "1.10.0"
+tagline: "Link-Tree von zweers.ch"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzwebsite/icon.png"
 port: 8440
 path: ""
 description: >-
-  nrzWebsite ist die persönliche Website von zweers.ch. Jede Seite ist eine
-  fertige HTML-Datei mit einem gemeinsamen Stylesheet in den Farben des Logos.
-  Der kleine Rust-Server liefert sie aus.
+  nrzWebsite ist der Link-Tree von zweers.ch: Logo, Name und die Kanäle als
+  grosse Schaltflächen, unten das Impressum. Die Seite besteht aus schlichten
+  HTML-Dateien in den Farben des Logos, ein kleiner Rust-Server liefert sie
+  aus.
 
 
   Änderungen an der Seite kommen mit einem Update der App.
@@ -19,7 +20,9 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Neues Image nicorenezweers/nrz-website:1.9.0.
+  zweers.ch ist jetzt nur noch ein Link-Tree: YouTube, TikTok, Twitch und X,
+  unten das Impressum. Blog, Projekte, Now, Uses und Socials sind entfernt und
+  leiten auf die Startseite.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
