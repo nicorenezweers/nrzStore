@@ -17,8 +17,8 @@ services:
     restart: unless-stopped
     init: true
     user: "1000:1000"
-    # Host-Modus: 8601 (HTTP), 8602 (HTTPS mit eigener CA) und 8603/8604 (Grand-V-Launcher)
-    # liegen direkt auf dem Umbrel.
+    # Host-Modus: 8601 (HTTP) und 8602 (HTTPS mit eigener CA) liegen direkt auf dem Umbrel.
+    # Der Grand-V-Launcher laeuft unter dem Kurzlink des Spiels (Standard /gta5) auf denselben Ports.
     network_mode: host
     working_dir: /data
     command: ["/app/nrz-gamehost"]
@@ -28,8 +28,6 @@ services:
       - RUST_LOG=info
       - NRZ_GH_BIND=0.0.0.0:8601
       - NRZ_GH_HTTPS_PORT=8602
-      - NRZ_GH_LAUNCHER_PORT=8603
-      - NRZ_GH_LAUNCHER_HTTPS_PORT=8604
       - NRZ_GH_PROXY_PORT=8600
       - NRZ_GH_DATA=/data
       - NRZ_GH_WEB=/app/web
