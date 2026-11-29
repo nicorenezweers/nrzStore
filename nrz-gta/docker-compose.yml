@@ -10,7 +10,7 @@ services:
   web:
     # Nur Programm und Oberflaeche. Die Spieldaten holt die App aus dem Image 1.0.0.
     # Oeffentlich in der Registry, der Umbrel zieht es ohne docker login.
-    image: localhost:8390/nicorenezweers/nrzgta:1.1.0@sha256:ee5c548befe6a6dc8f6b50ddacd5ac3b28d1aa4ff467b63808c7e797b552fe88
+    image: localhost:8390/nicorenezweers/nrzgta:1.2.0@sha256:530b8fd9336e830aff6d777d3a4f278d1657aa7f82d9d84f01b5e342467f251f
     container_name: nrz-gta_web_1
     restart: unless-stopped
     # Kein init: das Image hat kein Betriebssystem, docker-init ist nicht drin.
