@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-budget
 category: finance
 name: nrzBudget
-version: "1.18.0"
+version: "1.18.1"
 tagline: Budget, Subscriptions, Versicherungen, Fixkosten, Transaktionen, Raten, Inkasso, Sparen und Investments - verschluesselt
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-budget/icon.png?v=2
 port: 8370
@@ -124,7 +124,7 @@ description: >-
 
   - **Kein eigenes Image** - Server (amd64 und arm64) und Web-App liegen im
   Store unter hooks/app-files und laufen im offiziellen debian:trixie-slim.
-releaseNotes: "Organisationen besser anlegen (Startvorlage, leer, Struktur uebernehmen oder Demodaten, Sprache und Waehrung waehlbar) und besser loeschen (Liste aller Organisationen, Dialog mit Uebersicht, JSON-Sicherung und Bestaetigung per Namen)."
+releaseNotes: "Fehlerbehebung: Ohne Organisation laesst sich wieder eine neue anlegen. Wird die offene Organisation woanders geloescht oder die Mitgliedschaft entfernt, haengt die App nicht mehr, sondern oeffnet die naechste Organisation."
 developer: nrz
 website: https://zweers.ch
 submitter: nrz
