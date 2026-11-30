@@ -54,3 +54,4 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzStammbaum (`nrz-stammbaum`) | https://git.zweers.ch/nicorenezweers/nrzStammbaum |
 | nrzStream (`nrz-stream`) | https://git.zweers.ch/nicorenezweers/nrzStream |
 | nrzGTA (`nrz-gta`) | https://git.zweers.ch/nicorenezweers/nrzGTA |
+| DieterS Zentrale (`nrz-dieter`) | https://git.zweers.ch/nicorenezweers/nrzDietersZentrale |
