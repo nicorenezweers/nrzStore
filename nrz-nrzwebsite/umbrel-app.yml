@@ -20,10 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  3D-Hintergrund mit three.js: eine atmende Kugel aus Lichtpunkten um das
-  Logo, Partikel-Ring und Staub, die auf Maus und Neigung reagieren. Läuft auf
-  der Grafikkarte, passt die Qualität automatisch an und steckt komplett in
-  der Seite.
+  Neues Image nicorenezweers/nrz-website:1.13.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
