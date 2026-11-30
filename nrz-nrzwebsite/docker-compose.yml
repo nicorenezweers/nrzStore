@@ -8,7 +8,7 @@ services:
   app:
     # Multi-Arch-Image (amd64 + arm64) aus der Registry von nrzGit.
     # localhost:8390 ist nrzGit auf dem Gerät; Docker erlaubt dort HTTP.
-    image: localhost:8390/nicorenezweers/nrz-website:1.15.0@sha256:9be2ca4079fa017df59da428dcf1e59e131d7d820f632ca4c349822cf9300d5b
+    image: localhost:8390/nicorenezweers/nrz-website:1.16.0@sha256:0741463e051ffe9496a61526e8c7fcda1aa715e5661e9c61230f179a49afc5c9
     container_name: nrz-nrzwebsite_app_1
     restart: unless-stopped
     init: true

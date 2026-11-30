@@ -20,10 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Neue Seite „Impressum & Datenschutz“ unter /impressum/: saubere Groß- und
-  Kleinschreibung, öffentlicher Schlüssel wird angezeigt statt heruntergeladen
-  (mit Kopieren-Knopf), Datenschutzerklärung inkl. Cloudflare. Die Seite ist
-  für Suchmaschinen gesperrt (noindex).
+  Neues Image nicorenezweers/nrz-website:1.16.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
