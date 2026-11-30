@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-nrzwebsite
 category: "social"
 name: "nrzWebsite"
-version: "1.13.0"
+version: "1.14.0"
 tagline: "Offizielle Kanäle von Nico Rene Zweers"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzwebsite/icon.png"
 port: 8440
@@ -20,7 +20,10 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Neues Image nicorenezweers/nrz-website:1.13.0.
+  Die ganze Seite ist jetzt in three.js gebaut: Rauch-Hintergrund, atmende
+  Partikel-Kugel um das Logo und die Kanäle als 3D-Karten, die beim
+  Drüberfahren abheben und kippen. Google, Screenreader und Tastatur nutzen
+  weiter das HTML.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
