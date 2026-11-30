@@ -20,7 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Discord ist jetzt verlinkt (discord.gg/vvQQ8GzW6U).
+  Neues Image nicorenezweers/nrz-website:1.11.1.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
