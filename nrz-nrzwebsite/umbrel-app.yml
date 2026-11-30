@@ -20,10 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Die ganze Seite ist jetzt in three.js gebaut: Rauch-Hintergrund, atmende
-  Partikel-Kugel um das Logo und die Kanäle als 3D-Karten, die beim
-  Drüberfahren abheben und kippen. Google, Screenreader und Tastatur nutzen
-  weiter das HTML.
+  Neues Image nicorenezweers/nrz-website:1.14.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
