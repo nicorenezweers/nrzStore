@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-budget
 category: finance
 name: nrzBudget
-version: "1.18.1"
+version: "1.19.0"
 tagline: Budget, Subscriptions, Versicherungen, Fixkosten, Transaktionen, Raten, Inkasso, Sparen und Investments - verschluesselt
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-budget/icon.png?v=2
 port: 8370
@@ -124,7 +124,7 @@ description: >-
 
   - **Kein eigenes Image** - Server (amd64 und arm64) und Web-App liegen im
   Store unter hooks/app-files und laufen im offiziellen debian:trixie-slim.
-releaseNotes: "Fehlerbehebung: Ohne Organisation laesst sich wieder eine neue anlegen. Wird die offene Organisation woanders geloescht oder die Mitgliedschaft entfernt, haengt die App nicht mehr, sondern oeffnet die naechste Organisation."
+releaseNotes: "Oben bei den Einnahmen steht der Ueberschuss des Monats; er zaehlt im naechsten Monat als Einnahme. Auf der Inkasso-Seite zeigt jeder Balken, wie viel Prozent schon abgezahlt sind, und eine bezahlte Rate loest ein kurzes Konfetti aus. Jahre in der Zukunft (zum Beispiel 2027 und 2028) lassen sich wieder entfernen. Der Kontoabgleich auf dem Dashboard erscheint nur noch, wenn etwas nicht stimmt."
 developer: nrz
 website: https://zweers.ch
 submitter: nrz
