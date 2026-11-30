@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-budget
 category: finance
 name: nrzBudget
-version: "1.19.0"
+version: "1.20.0"
 tagline: Budget, Subscriptions, Versicherungen, Fixkosten, Transaktionen, Raten, Inkasso, Sparen und Investments - verschluesselt
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-budget/icon.png?v=2
 port: 8370
