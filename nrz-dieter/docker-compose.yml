@@ -1,0 +1,56 @@
+services:
+  # Injected by umbrelOS. Eigene Anmeldung (settings.yml: appProxyAuthEnabled false).
+  app_proxy:
+    environment:
+      APP_HOST: nrz-dieter_web_1
+      APP_PORT: 8900
+    container_name: nrz-dieter_app_proxy_1
+
+  web:
+    # Eigenes Image aus der nrzGit-Registry (amd64 + arm64, gebaut mit `cargo xtask image`, ohne
+    # Dockerfile): nur das statische Programm (Rust, axum + SQLite, Oberflaeche eingebettet).
+    image: localhost:8390/nicorenezweers/nrzdieter:1.0.0@sha256:0f6c8b9d51028a891e10049aa3cd7dd4bc6cc6f291c0f3c4a5314eee81f5caf9
+    container_name: nrz-dieter_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    working_dir: /data
+    stop_grace_period: 20s
+    environment:
+      - TZ=Europe/Zurich
+      - RUST_LOG=warn,nrzdieter=info
+      # Oberflaeche und API (ueber den umbrelOS app_proxy).
+      - DIETER_BIND=0.0.0.0:8900
+      # Oeffentlicher Port: nur Entbannungsantraege und OAuth-Rueckleitung (Kick, X) –
+      # fuer Reverse-Proxy/NetBird, Adresse unter Einstellungen → Allgemein eintragen.
+      - DIETER_PUBLIC_BIND=0.0.0.0:8901
+      - DIETER_DATA_DIR=/data
+      # Anmeldung mit dem in umbrelOS angezeigten Passwort.
+      - DIETER_ADMIN_PASSWORD=${APP_PASSWORD}
+      # Server-Geheimnis, pro Installation fest.
+      - DIETER_SECRET=${APP_SEED}
+      - DIETER_TRUST_PROXY=true
+      # Erzwingt pro Release einen frischen Container.
+      - APP_VERSION=${APP_VERSION}
+    ports:
+      - "8901:8901/tcp"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/nrzdieter", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

@@ -1,0 +1,70 @@
+manifestVersion: 1
+id: nrz-dieter
+category: social
+name: DieterS Zentrale
+version: "1.0.0"
+tagline: "KI-Moderator Dieter fuer Discord, Twitch, YouTube, Kick und X"
+icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-dieter/icon.png
+port: 8900
+path: ""
+description: >-
+  DieterS Zentrale ist das Zuhause von Dieter - einem KI-Agenten (Claude), der deinen
+  Discord-Server verwaltet und deine Stream-Chats moderiert. Komplett in Rust (Server axum +
+  SQLite, Oberflaeche Dioxus/nrzUI). Alle Daten liegen auf diesem Geraet.
+
+
+  ## Was Dieter kann
+
+
+  - **Discord verwalten** - Rollen vergeben, entziehen, anlegen und aendern, Kanaele anlegen
+  und bearbeiten, Timeouts, Kicks und Banns, Begruessung und automatische Rollen. Admins geben
+  Dieter Auftraege einfach per Erwaehnung.
+
+
+  - **Moderation ueberall** - Discord, Twitch, YouTube, Kick und Antworten auf X. Feste Regeln
+  (Woerter, Links, Spam) plus KI-Pruefung mit Kontext: Gespraechsverlauf, Stream-Transkript
+  und Vorgeschichte der Nutzer.
+
+
+  - **Eigene Konten** - verbinde Dieters eigenes Twitch-, YouTube-, Kick- und X-Konto, damit er
+  selbst im Chat schreibt und moderiert.
+
+
+  - **Entbannungsantraege** - oeffentliche Antragsseite, Dieter bewertet jeden Antrag, du
+  entscheidest (oder Dieter in eindeutigen Faellen).
+
+
+  - **Live-Meldungen** - wenn du auf Twitch, YouTube oder Kick live gehst, meldet Dieter es im
+  Discord (und optional auf X).
+
+
+  - **Schutz gegen Prompt-Injection** - Chat-Inhalte gelten nie als Anweisung, Dieter darf aus dem
+  Chat heraus nur die Verfasser gepruefter Nachrichten moderieren, mit festen Grenzen.
+
+
+  ## Erste Schritte
+
+
+  1. Mit dem hier angezeigten Passwort anmelden.
+
+  2. Unter Einstellungen den Anthropic-API-Schluessel, den Discord-Bot-Token und die Server-ID
+  eintragen, unter Konten Twitch/YouTube (Geraete-Code) und Kick/X verbinden.
+
+  3. Fuer Entbannungsantraege und die Kick-/X-Anmeldung Port 8901 ueber einen Reverse-Proxy
+  freigeben und die Adresse unter Einstellungen eintragen.
+releaseNotes: >-
+  Erste Version: Dieter moderiert Discord, Twitch, YouTube, Kick und X,
+  verwaltet den Discord-Server, bearbeitet Entbannungsantraege und meldet
+  Livestreams.
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/nrzDietersZentrale
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/nrzDietersZentrale
+support: http://100.78.107.162:8390/nicorenezweers/nrzDietersZentrale/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: "$APP_PASSWORD"
+deterministicPassword: true
+gallery: []
