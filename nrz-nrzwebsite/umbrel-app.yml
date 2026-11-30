@@ -20,9 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Nico Rene Zweers – Offizielle Kanäle: WhatsApp, Instagram, TikTok, Twitch,
-  YouTube, Discord und X, Impressum als eigener Knopf. Die Seite ist eine
-  einzige HTML-Datei ohne externe Dateien und etwas dunkler.
+  Neues Image nicorenezweers/nrz-website:1.11.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
