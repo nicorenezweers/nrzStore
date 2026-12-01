@@ -1,0 +1,52 @@
+manifestVersion: 1
+id: nrz-paketblick
+category: "utilities"
+name: "paketblick"
+version: "1.0.1"
+tagline: "Sendungsverfolgung für alle Paketdienste – paketblick.de"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-paketblick/icon.png"
+port: 8740
+path: ""
+description: >-
+  paketblick ist die öffentliche Seite paketblick.de: Sendungsnummer eingeben,
+  der Paketdienst wird automatisch erkannt und der Besucher landet direkt bei der
+  offiziellen Sendungsverfolgung. Finanziert über Google AdSense.
+  Komplett in Rust (axum + maud, nrzUI-Thema), ohne Datenbank.
+
+
+  ## Was die App kann
+
+
+  - **76 Paketdienste und 13 Shops** – DHL, Hermes, DPD, GLS, UPS, Post AT,
+  Post CH, Amazon, Temu, Shein, AliExpress, Vinted, Speditionen und mehr.
+
+
+  - **Automatische Erkennung** über das Nummernformat und das UPU-Länderkürzel,
+  bei mehreren Treffern eine Auswahl.
+
+
+  - **8 Sprachen und SEO** – hreflang, Sitemap, JSON-LD, eigene Vorschaubilder
+  je Seite und Sprache.
+
+
+  - **AdSense** mit ads.txt, Impressum und Datenschutzerklärung.
+
+
+  ## Öffentliche Adresse
+
+
+  Der Reverse-Proxy für paketblick.de zeigt auf Port 8740. Canonical und Sitemap
+  nutzen https://paketblick.de (änderbar über PAKETBLICK_SITE_URL).
+releaseNotes: >-
+  Erste Version im nrzStore.
+developer: "nrz"
+website: "https://paketblick.de"
+submitter: "nrz"
+submission: "http://100.78.107.162:8390/nicorenezweers/nrzStore"
+repo: "http://100.78.107.162:8390/nicorenezweers/paketblick.de"
+support: "http://100.78.107.162:8390/nicorenezweers/paketblick.de/issues"
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []

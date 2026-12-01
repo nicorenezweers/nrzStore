@@ -1,0 +1,50 @@
+services:
+  # Kein `app_proxy`: paketblick ist eine oeffentliche Seite ohne Anmeldung (wie nrzVS). Der
+  # Container gibt seinen Port selbst frei, damit die Seite nicht vom umbrelOS-Gateway abhaengt.
+  web:
+    # Gepinntes Debian (Multi-Arch-Manifest). paketblick ist kein eigenes Image: hooks/pre-start
+    # laedt das Programm fuer die Architektur dieses Geraets aus dem paketblick.de-Repo
+    # (Zweig umbrel, Tag umbrel-<version>) nach ${APP_DATA_DIR}/app.
+    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    container_name: nrz-paketblick_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    working_dir: /app
+    command: ["/app/paketblick"]
+    stop_grace_period: 10s
+    environment:
+      - TZ=Europe/Berlin
+      - IP=0.0.0.0
+      - PORT=8740
+      # Oeffentliche Adresse fuer Canonical, hreflang, Sitemap und Vorschaubilder
+      - PAKETBLICK_SITE_URL=https://paketblick.de
+      # AdSense-Kennung: Skript im Seitenkopf und /ads.txt
+      - PAKETBLICK_ADSENSE_CLIENT=ca-pub-2367208874993734
+      # Optional: Slot-ID fuer feste Anzeigenbloecke (leer = nur Auto-Anzeigen)
+      - PAKETBLICK_AD_SLOT=
+      # Erzwingt pro Release einen frischen Container.
+      - APP_VERSION=${APP_VERSION}
+    ports:
+      # Oeffentliche Seite (umbrel-app.yml: port) - Ziel des Reverse-Proxys fuer paketblick.de
+      - "8740:8740/tcp"
+    volumes:
+      - ${APP_DATA_DIR}/app:/app:ro
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/paketblick", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
