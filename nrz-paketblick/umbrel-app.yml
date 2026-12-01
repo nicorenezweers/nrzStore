@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-paketblick
 category: "utilities"
 name: "paketblick"
-version: "1.0.1"
+version: "1.1.0"
 tagline: "Sendungsverfolgung für alle Paketdienste – paketblick.de"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-paketblick/icon.png"
 port: 8740
@@ -38,7 +38,8 @@ description: >-
   Der Reverse-Proxy für paketblick.de zeigt auf Port 8740. Canonical und Sitemap
   nutzen https://paketblick.de (änderbar über PAKETBLICK_SITE_URL).
 releaseNotes: >-
-  Erste Version im nrzStore.
+  1.1.0: 15 neue Sprachen (jetzt 23), Arabisch und Persisch von rechts nach
+  links
 developer: "nrz"
 website: "https://paketblick.de"
 submitter: "nrz"
