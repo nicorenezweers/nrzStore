@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-dieter
 category: social
 name: DieterS Zentrale
-version: "1.0.0"
+version: "1.1.0"
 tagline: "KI-Moderator Dieter fuer Discord, Twitch, YouTube, Kick und X"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-dieter/icon.png
 port: 8900
@@ -53,9 +53,7 @@ description: >-
   3. Fuer Entbannungsantraege und die Kick-/X-Anmeldung Port 8901 ueber einen Reverse-Proxy
   freigeben und die Adresse unter Einstellungen eintragen.
 releaseNotes: >-
-  Erste Version: Dieter moderiert Discord, Twitch, YouTube, Kick und X,
-  verwaltet den Discord-Server, bearbeitet Entbannungsantraege und meldet
-  Livestreams.
+  Neues Image nicorenezweers/nrzdieter:1.1.0.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzDietersZentrale
 submitter: nrz
