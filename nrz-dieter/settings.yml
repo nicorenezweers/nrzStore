@@ -1,5 +1,5 @@
 dependencies: {}
 autoStart: true
-# DieterS Zentrale hat eine eigene Anmeldung (App-Passwort). Das Transkript-Einspeisen per Token
+# nrzDieter hat eine eigene Anmeldung (App-Passwort). Das Transkript-Einspeisen per Token
 # (Werkzeuge wie OBS-Plugins) muss ohne umbrelOS-Login erreichbar sein.
 appProxyAuthEnabled: false
