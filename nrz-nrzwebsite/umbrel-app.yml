@@ -20,7 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  WhatsApp-Kanal ist jetzt verlinkt (statt „coming soon“).
+  Neues Image nicorenezweers/nrz-website:1.17.1.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
