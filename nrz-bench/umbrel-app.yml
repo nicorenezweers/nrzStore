@@ -1,15 +1,15 @@
 manifestVersion: 1
 id: nrz-bench
 category: developer
-name: nrzBench
-version: "1.3.1"
-tagline: "Benchmarks, Spiele-FPS, PC-Builder und KI-Redaktion: KI, Grafikkarten, CPUs, Programmiersprachen"
+name: nrzVS
+version: "1.3.2"
+tagline: "Vergleichsportal: KI, Grafikkarten, CPUs, Browser, Programmiersprachen, Spiele-FPS und PC-Builder"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-bench/icon.png
 port: 8550
 path: ""
 description: >-
-  nrzBench sammelt automatisch die Ergebnisse vieler Test-Seiten und macht
-  daraus eine schlichte Rangliste: ein nrzBench-Score von 0 bis 100 pro
+  nrzVS (frueher nrzBench) ist ein Vergleichsportal. Es sammelt automatisch die Ergebnisse vieler Test-Seiten und macht
+  daraus eine schlichte Rangliste: ein nrzVS-Score von 0 bis 100 pro
   KI-Modell, Grafikkarte, Prozessor, Arbeitsspeicher, SSD, Smartphone und
   Programmiersprache. Dazu Spiele-Benchmarks (FPS je Grafikkarte), ein PC-Builder,
   Seiten fuer jede PC-Kombination, KI-Preise und eine KI-Redaktion mit mehreren
@@ -42,7 +42,7 @@ description: >-
 
   - **KI-Preise und Preis-Leistung** - Preis je 1 Mio. Tokens (Eingabe, Ausgabe)
   fuer rund 270 KI-Modelle und eine Rangliste nach Kosten-Intelligenz-Index
-  (100 = marktueblich). Preise fliessen nicht in den nrzBench-Score ein.
+  (100 = marktueblich). Preise fliessen nicht in den nrzVS-Score ein.
 
 
   - **Bester PC fuer dein Budget** - jede Woche neu gerechnet, von 300 bis
@@ -87,27 +87,23 @@ description: >-
 
 
   Canonical, hreflang, Sitemaps und Vorschaubilder nutzen eine feste Adresse:
-  https://bench.zweers.ch. Eine andere (z. B. https://bench.example.com) in der
+  https://nrzvs.com. Eine andere (z. B. https://www.example.com) in der
   Admin-Seite eintragen, in die Datei data/public_url.txt im App-Ordner
-  schreiben oder als NRZBENCH_SITE_URL setzen. Aufrufe ueber http leitet die
+  schreiben oder als NRZVS_SITE_URL setzen. Aufrufe der frueheren Adresse
+  bench.zweers.ch leitet die App dauerhaft auf die neue um. Aufrufe ueber http leitet die
   App dauerhaft auf https um.
 releaseNotes: >-
-  1.13.0: Neuer Bereich Programmiersprachen (Geschwindigkeit und
-  Speichereffizienz aus Benchmarks Game und Programming Language Benchmarks,
-  Beliebtheit laut TIOBE Index). KI-Redaktion mit mehreren Reportern (Name,
-  Themen, Takt, Budget im Admin), die die Spitze der Ranglisten beobachten und
-  nur bei Aenderungen schreiben; Anbieter OpenRouter, OpenAI, xAI, Anthropic,
-  Claude Code und Codex; interne Datenabfrage. PC-Builder neu: Arbeitsspeicher
-  und Laufwerk nur nach Groesse, Mainboard/Netzteil/Gehaeuse als Hinweis,
-  ganzer Preis mit Schaetzungen, Budgets bis 40 000. Seiten fuer jede
-  PC-Kombination und jedes Spiel, Vorschaubilder fuer alle Seiten,
-  Seiten-Index im Admin. Daten exklusiv: keine oeffentliche API mehr.
+  1.14.0: nrzBench heisst jetzt nrzVS und ist ein Vergleichsportal mit eigener
+  Adresse https://nrzvs.com. Aufrufe von bench.zweers.ch werden dauerhaft auf
+  die neue Adresse umgeleitet. Daten, Artikel und Einstellungen bleiben
+  erhalten (Datenbank und alte NRZBENCH_*-Variablen werden automatisch
+  uebernommen). Admins muessen sich einmal neu anmelden.
 developer: nrz
-website: http://100.78.107.162:8390/nicorenezweers/nrzBench
+website: http://100.78.107.162:8390/nicorenezweers/nrzVS
 submitter: nrz
 submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
-repo: http://100.78.107.162:8390/nicorenezweers/nrzBench
-support: http://100.78.107.162:8390/nicorenezweers/nrzBench/issues
+repo: http://100.78.107.162:8390/nicorenezweers/nrzVS
+support: http://100.78.107.162:8390/nicorenezweers/nrzVS/issues
 dependencies:
   - nrz-git
 defaultUsername: "admin"
