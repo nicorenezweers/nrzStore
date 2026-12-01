@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-bench
 category: developer
 name: nrzVS
-version: "1.14.0"
+version: "1.15.0"
 tagline: "Vergleichsportal: KI, Grafikkarten, CPUs, Browser, Programmiersprachen, Spiele-FPS und PC-Builder"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-bench/icon.png
 port: 8550
@@ -93,10 +93,9 @@ description: >-
   bench.zweers.ch leitet die App dauerhaft auf die neue um. Aufrufe ueber http leitet die
   App dauerhaft auf https um.
 releaseNotes: >-
-  nrzBench heisst jetzt nrzVS: Vergleichsportal mit eigener Adresse
-  https://nrzvs.com; bench.zweers.ch leitet dauerhaft um. Daten, Artikel und
-  Einstellungen bleiben erhalten (Datenbank und alte NRZBENCH_*-Variablen
-  werden uebernommen). Admins melden sich einmal neu an.
+  Neue Navigation: Mega-Menüs beim Überfahren der Kopfzeile, Schnellsuche mit
+  Cmd+K oder /, Tab-Leiste und Menü fürs Handy, Kopfzeile blendet sich beim
+  Scrollen aus.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzVS
 submitter: nrz
