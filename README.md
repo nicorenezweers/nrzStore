@@ -55,3 +55,4 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzStream (`nrz-stream`) | https://git.zweers.ch/nicorenezweers/nrzStream |
 | nrzGTA (`nrz-gta`) | https://git.zweers.ch/nicorenezweers/nrzGTA |
 | nrzDieter (`nrz-dieter`) | https://git.zweers.ch/nicorenezweers/nrzDietersZentrale |
+| paketblick (`nrz-paketblick`) | https://git.zweers.ch/nicorenezweers/paketblick.de |
