@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-nrzwebsite
 category: "social"
 name: "nrzWebsite"
-version: "1.17.0"
+version: "1.17.1"
 tagline: "Offizielle Kanäle von Nico Rene Zweers"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzwebsite/icon.png"
 port: 8440
@@ -20,7 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Neues Image nicorenezweers/nrz-website:1.17.0.
+  WhatsApp-Kanal ist jetzt verlinkt (statt „coming soon“).
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
