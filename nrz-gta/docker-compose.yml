@@ -10,7 +10,7 @@ services:
   web:
     # Vollständiges Spielpaket und nrzCheats-Branding liegen im Image.
     # Oeffentlich in der Registry, der Umbrel zieht es ohne docker login.
-    image: localhost:8390/nicorenezweers/nrzgta:1.3.8@sha256:c156c8b57608929e8ca4adf9c77727d8c93287ca76acd8ca7e50970d44466da5
+    image: localhost:8390/nicorenezweers/nrzgta:1.3.9@sha256:c0706e2f5dbbdad44ca0e8cbbce08f003575e41d961636224770cbfc07b4e9c0
     container_name: nrz-gta_web_1
     restart: unless-stopped
     # Kein init: das Image hat kein Betriebssystem, docker-init ist nicht drin.
@@ -30,7 +30,7 @@ services:
       - NRZ_GTA_ASSETS=/assets
       - NRZ_GTA_REGISTRY=http://127.0.0.1:8390
       - NRZ_GTA_REPO=nicorenezweers/nrzgta
-      - NRZ_GTA_ASSETS_TAG=1.3.8
+      - NRZ_GTA_ASSETS_TAG=1.3.9
       - NRZ_GTA_PLAY_HOST=gta.zweers.ch
       - NRZ_GH_PUBLIC_HOST=${DEVICE_DOMAIN_NAME}
       - NRZ_GH_UMBREL=1
