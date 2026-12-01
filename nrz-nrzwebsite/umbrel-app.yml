@@ -20,9 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Live-Anzeige: Wenn ein Stream auf Twitch oder YouTube läuft, leuchtet ein
-  Ring in der Farbe der Plattform ums Profilbild (mit LIVE-Pille) und der
-  passende Knopf glüht. Der Server prüft den Status jede Minute selbst.
+  Neues Image nicorenezweers/nrz-website:1.17.0.
 developer: "nrz"
 website: "https://zweers.ch"
 submitter: "nrz"
