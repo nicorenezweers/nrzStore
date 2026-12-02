@@ -56,3 +56,4 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzGTA (`nrz-gta`) | https://git.zweers.ch/nicorenezweers/nrzGTA |
 | nrzDieter (`nrz-dieter`) | https://git.zweers.ch/nicorenezweers/nrzDietersZentrale |
 | paketblick (`nrz-paketblick`) | https://git.zweers.ch/nicorenezweers/paketblick.de |
+| thezodiac.cafe (`nrz-zodiaccafe`) | https://git.zweers.ch/nicorenezweers/thezodiac.cafe |
