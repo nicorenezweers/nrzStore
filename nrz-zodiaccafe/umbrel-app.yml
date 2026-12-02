@@ -1,0 +1,61 @@
+manifestVersion: 1
+id: nrz-zodiaccafe
+category: "utilities"
+name: "thezodiac.cafe"
+version: "1.0.0"
+tagline: "Sternzeichen, Kompatibilität, Heilsteine, Kräuter & Mondkalender – thezodiac.cafe"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-zodiaccafe/icon.png"
+port: 8750
+path: ""
+description: >-
+  thezodiac.cafe (auf Deutsch „Das Sternzeichen Cafe") ist eine öffentliche,
+  mehrsprachige Astrologie-Seite: schneller Kompatibilitäts-Check, Wiki für
+  Sternzeichen, Heilsteine und Kräuter, Mondphasen-Kalender, Tests und Blog.
+  Komplett in Rust (axum + maud, nrzUI-Thema), ohne Datenbank.
+
+
+  ## Was die App kann
+
+
+  - **Kompatibilität sofort** – z. B. „Krebs Frau + Widder Mann", mit Punktzahl,
+  Chemie, Reibungspunkten und Tipps, für alle 144 Paare und Rollen.
+
+
+  - **Wiki** – 12 Sternzeichen mit Stärken und Schwächen, Heilsteine und Kräuter
+  mit Filtern, Zuordnungen und Anwendung.
+
+
+  - **Mondkalender** – Mondphasen berechnet, mit Bedeutung für Heilsteine und
+  Sternzeichen; Tagesimpuls pro Zeichen.
+
+
+  - **Tests** – Glückszahl, Glücksheilstein, Element-Test, Sternzeichen- und
+  Aszendent-Rechner.
+
+
+  - **17 Sprachen und SEO** – hreflang, Sitemap, JSON-LD, eigene Vorschaubilder
+  je Seite und Sprache, Arabisch von rechts nach links.
+
+
+  - **Favoriten, Suche, Blog**, AdSense mit ads.txt, Impressum und Datenschutz.
+
+
+  ## Öffentliche Adresse
+
+
+  Der Reverse-Proxy für thezodiac.cafe zeigt auf Port 8750. Canonical und
+  Sitemap nutzen https://thezodiac.cafe (änderbar über ZODIAC_SITE_URL).
+releaseNotes: >-
+  1.0.0: Erste Version - Kompatibilitaet, Sternzeichen, Heilsteine, Kraeuter,
+  Mondkalender, Tests und Blog in 17 Sprachen.
+developer: "nrz"
+website: "https://thezodiac.cafe"
+submitter: "nrz"
+submission: "http://100.78.107.162:8390/nicorenezweers/nrzStore"
+repo: "http://100.78.107.162:8390/nicorenezweers/thezodiac.cafe"
+support: "http://100.78.107.162:8390/nicorenezweers/thezodiac.cafe/issues"
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []
