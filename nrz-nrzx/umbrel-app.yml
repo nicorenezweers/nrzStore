@@ -47,8 +47,8 @@ description: >-
   Schluessel eintragen. Die Agenten arbeiten ohne Rueckfragen und haben
   Zugriff auf Docker des Geraets.
 releaseNotes: >-
-  Erste Version: nrzX als eigene App im nrzStore, OpenRouter mit der
-  vollstaendigen Modellliste direkt in der Auswahl.
+  nrzX 1.1.6 fuer Umbrel (amd64, arm64): OpenRouter verbinden, Anbieter-Logos
+  bei allen Modellen
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzX
 submitter: nrz
