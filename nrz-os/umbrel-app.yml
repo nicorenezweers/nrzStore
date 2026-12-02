@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-os
 category: "networking"
 name: nrzOS
-version: "0.1.0"
+version: "0.2.0"
 tagline: "Ein System statt sechs Apps: Oberflaeche wie Proxmox fuer nrzDashboard, nrzMonitor, nrzNetwork, nrzSecurity, nrzBackup und nrzGit"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-os/icon.png"
 port: 8006
@@ -42,7 +42,8 @@ description: >-
   (nrz-dns) darf daneben nicht laufen. Die Engine nrzGit nutzt SSH-Port 2381;
   die App nrzGit bleibt installiert, nrzOS wird von ihr geladen.
 releaseNotes: >-
-  0.1.0: Erste Version im nrzStore.
+  nrzOS 0.2.0: Alles aus nrzNetwork und nrzGit uebernehmen (Migration per
+  MCP), Anmeldefehler sichtbar, neues Logo
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzOS
 submitter: nrz
