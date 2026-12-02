@@ -1,0 +1,4 @@
+dependencies: {}
+autoStart: true
+# Keine eigene Anmeldung: die umbrelOS-Anmeldung bleibt vor der Oberflaeche.
+appProxyAuthEnabled: true

@@ -1,0 +1,48 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: nrz-creepypasta-studio_web_1
+      APP_PORT: 8760
+    container_name: nrz-creepypasta-studio_app_proxy_1
+
+  web:
+    # Gepinntes Debian (Multi-Arch). Kein eigenes Image: hooks/pre-start laedt Backend (Rust,
+    # axum + SQLite, statisch gelinkt) und Oberflaeche (Dioxus/WASM + nrzUI) fuer die Architektur
+    # dieses Geraets aus dem nrzCreepypastaStudio-Repo (Zweig umbrel) nach ${APP_DATA_DIR}/app.
+    image: debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+    container_name: nrz-creepypasta-studio_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    working_dir: /data
+    command: ["/app/nrzcps"]
+    stop_grace_period: 20s
+    environment:
+      - TZ=Europe/Zurich
+      - RUST_LOG=warn,nrzcps=info
+      - NRZCPS_UI_BIND=0.0.0.0:8760
+      - NRZCPS_API_BIND=0.0.0.0:8761
+      - NRZCPS_DATA=/data
+      - NRZCPS_WEB_DIR=/app/web
+      # Backend-API (Port 8761) nur mit Token
+      - NRZCPS_API_TOKEN=${APP_PASSWORD}
+      # Anmeldungen der KI-CLIs (claude, gemini, codex, grok) und eigene Programme in /data/bin
+      - HOME=/data/home
+      - APP_VERSION=${APP_VERSION}
+    ports:
+      - "8761:8761/tcp"
+    volumes:
+      - ${APP_DATA_DIR}/app:/app:ro
+      - ${APP_DATA_DIR}/data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

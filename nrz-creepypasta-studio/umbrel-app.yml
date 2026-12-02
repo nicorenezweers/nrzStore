@@ -1,0 +1,56 @@
+manifestVersion: 1
+id: nrz-creepypasta-studio
+category: media
+name: nrzCreepypastaStudio
+version: "0.1.0"
+tagline: "Creepypasta-Archiv mit Scraper, KI-Uebersetzung und Video-Daten"
+icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-creepypasta-studio/icon.png
+port: 8760
+path: ""
+description: >-
+  nrzCreepypastaStudio sammelt Horrorgeschichten aus Subreddits (z. B. r/nosleep,
+  r/creepypasta), von creepypasta.com und creepypastastories.com in einer SQLite-Datenbank -
+  immer mit Link, Autor, Datum und urspruenglicher Quelle. Backend und Oberflaeche sind in
+  Rust geschrieben (axum, Dioxus mit nrzUI).
+
+
+  ## Was die App kann
+
+
+  - **Scraper** - Subreddits hinzufuegen, Modus Neu/Hot/Top/Alles, automatische Laeufe pro
+  Quelle; creepypasta.com inklusive Top-Ranked-Bewertungen.
+
+
+  - **Index** - Volltextsuche, Lesezeit und geschaetzte Videolaenge pro Sprache, Qualitaetswert
+  und Sortierung "Gut & neu".
+
+
+  - **Uebersetzungen** - per Rechtsklick in Englisch, Spanisch, Deutsch, Portugiesisch,
+  Russisch, Franzoesisch, Japanisch, Koreanisch, Polnisch und Italienisch; mit Claude Code,
+  Gemini, Codex oder Grok ueber deren CLI oder ueber OpenRouter. Nie automatisch, ausser es
+  ist eingeschaltet.
+
+
+  - **Videos** - YouTube-Videos pro Sprache mit Aufrufen, Wiedergabezeit, Klickrate usw.;
+  jede Aktualisierung bleibt als Verlauf.
+
+
+  - **Daten** - Export aller Geschichten mit Quelle, Signalen, Uebersetzungen und
+  Video-Kennzahlen als JSON Lines; eigene Backend-API auf Port 8761 (Bearer-Token =
+  App-Passwort).
+releaseNotes: >-
+  Erste Version: Scraper fuer Reddit, creepypasta.com und
+  creepypastastories.com, SQLite-Index mit Lesezeit und Videolaenge,
+  KI-Uebersetzung per Rechtsklick in 10 Sprachen, Video-Performance und
+  JSONL-Export.
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/nrzCreepypastaStudio
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/nrzCreepypastaStudio
+support: http://100.78.107.162:8390/nicorenezweers/nrzCreepypastaStudio/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []
