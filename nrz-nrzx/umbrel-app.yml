@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-nrzx
 category: developer
 name: nrzX
-version: "1.1.7"
+version: "1.1.6"
 tagline: Coding-Agenten im Browser, mit OpenRouter und nrzGit
 icon: https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzx/icon.png
 port: 8412
@@ -48,8 +48,10 @@ description: >-
   Schluessel eintragen. Die Agenten arbeiten ohne Rueckfragen und haben
   Zugriff auf Docker des Geraets.
 releaseNotes: >-
-  Erste Version: nrzX als eigene App im nrzStore, OpenRouter mit der
-  vollstaendigen Modellliste direkt in der Auswahl.
+  OpenRouter hat jetzt einen eigenen Bereich mit Logo unter Einstellungen ->
+  Agenten ("OpenRouter verbinden"). Jedes Modell in der Auswahl zeigt das
+  Logo seines Anbieters; ein OpenRouter-Modell nimmt automatisch das Konto
+  mit dem OpenRouter-Schluessel.
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzX
 submitter: nrz
