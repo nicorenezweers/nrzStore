@@ -53,10 +53,7 @@ description: >-
   3. Fuer Entbannungsantraege und die Kick-/X-Anmeldung Port 8901 ueber einen Reverse-Proxy
   freigeben und die Adresse unter Einstellungen eintragen.
 releaseNotes: >-
-  Neu: Sprachkanaele im Discord-Client (wer ist drin, Mitglieder per Ziehen
-  verschieben, trennen, stummschalten), kompletter Nachrichtenverlauf ladbar,
-  CLI dieter fuer Claude Code (Server ansehen, per Plan neu aufsetzen, Bilder,
-  Emojis, Server-Symbol).
+  Neues Image nicorenezweers/nrzdieter:1.2.0.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzDietersZentrale
 submitter: nrz
