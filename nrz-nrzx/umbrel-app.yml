@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-nrzx
 category: developer
 name: nrzX
-version: "1.1.6"
+version: "1.1.7"
 tagline: Coding-Agenten im Browser, mit OpenRouter und nrzGit
 icon: https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-nrzx/icon.png
 port: 8412
@@ -20,9 +20,10 @@ description: >-
   Home-Verzeichnis, z. B. zwei Claude-Code-Abos oder getrennte
   OpenCode-Sitzungen.
 
-  - **OpenRouter** - unter Agenten ein OpenCode-Konto mit dem Schlüssel von
-  openrouter.ai anlegen. nrzX holt dann die vollständige Modellliste von
-  OpenRouter und zeigt alle Modelle durchsuchbar in der Auswahl.
+  - **OpenRouter** - unter Agenten oben "OpenRouter verbinden" und den
+  Schluessel von openrouter.ai einfuegen. nrzX holt die vollstaendige
+  Modellliste und zeigt alle Modelle mit dem Logo ihres Anbieters
+  durchsuchbar in der Auswahl.
 
   - **Subagenten** - ein Agent startet weitere Agenten parallel, jeden im
   eigenen Git-Worktree, und wartet auf sie.
@@ -43,12 +44,12 @@ description: >-
   ist schon eingetragen; fuer Links im Browser optional z. B.
   http://umbrel.local:8390. Unter Werkzeuge die gewuenschten Agenten
   installieren, unter Agenten Konten anlegen und anmelden. Fuer OpenRouter:
-  OpenCode-Konto mit Anmeldeart "OpenRouter (alle Modelle)" anlegen und den
+  OpenCode installieren, unter Agenten "OpenRouter verbinden" waehlen und den
   Schluessel eintragen. Die Agenten arbeiten ohne Rueckfragen und haben
   Zugriff auf Docker des Geraets.
 releaseNotes: >-
-  nrzX 1.1.6 fuer Umbrel (amd64, arm64): OpenRouter verbinden, Anbieter-Logos
-  bei allen Modellen
+  Erste Version: nrzX als eigene App im nrzStore, OpenRouter mit der
+  vollstaendigen Modellliste direkt in der Auswahl.
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzX
 submitter: nrz
