@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-bench
 category: developer
 name: nrzVS
-version: "1.17.0"
+version: "1.18.0"
 tagline: "Vergleichsportal: KI, Grafikkarten, CPUs, Browser, Programmiersprachen, Spiele-FPS und PC-Builder"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-bench/icon.png
 port: 8550
@@ -93,9 +93,10 @@ description: >-
   bench.zweers.ch leitet die App dauerhaft auf die neue um. Aufrufe ueber http leitet die
   App dauerhaft auf https um.
 releaseNotes: >-
-  AdSense nach Richtlinien: feste Kennung, keine Anzeigen auf Fehlerseiten,
-  Anker-Anzeigen verdecken die Navigation nicht mehr, AdSense-Crawler in
-  robots.txt freigegeben.
+  KI-Releases wieder aktuell: neue Modelle kommen jetzt zusaetzlich von AI
+  Release Tracker und Opper und erscheinen sofort. Neuer Abschnitt zum
+  Streamen (OBS-Encoder, Qualitaet) auf Grafikkarten- und PC-Seiten, in allen
+  Sprachen.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzVS
 submitter: nrz
