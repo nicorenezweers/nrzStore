@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-creepypasta-studio
 category: media
 name: nrzCreepypastaStudio
-version: "0.1.2"
+version: "0.1.3"
 tagline: "Creepypasta-Archiv mit Scraper, KI-Uebersetzung und Video-Daten"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-creepypasta-studio/icon.png
 port: 8760
@@ -39,7 +39,8 @@ description: >-
   Video-Kennzahlen als JSON Lines; eigene Backend-API auf Port 8761 (Bearer-Token =
   App-Passwort).
 releaseNotes: >-
-  Reddit ohne Login ueber Arctic-Shift-Archiv
+  Reddit ohne Login ueber Arctic Shift (seit 0.1.2); creepypastastories.com
+  bricht nicht mehr bei leeren Antworten ab
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzCreepypastaStudio
 submitter: nrz
