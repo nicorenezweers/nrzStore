@@ -9,7 +9,7 @@ services:
   web:
     # Eigenes Image aus der nrzGit-Registry (amd64 + arm64, gebaut mit `cargo xtask image`, ohne
     # Dockerfile): nur das statische Programm (Rust, axum + SQLite, Oberflaeche eingebettet).
-    image: localhost:8390/nicorenezweers/nrzdieter:1.3.0@sha256:b223254146d2697d5895f3e8556cd1391d3ce81e31572267afa98a5fea2a8ea5
+    image: localhost:8390/nicorenezweers/nrzdieter:1.3.1@sha256:724faf140d6bc65c889bcf73d4e20196a88f853a141daf7e7fcec8b34d7535d0
     container_name: nrz-dieter_web_1
     restart: unless-stopped
     init: true
