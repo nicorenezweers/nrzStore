@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-dieter
 category: social
 name: nrzDieter
-version: "1.1.1"
+version: "1.2.0"
 tagline: "KI-Moderator Dieter fuer Discord, Twitch, YouTube, Kick und X"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-dieter/icon.png
 port: 8900
@@ -53,11 +53,10 @@ description: >-
   3. Fuer Entbannungsantraege und die Kick-/X-Anmeldung Port 8901 ueber einen Reverse-Proxy
   freigeben und die Adresse unter Einstellungen eintragen.
 releaseNotes: >-
-  Neuer Name nrzDieter und neues Logo. Discord-Client im Discord-Stil mit
-  Kanaelen, Rollen, allen Berechtigungen, Mitgliedern und
-  Server-Einstellungen. KI-Anbieter Claude, ChatGPT (Abo-Anmeldung), Grok und
-  OpenRouter mit eigenem Modell pro Aufgabe; zweistufige Moderation; Discord
-  und Stream-Chat komplett getrennt.
+  Neu: Sprachkanaele im Discord-Client (wer ist drin, Mitglieder per Ziehen
+  verschieben, trennen, stummschalten), kompletter Nachrichtenverlauf ladbar,
+  CLI dieter fuer Claude Code (Server ansehen, per Plan neu aufsetzen, Bilder,
+  Emojis, Server-Symbol).
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzDietersZentrale
 submitter: nrz
