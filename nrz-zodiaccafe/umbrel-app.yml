@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-zodiaccafe
 category: "utilities"
 name: "thezodiac.cafe"
-version: "1.0.0"
+version: "1.0.1"
 tagline: "Sternzeichen, Kompatibilität, Heilsteine, Kräuter & Mondkalender – thezodiac.cafe"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-zodiaccafe/icon.png"
 port: 8750
@@ -46,8 +46,7 @@ description: >-
   Der Reverse-Proxy für thezodiac.cafe zeigt auf Port 8750. Canonical und
   Sitemap nutzen https://thezodiac.cafe (änderbar über ZODIAC_SITE_URL).
 releaseNotes: >-
-  1.0.0: Erste Version - Kompatibilitaet, Sternzeichen, Heilsteine, Kraeuter,
-  Mondkalender, Tests und Blog in 17 Sprachen.
+  1.0.1: Impressum - Anschrift nach Paragraf 5 DDG zeilenweise.
 developer: "nrz"
 website: "https://thezodiac.cafe"
 submitter: "nrz"
