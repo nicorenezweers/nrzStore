@@ -26,6 +26,10 @@ description: >-
   von nrzOS gilt auch dort.
 
 
+  - **Uebernehmen** - Daten und Einstellungen einer bestehenden nrzNetwork-
+  oder nrzGit-Installation per MCP-Schluessel in die Engine uebernehmen.
+
+
   - **MCP-Gateway** - `/mcp` buendelt die Werkzeuge aller Engines und von
   nrzOS selbst hinter einem Schluessel.
 
@@ -49,4 +53,5 @@ dependencies:
   - nrz-git
 defaultUsername: "admin"
 defaultPassword: "$APP_PASSWORD"
+deterministicPassword: true
 gallery: []

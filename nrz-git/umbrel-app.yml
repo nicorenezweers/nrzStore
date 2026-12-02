@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-git
 category: developer
 name: nrzGit
-version: "1.2.0"
+version: "1.3.0"
 tagline: Git-Plattform wie Forgejo - komplett in Rust
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-git/icon.png
 port: 8390
@@ -73,11 +73,9 @@ description: >-
   `ssh://git@<umbrel>:2380/<besitzer>/<repo>.git` (SSH-Schluessel in den
   Einstellungen hinterlegen).
 releaseNotes: >-
-  Public Public: Suchmaschinen sehen nur noch die Startseite und die
-  Projekte - Dateien, Commits, Branches und Tags bekommen noindex. Dazu
-  Sitemap, robots.txt, Titel, Beschreibung und Vorschau je Projekt. Die
-  Oberflaeche gibt es jetzt in 13 Sprachen (u. a. Englisch, Spanisch,
-  Franzoesisch, Russisch, Chinesisch, Japanisch).
+  Umzug: die ganze Instanz (Benutzer, Repositories, Issues, Einstellungen)
+  laesst sich per MCP exportieren und in eine andere nrzGit-Instanz oder die
+  Engine nrzGit in nrzOS importieren.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzGit
 submitter: nrz
