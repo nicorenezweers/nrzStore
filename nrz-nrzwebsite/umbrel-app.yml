@@ -20,9 +20,7 @@ description: >-
   Port 8441 ist die öffentliche Seite, ohne Umbrel-Login. Der Knopf der App
   öffnet dieselbe Seite.
 releaseNotes: >-
-  Responsiver: Am PC und auf Tablets stehen Kopf und Kanäle nebeneinander, die
-  Knöpfe zweispaltig. Auf dem Handy passen Größen sich der Bildschirmhöhe an,
-  damit alle Kanäle ohne Scrollen sichtbar sind.
+  Neues Image nicorenezweers/nrz-website:1.19.0.
 developer: "nrz"
 website: "https://nicorenezweers.com"
 submitter: "nrz"
