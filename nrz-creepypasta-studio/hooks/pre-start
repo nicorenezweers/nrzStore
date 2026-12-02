@@ -3,12 +3,13 @@ set -euo pipefail
 
 APP_DIR="${APP_DATA_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
-# nrzCreepypastaStudio kommt ohne eigenes Image: Server (Rust) und Oberflaeche (Dioxus/WASM) liegen im
-# nrzCreepypastaStudio-Repo auf nrzGit auf diesem Geraet (Zweig `umbrel`, Tag unten, gebaut mit
-# scripts/umbrel-release.sh). Beim ersten Start und nach Updates werden sie fuer die Architektur
-# dieses Geraets nach app/ geladen und geprueft.
+# nrzCreepypastaStudio kommt ohne eigenes Image und ohne Login: Backend (Rust, statisch) und
+# Oberflaeche (Dioxus/WASM) liegen im oeffentlichen Paket-Repo nrzCreepypastaStudio-umbrel auf
+# nrzGit auf diesem Geraet (Zweig `umbrel`, Tag unten, gebaut mit scripts/umbrel-release.sh im
+# privaten Repo nrzCreepypastaStudio). Beim ersten Start und nach Updates werden sie fuer die
+# Architektur dieses Geraets nach app/ geladen und geprueft.
 RELEASE="umbrel-0.1.0"
-BASE="http://localhost:8390/nicorenezweers/nrzCreepypastaStudio/raw/tag/${RELEASE}"
+BASE="http://localhost:8390/nicorenezweers/nrzCreepypastaStudio-umbrel/raw/tag/${RELEASE}"
 
 case "$(uname -m)" in
   x86_64 | amd64) ARCH=amd64 ;;

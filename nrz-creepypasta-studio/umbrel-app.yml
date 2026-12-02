@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-creepypasta-studio
 category: media
 name: nrzCreepypastaStudio
-version: "0.1.0"
+version: "0.1.1"
 tagline: "Creepypasta-Archiv mit Scraper, KI-Uebersetzung und Video-Daten"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-creepypasta-studio/icon.png
 port: 8760
@@ -39,10 +39,8 @@ description: >-
   Video-Kennzahlen als JSON Lines; eigene Backend-API auf Port 8761 (Bearer-Token =
   App-Passwort).
 releaseNotes: >-
-  Erste Version: Scraper fuer Reddit, creepypasta.com und
-  creepypastastories.com, SQLite-Index mit Lesezeit und Videolaenge,
-  KI-Uebersetzung per Rechtsklick in 10 Sprachen, Video-Performance und
-  JSONL-Export.
+  Behebt den Start auf umbrelOS: das Programm kommt jetzt aus dem
+  oeffentlichen Paket-Repo nrzCreepypastaStudio-umbrel.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzCreepypastaStudio
 submitter: nrz
