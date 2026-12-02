@@ -14,6 +14,7 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 |-----|--------|
 | nrzAnalytics (`nrz-analytics`) | https://git.zweers.ch/nicorenezweers/nrzAnalytics |
 | nrzBackup (`nrz-backup`) | https://git.zweers.ch/nicorenezweers/nrzBackup |
+| nrzCreepypastaStudio (`nrz-creepypasta-studio`) | https://git.zweers.ch/nicorenezweers/nrzCreepypastaStudio |
 | nrzCodeMobile (`nrz-code-mobile`) | https://git.zweers.ch/nicorenezweers/nrzCode |
 | nrzCode (`nrz-code`) | https://git.zweers.ch/nicorenezweers/nrzCode |
 | nrzDashboard (`nrz-dashboard`) | https://git.zweers.ch/nicorenezweers/nrzDashboard |
