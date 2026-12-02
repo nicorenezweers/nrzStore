@@ -6,7 +6,7 @@ APP_DIR="${APP_DATA_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 # zodiaccafe kommt ohne eigenes Image: das Programm liegt im Repo auf nrzGit
 # (Zweig umbrel, Tag unten). Beim ersten Start und nach Updates wird es fuer die
 # Architektur dieses Geraets nach app/ geladen.
-RELEASE="umbrel-1.0.0"
+RELEASE="umbrel-1.0.1"
 BASE="http://localhost:8390/nicorenezweers/thezodiac.cafe/raw/tag/${RELEASE}"
 
 case "$(uname -m)" in
