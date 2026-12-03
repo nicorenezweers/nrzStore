@@ -27,7 +27,7 @@ description: >-
   Gateway und Adressen.
 
   - **DNS** - Zonen und Records, Sperren und Listen, Zwischenspeicher,
-  Abfrageprotokoll, Aufloesen und Pruefung. Der Server lauscht auf Port 5353
+  Abfrageprotokoll, Aufloesen und Pruefung. Der Server lauscht auf Port 5300
   (UDP und TCP). Der Reverse-Proxy lauscht auf Port 8088 (`NRZOS_PROXY`).
   DoT, DoH und DNSSEC sind nicht dabei.
 
@@ -60,9 +60,8 @@ description: >-
   Tresor den Schluessel aus diesem Passwort ab. Ein spaeteres Aendern des
   Passworts ohne `NRZOS_SECRET` macht den Tresor unlesbar.
 releaseNotes: >-
-  nrzOS 1.2.1: Paket für umbrelOS
-
-  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  nrzOS 1.2.1: Oeffnen startet wieder, DNS lauscht auf Port 5300 statt 5353
+  (mDNS des Hosts)
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzOS
 submitter: nrz
