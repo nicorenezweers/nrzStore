@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-os
 category: "developer"
 name: nrzOS
-version: "1.1.0"
+version: "1.2.0"
 tagline: "Docker-Verwaltung: Container, Netze, Analytik, Sicherungen und Post-Quanten-Metadaten"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-os/icon.png"
 port: 8020
@@ -51,8 +51,11 @@ description: >-
   ihr damit weitreichende Rechte auf dem Geraet. Ohne `NRZOS_SECRET` leitet der
   Tresor den Schluessel aus diesem Passwort ab.
 releaseNotes: >-
-  nrzOS 1.1.0: Analytik mit Roh- und Minutenwerten, Docker-Netze, Sicherungen
-  und Post-Quanten-Tresor fuer alle Metadaten. Oberflaeche dichter und grau.
+  nrzOS 1.2.0: Messreihen, DNS, Git und Sicherungsquellen.
+
+  Host und Container ueber Sekunden, Minuten und Stunden. DNS mit Zonen,
+  Sperren und Reverse-Proxy. Git mit Smart-HTTP, Issues, Wiki und Releases.
+  Quellen mit Grossvater-Vater-Sohn.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzOS
 submitter: nrz
