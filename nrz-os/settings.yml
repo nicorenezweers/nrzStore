@@ -1,4 +1,0 @@
-dependencies: {}
-autoStart: true
-# nrzOS hat eine eigene Anmeldung (admin + APP_PASSWORD)
-appProxyAuthEnabled: false

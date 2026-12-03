@@ -24,7 +24,7 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzGamePanel (`nrz-gamepanel`) | https://git.zweers.ch/nicorenezweers/nrzGamePanel |
 | nrzMail (`nrz-mail`) | https://git.zweers.ch/nicorenezweers/nrzMail |
 | nrzMonitor (`nrz-monitor`) | https://git.zweers.ch/nicorenezweers/nrzMonitor |
-| nrzOS (`nrz-os`) | https://git.zweers.ch/nicorenezweers/nrzOS |
+| nrzDocker (`nrz-docker`) | https://git.zweers.ch/nicorenezweers/nrzDocker |
 | nrzMusic (`nrz-music`) | https://git.zweers.ch/nicorenezweers/nrzMusic |
 | nrzSearch (`nrz-nrz-search`) | https://git.zweers.ch/nicorenezweers/nrzSearch |
 | nrzPaper (`nrz-paper`) | https://git.zweers.ch/nicorenezweers/nrzPaper |

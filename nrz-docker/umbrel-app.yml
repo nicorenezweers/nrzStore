@@ -1,0 +1,54 @@
+manifestVersion: 1
+id: nrz-docker
+category: "developer"
+name: nrzDocker
+version: "1.0.0"
+tagline: "Docker-Verwaltung im Stil von Proxmox: Container, Abbilder, Volumes, Analytik und Ressourcenlimits"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-docker/icon.png"
+port: 8006
+path: ""
+description: >-
+  nrzDocker ist eine Weboberflaeche im Stil von Proxmox VE - komplett in Rust
+  (Axum + Dioxus, nrzUI) - fuer die Docker-Container auf umbrelOS.
+
+
+  ## Was die App kann
+
+
+  - **Container** - erstellen (Ports, Umgebung, Befehl, Limits), starten,
+  stoppen, neu starten, pausieren, kill, entfernen, umbenennen.
+
+  - **Analytik** - CPU, Speicher, Netz und Datentraeger je Container und fuer
+  den Host, mit Verlauf und Raten.
+
+  - **Ressourcen** - CPU- und Speicher-Limits, Aenderung live ohne
+  Neuerstellung.
+
+  - **Logs und Einstellungen** - Ausgabe mit Zeitstempel, Neustart-Richtlinie,
+  Gefahrenbereich.
+
+  - **Abbilder und Volumes** - Abbilder laden und entfernen, Volumes verwalten.
+
+  - **Aufgabenprotokoll** - jede Aenderung mit Startzeit, Ende und Status.
+
+
+  ## Erste Schritte
+
+
+  Anmelden mit `admin` und dem angezeigten Passwort. nrzDocker braucht Zugriff
+  auf den Docker-Daemon (`/var/run/docker.sock`); wer die App installiert, gibt
+  ihr damit weitreichende Rechte auf dem Geraet.
+releaseNotes: >-
+  nrzDocker 1.0.0: Erste Version als Nachfolger von nrzOS. Container mit
+  Analytik und Ressourcenlimits, Abbilder, Volumes, Logs, Aufgabenprotokoll.
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/nrzDocker
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/nrzDocker
+support: http://100.78.107.162:8390/nicorenezweers/nrzDocker/issues
+dependencies: []
+defaultUsername: "admin"
+defaultPassword: "$APP_PASSWORD"
+deterministicPassword: true
+gallery: []
