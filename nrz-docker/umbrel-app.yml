@@ -5,7 +5,7 @@ name: nrzDocker
 version: "1.0.0"
 tagline: "Docker-Verwaltung im Stil von Proxmox: Container, Abbilder, Volumes, Analytik und Ressourcenlimits"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-docker/icon.png"
-port: 8006
+port: 8020
 path: ""
 description: >-
   nrzDocker ist eine Weboberflaeche im Stil von Proxmox VE - komplett in Rust
