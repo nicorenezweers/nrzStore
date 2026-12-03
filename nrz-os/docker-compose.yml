@@ -2,30 +2,30 @@ services:
   # Injected by umbrelOS. Die Oberflaeche lauscht im Container auf 8080.
   app_proxy:
     environment:
-      APP_HOST: nrz-docker_app_1
+      APP_HOST: nrz-os_app_1
       APP_PORT: 8080
-    container_name: nrz-docker_app_proxy_1
+    container_name: nrz-os_app_proxy_1
 
   app:
-    # Gepinntes Debian bookworm (glibc 2.36). nrzDocker ist kein eigenes Image: hooks/pre-start laedt
-    # Server und Oberflaeche fuer die Architektur dieses Geraets aus dem nrzDocker-Repo (Zweig umbrel)
+    # Gepinntes Debian bookworm (glibc 2.36). nrzOS ist kein eigenes Image: hooks/pre-start laedt
+    # Server und Oberflaeche fuer die Architektur dieses Geraets aus dem nrzOS-Repo (Zweig umbrel)
     # nach ${APP_DATA_DIR}/app.
     image: buildpack-deps:bookworm-scm@sha256:b5e40d97255739ddf46ddaace0cc99d3b18ed1cf593aa764deb89aac1e10be49
-    container_name: nrz-docker_app_1
+    container_name: nrz-os_app_1
     restart: unless-stopped
     init: true
     # Root, damit der Docker-Socket lesbar ist (wie bei anderen Docker-Verwaltungen).
     user: "0:0"
     working_dir: /app
-    command: ["/app/nrzdocker"]
+    command: ["/app/nrzos"]
     stop_grace_period: 30s
     environment:
       - TZ=Europe/Zurich
-      - NRZDOCKER_ADDR=0.0.0.0:8080
-      - NRZDOCKER_DATA=/data
-      - NRZDOCKER_WEB=/app/www
-      - NRZDOCKER_PASSWORD=${APP_PASSWORD}
-      - NRZDOCKER_NODE=umbrelOS
+      - NRZOS_ADDR=0.0.0.0:8080
+      - NRZOS_DATA=/data/nrzos
+      - NRZOS_WEB=/app/www
+      - NRZOS_PASSWORD=${APP_PASSWORD}
+      - NRZOS_NODE=umbrelOS
       - DOCKER_HOST=unix:///var/run/docker.sock
       # Erzwingt pro Release einen frischen Container.
       - APP_VERSION=${APP_VERSION}

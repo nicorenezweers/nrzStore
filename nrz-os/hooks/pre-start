@@ -3,16 +3,16 @@ set -euo pipefail
 
 APP_DIR="${APP_DATA_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
-# nrzDocker kommt ohne eigenes Image: Server und Oberfläche liegen als Paket je Architektur im
-# nrzDocker-Repo auf nrzGit (Zweig `umbrel`, Tag unten, gebaut mit scripts/umbrel-release.sh).
+# nrzOS kommt ohne eigenes Image: Server und Oberfläche liegen als Paket je Architektur im
+# nrzOS-Repo auf nrzGit (Zweig `umbrel`, Tag unten, gebaut mit scripts/umbrel-release.sh).
 # Beim ersten Start und nach Updates wird es für dieses Gerät nach app/ geladen und geprüft.
-RELEASE="umbrel-1.0.0"
-BASE="http://localhost:8390/nicorenezweers/nrzDocker/raw/tag/${RELEASE}"
+RELEASE="umbrel-1.0.1"
+BASE="http://localhost:8390/nicorenezweers/nrzOS/raw/tag/${RELEASE}"
 
 case "$(uname -m)" in
   x86_64 | amd64) ARCH=amd64 ;;
   aarch64 | arm64) ARCH=arm64 ;;
-  *) echo "nrzDocker: unsupported architecture $(uname -m)" >&2; exit 1 ;;
+  *) echo "nrzOS: unsupported architecture $(uname -m)" >&2; exit 1 ;;
 esac
 
 mkdir -p "${APP_DIR}/data"
@@ -29,13 +29,13 @@ download() {
     fi
   }
   fetch SHA256SUMS || return 1
-  fetch "nrzdocker-${ARCH}.tar.gz" || return 1
-  (cd "${TMP}" && grep -E " nrzdocker-${ARCH}\.tar\.gz$" SHA256SUMS | sha256sum -c --quiet -) || return 1
+  fetch "nrzos-${ARCH}.tar.gz" || return 1
+  (cd "${TMP}" && grep -E " nrzos-${ARCH}\.tar\.gz$" SHA256SUMS | sha256sum -c --quiet -) || return 1
 
   NEW="${APP_DIR}/app.new"
   rm -rf "${NEW}"
   mkdir -p "${NEW}"
-  tar -xzf "${TMP}/nrzdocker-${ARCH}.tar.gz" -C "${NEW}"
+  tar -xzf "${TMP}/nrzos-${ARCH}.tar.gz" -C "${NEW}"
   echo "${RELEASE}-${ARCH}" > "${NEW}/.release"
 
   rm -rf "${APP_DIR}/app.old"
@@ -47,10 +47,10 @@ download() {
 if [ "$(cat "${APP_DIR}/app/.release" 2>/dev/null || true)" != "${RELEASE}-${ARCH}" ]; then
   if ! download; then
     # nrzGit nicht erreichbar: mit dem bisherigen Paket weiterlaufen statt gar nicht zu starten
-    if [ -x "${APP_DIR}/app/nrzdocker" ]; then
-      echo "nrzDocker: ${RELEASE} nicht von nrzGit (Port 8390) ladbar, bisherige Version bleibt" >&2
+    if [ -x "${APP_DIR}/app/nrzos" ]; then
+      echo "nrzOS: ${RELEASE} nicht von nrzGit (Port 8390) ladbar, bisherige Version bleibt" >&2
     else
-      echo "nrzDocker: Paket nicht von nrzGit (Port 8390) ladbar - ist die App nrzGit installiert und gestartet?" >&2
+      echo "nrzOS: Paket nicht von nrzGit (Port 8390) ladbar - ist die App nrzGit installiert und gestartet?" >&2
       exit 1
     fi
   fi
