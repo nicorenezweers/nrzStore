@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-os
 category: "developer"
 name: nrzOS
-version: "1.2.0"
+version: "1.2.1"
 tagline: "Docker, Messreihen, DNS, Git und Sicherungen mit Post-Quanten-Metadaten"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-os/icon.png"
 port: 8020
@@ -60,11 +60,9 @@ description: >-
   Tresor den Schluessel aus diesem Passwort ab. Ein spaeteres Aendern des
   Passworts ohne `NRZOS_SECRET` macht den Tresor unlesbar.
 releaseNotes: >-
-  nrzOS 1.2.0: Messreihen, DNS, Git und Sicherungsquellen.
+  nrzOS 1.2.1: Paket für umbrelOS
 
-  Host und Container ueber Sekunden, Minuten und Stunden. DNS mit Zonen,
-  Sperren und Reverse-Proxy. Git mit Smart-HTTP, Issues, Wiki und Releases.
-  Quellen mit Grossvater-Vater-Sohn.
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzOS
 submitter: nrz

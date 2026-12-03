@@ -6,7 +6,7 @@ APP_DIR="${APP_DATA_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 # nrzOS kommt ohne eigenes Image: Server und Oberfläche liegen als Paket je Architektur im
 # nrzOS-Repo auf nrzGit (Zweig `umbrel`, Tag unten, gebaut mit scripts/umbrel-release.sh).
 # Beim ersten Start und nach Updates wird es für dieses Gerät nach app/ geladen und geprüft.
-RELEASE="umbrel-1.2.0"
+RELEASE="umbrel-1.2.1"
 BASE="http://localhost:8390/nicorenezweers/nrzOS/raw/tag/${RELEASE}"
 
 case "$(uname -m)" in
