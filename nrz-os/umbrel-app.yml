@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-os
 category: "developer"
 name: nrzOS
-version: "1.0.1"
+version: "1.1.0"
 tagline: "Docker-Verwaltung im Stil von Proxmox: Container, Abbilder, Volumes, Analytik und Ressourcenlimits"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-os/icon.png"
 port: 8020
@@ -39,8 +39,7 @@ description: >-
   auf den Docker-Daemon (`/var/run/docker.sock`); wer die App installiert, gibt
   ihr damit weitreichende Rechte auf dem Geraet.
 releaseNotes: >-
-  nrzOS 1.0.1: Umbenennung von nrzDocker. Container mit
-  Analytik und Ressourcenlimits, Abbilder, Volumes, Logs, Aufgabenprotokoll.
+  nrzOS 1.1.0
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzOS
 submitter: nrz
