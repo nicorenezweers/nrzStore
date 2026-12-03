@@ -7,7 +7,7 @@ APP_DIR="${APP_DATA_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 # nrzNetwork, nrzSecurity, nrzBackup, nrzGit) liegen als ein Paket je Architektur im nrzOS-Repo auf
 # nrzGit (Zweig `umbrel`, Tag unten, gebaut mit scripts/umbrel-release.sh). Beim ersten Start und
 # nach Updates wird es fuer dieses Geraet nach app/ geladen und geprueft.
-RELEASE="umbrel-0.2.0"
+RELEASE="umbrel-0.3.0"
 BASE="http://localhost:8390/nicorenezweers/nrzOS/raw/tag/${RELEASE}"
 
 case "$(uname -m)" in
