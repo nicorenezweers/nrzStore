@@ -3,7 +3,7 @@ id: nrz-os
 category: "developer"
 name: nrzOS
 version: "1.2.0"
-tagline: "Docker-Verwaltung: Container, Netze, Analytik, Sicherungen und Post-Quanten-Metadaten"
+tagline: "Docker, Messreihen, DNS, Git und Sicherungen mit Post-Quanten-Metadaten"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-os/icon.png"
 port: 8020
 path: ""
@@ -19,15 +19,23 @@ description: >-
   - **Container** - erstellen (Ports, Umgebung, Befehl, Limits), starten,
   stoppen, neu starten, pausieren, kill, entfernen, umbenennen.
 
-  - **Analytik** - CPU, Speicher, Netz und Datentraeger je Container und fuer
-  den Host. Rohdaten und Minutenwerte (Mittel, Minimum, Maximum), Perzentil,
-  Ereignisse, Alarme und Prozesse.
+  - **Messreihen** - CPU, Last, Speicher, Prozesse, Platten, Netz und Sensoren
+  des Hosts, dazu CPU, Speicher, Netz und Datentraeger je Container. Sekunden,
+  Minuten und Stunden, mit Mittel, Minimum und Maximum.
 
-  - **Netz** - Docker-Netze anlegen, Container verbinden und trennen, Subnetz,
+  - **Docker-Netze** - Netze anlegen, Container verbinden und trennen, Subnetz,
   Gateway und Adressen.
 
-  - **Sicherung** - Auftraege mit Zeitplan und Aufbewahrung. Inspect-Daten und
-  optionale Einhaengungen, verschluesselt abgelegt.
+  - **DNS** - Zonen und Records, Sperren und Listen, Zwischenspeicher,
+  Abfrageprotokoll, Aufloesen und Pruefung. Der Server lauscht auf Port 5353
+  (UDP und TCP). Der Reverse-Proxy lauscht auf Port 8088 (`NRZOS_PROXY`).
+  DoT, DoH und DNSSEC sind nicht dabei.
+
+  - **Git** - Repositories, Commits, Issues, Wiki, Releases und Smart-HTTP
+  mit Anmeldung `admin`. Ohne Paket-Registry, SSH und Mehrbenutzer.
+
+  - **Sicherung** - Auftraege und Quellen (Pfad, HTTP, Container-Inspect) mit
+  Zeitplan und Grossvater-Vater-Sohn. Archive liegen im Tresor.
 
   - **Ressourcen** - CPU- und Speicher-Limits, Aenderung live ohne
   Neuerstellung.
@@ -49,7 +57,8 @@ description: >-
   Anmelden mit `admin` und dem angezeigten Passwort. nrzOS braucht Zugriff
   auf den Docker-Daemon (`/var/run/docker.sock`); wer die App installiert, gibt
   ihr damit weitreichende Rechte auf dem Geraet. Ohne `NRZOS_SECRET` leitet der
-  Tresor den Schluessel aus diesem Passwort ab.
+  Tresor den Schluessel aus diesem Passwort ab. Ein spaeteres Aendern des
+  Passworts ohne `NRZOS_SECRET` macht den Tresor unlesbar.
 releaseNotes: >-
   nrzOS 1.2.0: Messreihen, DNS, Git und Sicherungsquellen.
 

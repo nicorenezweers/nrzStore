@@ -26,9 +26,14 @@ services:
       - NRZOS_WEB=/app/www
       - NRZOS_PASSWORD=${APP_PASSWORD}
       - NRZOS_NODE=umbrelOS
+      - NRZOS_PROXY=0.0.0.0:8088
       - DOCKER_HOST=unix:///var/run/docker.sock
       # Erzwingt pro Release einen frischen Container.
       - APP_VERSION=${APP_VERSION}
+    ports:
+      - "5353:5353/udp"
+      - "5353:5353/tcp"
+      - "8088:8088/tcp"
     volumes:
       - ${APP_DATA_DIR}/app:/app:ro
       - ${APP_DATA_DIR}/data:/data
