@@ -3,13 +3,14 @@ id: nrz-os
 category: "developer"
 name: nrzOS
 version: "1.1.0"
-tagline: "Docker-Verwaltung im Stil von Proxmox: Container, Abbilder, Volumes, Analytik und Ressourcenlimits"
+tagline: "Docker-Verwaltung: Container, Netze, Analytik, Sicherungen und Post-Quanten-Metadaten"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-os/icon.png"
 port: 8020
 path: ""
 description: >-
-  nrzOS ist eine Weboberflaeche im Stil von Proxmox VE - komplett in Rust
-  (Axum + Dioxus, nrzUI) - fuer die Docker-Container auf umbrelOS.
+  nrzOS ist eine Weboberflaeche in Rust (Axum + Dioxus) fuer die
+  Docker-Container auf umbrelOS. Die Ansicht ist dicht und grau, im Raster
+  der anderen nrz-Apps.
 
 
   ## Was die App kann
@@ -19,7 +20,14 @@ description: >-
   stoppen, neu starten, pausieren, kill, entfernen, umbenennen.
 
   - **Analytik** - CPU, Speicher, Netz und Datentraeger je Container und fuer
-  den Host, mit Verlauf und Raten.
+  den Host. Rohdaten und Minutenwerte (Mittel, Minimum, Maximum), Perzentil,
+  Ereignisse, Alarme und Prozesse.
+
+  - **Netz** - Docker-Netze anlegen, Container verbinden und trennen, Subnetz,
+  Gateway und Adressen.
+
+  - **Sicherung** - Auftraege mit Zeitplan und Aufbewahrung. Inspect-Daten und
+  optionale Einhaengungen, verschluesselt abgelegt.
 
   - **Ressourcen** - CPU- und Speicher-Limits, Aenderung live ohne
   Neuerstellung.
@@ -31,15 +39,20 @@ description: >-
 
   - **Aufgabenprotokoll** - jede Aenderung mit Startzeit, Ende und Status.
 
+  - **Tresor** - alle Metadaten mit ML-KEM-768 und X25519, versiegelt mit
+  XChaCha20-Poly1305.
+
 
   ## Erste Schritte
 
 
   Anmelden mit `admin` und dem angezeigten Passwort. nrzOS braucht Zugriff
   auf den Docker-Daemon (`/var/run/docker.sock`); wer die App installiert, gibt
-  ihr damit weitreichende Rechte auf dem Geraet.
+  ihr damit weitreichende Rechte auf dem Geraet. Ohne `NRZOS_SECRET` leitet der
+  Tresor den Schluessel aus diesem Passwort ab.
 releaseNotes: >-
-  nrzOS 1.1.0
+  nrzOS 1.1.0: Analytik mit Roh- und Minutenwerten, Docker-Netze, Sicherungen
+  und Post-Quanten-Tresor fuer alle Metadaten. Oberflaeche dichter und grau.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzOS
 submitter: nrz
