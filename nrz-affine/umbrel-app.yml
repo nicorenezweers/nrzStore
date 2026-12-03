@@ -1,0 +1,51 @@
+manifestVersion: 1
+id: nrz-affine
+category: files
+name: nrzAffine
+version: "0.1.0"
+tagline: "Dokumente, Journal, Todos, Kalender, Boards, Whiteboard und Fokus-Timer mit REST-API"
+icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-affine/icon.png
+port: 8770
+path: ""
+description: >-
+  nrzAffine ersetzt nrzPlan und nrzNotes in einer App - komplett in Rust
+  (Dioxus fullstack, nrzUI-Komponenten, SQLite).
+
+
+  ## Was die App kann
+
+
+  - **Heute** - Todos, Termine, Fokus-Timer und Aktivitaet auf einen Blick.
+
+
+  - **Dokumente und Journal** - Outliner-Seiten mit Enter, Tab und Rueckverweisen
+  ([[Seite]] und #Tag), Tagesjournal, Markdown-Ansicht.
+
+
+  - **Todos und Kalender** - Faelligkeit und Prioritaet, Termine mit Ende und
+  Ort, iCal-Export fuer den Kalender-Abo-Link.
+
+
+  - **Boards** - Kanban-Spalten mit Karten, Notizen und Faelligkeit.
+
+
+  - **Whiteboard** - Rechtecke, Ellipsen, Text und Haftnotizen zum Verschieben.
+
+
+  - **REST-API** - JSON-Schnittstelle unter /api/v1 mit API-Schluesseln
+  (Einstellungen). Import aus nrzNotes und nrzPlan ist per Kommandozeile moeglich.
+releaseNotes: >-
+  Erste Version: Ersetzt nrzPlan und nrzNotes. Heute, Dokumente mit Outliner,
+  Journal, Todos, Kalender, Boards, Whiteboard, Suche, Fokus-Timer, REST-API
+  mit API-Schluesseln und Import-Befehl fuer die alten Apps.
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/nrzAffine
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/nrzAffine
+support: http://100.78.107.162:8390/nicorenezweers/nrzAffine/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []

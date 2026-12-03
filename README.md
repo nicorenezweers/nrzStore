@@ -31,6 +31,7 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzPass (`nrz-pass`) | https://git.zweers.ch/nicorenezweers/nrzPass |
 | nrzPGP (`nrz-pgp`) | https://git.zweers.ch/nicorenezweers/nrzPGP |
 | nrzPlan (`nrz-plan`) | https://git.zweers.ch/nicorenezweers/nrzPlan |
+| nrzAffine (`nrz-affine`) | http://100.78.107.162:8390/nicorenezweers/nrzAffine |
 | nrzNews (`nrz-rss`) | https://git.zweers.ch/nicorenezweers/nrzNews |
 | nrzLearn (`nrz-rust-learn`) | https://git.zweers.ch/nicorenezweers/nrzLearn |
 | nrzTube (`nrz-tube`) | https://git.zweers.ch/nicorenezweers/nrzTube |
