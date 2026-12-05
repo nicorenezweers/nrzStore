@@ -16,6 +16,9 @@ services:
     container_name: nrz-media_app_1
     restart: unless-stopped
     init: true
+    # NVIDIA-GPU: "nvidia", wenn der Host Treiber und nvidia-container-toolkit hat (exports.sh),
+    # sonst runc. Die Laufzeit bindet /dev/nvidia* und die Treiber-Bibliotheken (NVENC) ein.
+    runtime: ${APP_NRZ_MEDIA_DOCKER_RUNTIME:-runc}
     user: "1000:1000"
     working_dir: /app
     command: ["/app/nrzmedia"]
@@ -44,6 +47,11 @@ services:
       - NRZMEDIA_REQUIRE_2FA=true
       # Render-Threads je Export (0 = alle Kerne).
       - NRZMEDIA_RENDER_THREADS=0
+      # Videos mit der NVIDIA-GPU kodieren (NVENC), wenn eine nutzbar ist; "off" = nur CPU.
+      - NRZMEDIA_HWENC=auto
+      # Fuer die Laufzeit nvidia (ohne sie wirkungslos): alle GPUs, NVENC/NVDEC und nvidia-smi.
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
       - NRZMEDIA_LOG=info,rocket=warn,_=warn
       # Erzwingt pro Release einen frischen Container.
       - APP_VERSION=${APP_VERSION}
