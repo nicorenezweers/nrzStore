@@ -232,7 +232,7 @@ description: >-
   Kennzahlen liegen unverschluesselt in DuckDB (keine Zugangsdaten).
   Videos liegen unter app-data/nrz-media/data/media.
 releaseNotes: >-
-  Umbrel-Paket nrzMedia 2.14.0
+  Umbrel-Paket nrzMedia 2.14.1
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzMedia
 submitter: nrz
