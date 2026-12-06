@@ -2,9 +2,9 @@ manifestVersion: 1
 id: nrz-forward
 category: "networking"
 name: "nrzRedirect"
-version: "1.0.0"
+version: "1.0.1"
 tagline: "Leitet alles auf nicorenezweers.com weiter"
-icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-redirect/icon.png"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-forward/icon.png"
 port: 8682
 path: ""
 description: >-
