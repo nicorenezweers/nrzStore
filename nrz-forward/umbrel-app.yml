@@ -1,11 +1,11 @@
 manifestVersion: 1
-id: nrz-redirect
+id: nrz-forward
 category: "networking"
 name: "nrzRedirect"
-version: "1.2.0"
+version: "1.0.0"
 tagline: "Leitet alles auf nicorenezweers.com weiter"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-redirect/icon.png"
-port: 8680
+port: 8682
 path: ""
 description: >-
   nrzRedirect ist ein winziger Rust-Server: jede Anfrage im Browser (egal
@@ -14,11 +14,11 @@ description: >-
   App haben.
 
 
-  Port 8681 ist der oeffentliche Weiterleitungs-Port ohne Umbrel-Login. Der
-  Knopf der App (Port 8680) leitet ebenfalls weiter. Ping (ICMP) kennt keine
+  Port 8683 ist der oeffentliche Weiterleitungs-Port ohne Umbrel-Login. Der
+  Knopf der App (Port 8682) leitet ebenfalls weiter. Ping (ICMP) kennt keine
   Weiterleitung; er erreicht den Host, auf den der DNS-Eintrag zeigt.
 releaseNotes: >-
-  Neues Image nicorenezweers/nrz-redirect:1.1.0 (Alpine-Basis), schlankere Container-Einstellungen.
+  Neue App-ID nrz-forward (frueher nrz-redirect), Image nrz-redirect:1.1.0.
 developer: "nrz"
 website: "https://nicorenezweers.com"
 submitter: "nrz"

@@ -3,22 +3,22 @@ services:
   # (settings.yml: appProxyAuthEnabled: false).
   app_proxy:
     environment:
-      APP_HOST: nrz-redirect_web_1
-      APP_PORT: 8681
-    container_name: nrz-redirect_app_proxy_1
+      APP_HOST: nrz-forward_web_1
+      APP_PORT: 8683
+    container_name: nrz-forward_app_proxy_1
 
   web:
     # Multi-Arch-Image (amd64 + arm64) aus der Registry von nrzGit (Alpine-Basis + Programm).
     # localhost:8390 ist nrzGit auf dem Geraet; Docker erlaubt dort HTTP.
     image: localhost:8390/nicorenezweers/nrz-redirect:1.1.0@sha256:efa977e0adf3205572604bce3cdfead815c28bdb08a0339b65fac806fdd8bede
-    container_name: nrz-redirect_web_1
+    container_name: nrz-forward_web_1
     restart: unless-stopped
     user: "1000:1000"
     ports:
       # Oeffentlich: Domain/Subdomains von zweers.ch per Router/Reverse Proxy auf diesen Port.
-      - "8681:8681/tcp"
+      - "8683:8683/tcp"
     environment:
-      - PORT=8681
+      - PORT=8683
       - TARGET=https://nicorenezweers.com
       - KEEP_PATH=0
       - APP_VERSION=${APP_VERSION}
