@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-media
 category: media
 name: nrzMedia
-version: "2.13.0"
+version: "2.14.0"
 tagline: Medien-Studio - Videos erzeugen, planen, auswerten und verteilen
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-media/icon.png
 port: 8380
@@ -232,7 +232,7 @@ description: >-
   Kennzahlen liegen unverschluesselt in DuckDB (keine Zugangsdaten).
   Videos liegen unter app-data/nrz-media/data/media.
 releaseNotes: >-
-  Umbrel-Paket nrzMedia 2.13.0
+  Umbrel-Paket nrzMedia 2.14.0
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzMedia
 submitter: nrz
