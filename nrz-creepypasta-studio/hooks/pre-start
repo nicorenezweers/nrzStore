@@ -17,8 +17,8 @@ case "$(uname -m)" in
   *) echo "nrzCreepypastaStudio: unsupported architecture $(uname -m)" >&2; exit 1 ;;
 esac
 
-FILES="nrzcps-${ARCH}.gz web.tar.gz"
-PATTERN=" nrzcps-${ARCH}\.gz$| web\.tar\.gz$"
+FILES="nrzcps-${ARCH}.gz web.tar.gz worker.tar.gz"
+PATTERN=" nrzcps-${ARCH}\.gz$| web\.tar\.gz$| worker\.tar\.gz$"
 
 download() {
   TMP="$(mktemp -d "${APP_DIR}/.download.XXXXXX")"
@@ -36,7 +36,7 @@ download() {
     fetch "$f" || return 1
   done
   (cd "${TMP}" && grep -E "${PATTERN}" SHA256SUMS | sha256sum -c --quiet -) || return 1
-  [ "$(grep -cE "${PATTERN}" "${TMP}/SHA256SUMS")" = 2 ] || return 1
+  [ "$(grep -cE "${PATTERN}" "${TMP}/SHA256SUMS")" = 3 ] || return 1
 
   NEW="${APP_DIR}/app.new"
   rm -rf "${NEW}"
@@ -44,6 +44,9 @@ download() {
   gunzip -c "${TMP}/nrzcps-${ARCH}.gz" > "${NEW}/nrzcps"
   chmod 755 "${NEW}/nrzcps"
   tar -xzf "${TMP}/web.tar.gz" -C "${NEW}/web"
+  mkdir -p "${NEW}/worker"
+  tar -xzf "${TMP}/worker.tar.gz" -C "${NEW}/worker"
+  chmod 755 "${NEW}/worker/bootstrap.sh"
   chmod -R a+rX "${NEW}"
   echo "${RELEASE}-${ARCH}" > "${NEW}/.release"
 
@@ -67,4 +70,6 @@ fi
 
 # SQLite-Datenbank und CLI-Anmeldungen gehoeren dem Server-Benutzer 1000.
 mkdir -p "${APP_DIR}/data/home" "${APP_DIR}/data/bin"
-chown -R 1000:1000 "${APP_DIR}/data" 2>/dev/null || true
+# (der Modell-Cache des GPU-Workers unter data/worker bleibt unangetastet - er ist mehrere GB gross)
+find "${APP_DIR}/data" -path "${APP_DIR}/data/worker" -prune -o -exec chown 1000:1000 {} + 2>/dev/null || true
+mkdir -p "${APP_DIR}/data/worker"

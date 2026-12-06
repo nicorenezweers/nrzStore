@@ -2,8 +2,8 @@ manifestVersion: 1
 id: nrz-creepypasta-studio
 category: media
 name: nrzCreepypastaStudio
-version: "0.1.3"
-tagline: "Creepypasta-Archiv mit Scraper, KI-Uebersetzung und Video-Daten"
+version: "0.2.0"
+tagline: "Creepypasta-Archiv, KI-Uebersetzung, Voice Cloning (GPU), Studio und YouTube-Planer"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-creepypasta-studio/icon.png
 port: 8760
 path: ""
@@ -35,12 +35,20 @@ description: >-
   jede Aktualisierung bleibt als Verlauf.
 
 
+  - **Studio (GPU)** - Regie-Skript mit Tags und Pausen, Voice Cloning mit Chatterbox
+  Multilingual V3 in 23 Sprachen, Mix mit Lagerfeuer/Regen/Musik, Hintergrundvideo per NVENC.
+
+
+  - **YouTube** - Anmeldung per Geraetecode, geplanter Upload mit Thumbnail und Untertiteln.
+
+
   - **Daten** - Export aller Geschichten mit Quelle, Signalen, Uebersetzungen und
   Video-Kennzahlen als JSON Lines; eigene Backend-API auf Port 8761 (Bearer-Token =
   App-Passwort).
 releaseNotes: >-
-  Reddit ohne Login ueber Arctic Shift (seit 0.1.2); creepypastastories.com
-  bricht nicht mehr bei leeren Antworten ab
+  Studio: Chatterbox V3 (23 Sprachen, Voice Cloning) auf der NVIDIA GPU,
+  Regie-Agent, Mix mit Lagerfeuer/Regen, Video (NVENC), YouTube-Planer.
+  Braucht NVIDIA-Treiber + nvidia-container-toolkit.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzCreepypastaStudio
 submitter: nrz

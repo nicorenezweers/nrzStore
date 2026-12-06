@@ -24,6 +24,8 @@ services:
       - NRZCPS_API_BIND=0.0.0.0:8761
       - NRZCPS_DATA=/data
       - NRZCPS_WEB_DIR=/app/web
+      # GPU-Worker (Chatterbox, ffmpeg/NVENC) im Nachbar-Container
+      - NRZCPS_WORKER_URL=http://nrz-creepypasta-studio_gpu_1:8762
       # Backend-API (Port 8761) nur mit Token
       - NRZCPS_API_TOKEN=${APP_PASSWORD}
       # Anmeldungen der KI-CLIs (claude, gemini, codex, grok) und eigene Programme in /data/bin
@@ -41,6 +43,42 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  # GPU-Worker: Chatterbox-Multilingual V3 (Voice Cloning), Mix und Video-Rendering auf der NVIDIA GPU
+  # (GTX 1650 Ti, 4 GB). Braucht den NVIDIA-Treiber + nvidia-container-toolkit auf dem Umbrel-Host.
+  # Kein eigenes Image: hooks/pre-start legt worker/ nach ${APP_DATA_DIR}/app; bootstrap.sh richtet beim
+  # ersten Start Python-Pakete und ffmpeg ein (Modell-Cache bleibt in /data/worker).
+  gpu:
+    image: pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+    container_name: nrz-creepypasta-studio_gpu_1
+    restart: unless-stopped
+    init: true
+    working_dir: /app/worker
+    entrypoint: ["/bin/bash", "/app/worker/bootstrap.sh"]
+    stop_grace_period: 30s
+    environment:
+      - TZ=Europe/Zurich
+      - NRZW_DATA=/data
+      - NRZW_PORT=8762
+      - HF_HOME=/data/worker/hf
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, video]
+    volumes:
+      - ${APP_DATA_DIR}/app:/app:ro
+      - ${APP_DATA_DIR}/data:/data
     logging:
       driver: json-file
       options:
