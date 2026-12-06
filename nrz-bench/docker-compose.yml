@@ -35,6 +35,13 @@ services:
       - NRZVS_ANALYTICS_DOMAIN=nrzvs.com
       # Oeffentliche Adresse fuer SEO: fest https://nrzvs.com; anders per Admin-Seite,
       # data/public_url.txt oder NRZVS_SITE_URL (http wird dauerhaft auf https umgeleitet)
+      # Amazon-Preise ueber die Creators API (Nachfolger der PA-API 5.0). Zugangsdaten aus
+      # PartnerNet > Creators API; nur hier bzw. in der Umbrel-Umgebung, nie im Repo. Leer = keine Preise,
+      # die Partnerlinks (Tags in der Admin-Seite) funktionieren trotzdem.
+      - NRZVS_AMAZON_CLIENT_ID=${NRZVS_AMAZON_CLIENT_ID:-}
+      - NRZVS_AMAZON_CLIENT_SECRET=${NRZVS_AMAZON_CLIENT_SECRET:-}
+      - NRZVS_AMAZON_TOKEN_URL=${NRZVS_AMAZON_TOKEN_URL:-}
+      - NRZVS_AMAZON_SCOPE=${NRZVS_AMAZON_SCOPE:-}
       # Erzwingt pro Release einen frischen Container.
       - APP_VERSION=${APP_VERSION}
     ports:
