@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-pass
 category: files
 name: nrzPass
-version: "1.1.1"
+version: "1.1.2"
 tagline: "Passwort-Manager in Rust - Zero-Knowledge, Vaultwarden-kompatibel"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-pass/icon.png"
 port: 8490
@@ -45,7 +45,9 @@ description: >-
   geschlossen. Das Programm kommt ohne eigenes Image aus dem nrzPass-Repo auf
   nrzGit (Port 8390) auf diesem Geraet - die App nrzGit muss installiert sein.
 releaseNotes: >-
-  Passkeys und aktuelle Browser-Erweiterungen
+  Neu: nrzPass Bar (Menüleisten-App für macOS) mit Touch ID als Tresor für die
+  Browser-Erweiterung (Helium, Chrome, Brave), dazu iPhone-App mit AutoFill
+  für Passwörter, Passkeys und Einmalcodes.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzPass
 submitter: nrz
