@@ -7,7 +7,7 @@ APP_DIR="${APP_DATA_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 # (Zweig umbrel, Tag unten). Beim ersten Start und nach Updates wird es fuer die
 # Architektur dieses Geraets nach app/ geladen. Die Links liegen in data/.
 RELEASE="umbrel-1.0.0"
-BASE="http://localhost:8390/nicorenezweers/nrzRedirect/raw/tag/${RELEASE}"
+BASE="http://localhost:8390/nicorenezweers/nrzRedirect/raw/tag/${RELEASE}/dist"
 
 case "$(uname -m)" in
   x86_64 | amd64) ARCH=amd64 ;;
