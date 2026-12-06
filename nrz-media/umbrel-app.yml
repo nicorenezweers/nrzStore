@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-media
 category: media
 name: nrzMedia
-version: "2.14.0"
+version: "2.14.1"
 tagline: Medien-Studio - Videos erzeugen, planen, auswerten und verteilen
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-media/icon.png
 port: 8380

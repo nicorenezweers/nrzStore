@@ -72,5 +72,19 @@ if [ "$(cat "${APP_DIR}/app/.release" 2>/dev/null || true)" != "${RELEASE}-${ARC
   fi
 fi
 
+# GPU-Rendern (Vulkan): Der NVIDIA-Treiber braucht libEGL und libX11, die das schlanke Debian-Image
+# nicht hat. Das Geraet (umbrelOS = Debian trixie, wie das Image) hat sie: Kopie nach app/lib/<arch>/x11,
+# der Container setzt LD_LIBRARY_PATH darauf. Fehlt etwas, startet die App trotzdem (nur ohne GPU-Bilder).
+XDIR="${APP_DIR}/app/lib/${ARCH}/x11"
+if [ -d "${APP_DIR}/app/lib" ]; then
+  mkdir -p "${XDIR}"
+  for l in libEGL.so.1 libGLdispatch.so.0 libX11.so.6 libXext.so.6 libxcb.so.1 libXau.so.6 libXdmcp.so.6 libbsd.so.0 libmd.so.0; do
+    for d in /usr/lib/x86_64-linux-gnu /usr/lib/aarch64-linux-gnu /lib/x86_64-linux-gnu /lib/aarch64-linux-gnu; do
+      if [ -e "${d}/${l}" ]; then cp -L "${d}/${l}" "${XDIR}/${l}" 2>/dev/null || true; break; fi
+    done
+  done
+  chmod -R a+rX "${APP_DIR}/app/lib" 2>/dev/null || true
+fi
+
 # Datenbank, Videos und Uploads schreibt der Container als 1000.
 chown 1000:1000 "${APP_DIR}/data" 2>/dev/null || true

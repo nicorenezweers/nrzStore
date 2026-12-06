@@ -51,7 +51,11 @@ services:
       - NRZMEDIA_HWENC=auto
       # Fuer die Laufzeit nvidia (ohne sie wirkungslos): alle GPUs, NVENC/NVDEC und nvidia-smi.
       - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility,graphics
+      # Vulkan-Treiber-Manifest und die von ihm benoetigten Bibliotheken (hooks/pre-start kopiert sie)
+      - VK_DRIVER_FILES=/app/lib/nvidia_icd.json
+      - VK_ICD_FILENAMES=/app/lib/nvidia_icd.json
+      - LD_LIBRARY_PATH=/app/lib/amd64/x11
       - NRZMEDIA_LOG=info,rocket=warn,_=warn
       # Erzwingt pro Release einen frischen Container.
       - APP_VERSION=${APP_VERSION}
