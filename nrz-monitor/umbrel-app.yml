@@ -48,8 +48,8 @@ description: >-
   nrzMonitor unter Einstellungen -> Integrationen eintragen; ebenso ein
   Cloudflare-API-Token (Leserechte) und ein NetBird Personal Access Token.
 releaseNotes: >-
-  1.2.0: Neue Seite Grafikkarten - Auslastung, Grafikspeicher, Temperatur,
-  Leistung, Takt und Luefter (AMD, Intel, NVIDIA).
+  NVIDIA-Grafikkarten werden im Container erkannt (NVML vom Host, ohne
+  nvidia-smi).
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzMonitor
 submitter: nrz
