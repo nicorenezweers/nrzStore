@@ -1,0 +1,32 @@
+manifestVersion: 1
+id: nrz-redirect
+category: "networking"
+name: "nrzRedirect"
+version: "1.0.0"
+tagline: "Leitet alles auf nicorenezweers.com weiter"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-redirect/icon.png"
+port: 8680
+path: ""
+description: >-
+  nrzRedirect ist ein winziger Rust-Server: jede Anfrage im Browser (egal
+  welcher Host, welcher Pfad) wird direkt auf https://nicorenezweers.com
+  weitergeleitet. Gedacht fuer alle Subdomains von zweers.ch, die keine eigene
+  App haben.
+
+
+  Port 8681 ist der oeffentliche Weiterleitungs-Port ohne Umbrel-Login. Der
+  Knopf der App (Port 8680) leitet ebenfalls weiter. Ping (ICMP) kennt keine
+  Weiterleitung; er erreicht den Host, auf den der DNS-Eintrag zeigt.
+releaseNotes: >-
+  Erste Version.
+developer: "nrz"
+website: "https://nicorenezweers.com"
+submitter: "nrz"
+submission: "http://100.78.107.162:8390/nicorenezweers/nrzStore"
+repo: "http://100.78.107.162:8390/nicorenezweers/nrzRedirect"
+support: "http://100.78.107.162:8390/nicorenezweers/nrzRedirect/issues"
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []

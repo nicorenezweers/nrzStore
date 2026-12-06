@@ -1,0 +1,44 @@
+services:
+  # Injected by umbrelOS. Die Weiterleitung braucht keinen umbrelOS-Login
+  # (settings.yml: appProxyAuthEnabled: false).
+  app_proxy:
+    environment:
+      APP_HOST: nrz-redirect_web_1
+      APP_PORT: 8681
+    container_name: nrz-redirect_app_proxy_1
+
+  web:
+    # Kein eigenes Image: hooks/pre-start laedt das statische Programm fuer die
+    # Architektur dieses Geraets aus dem nrzRedirect-Repo (Tag umbrel-<version>).
+    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    container_name: nrz-redirect_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    command: ["/app/nrz-redirect"]
+    ports:
+      # Oeffentlich: Domain/Subdomains von zweers.ch per Router/Reverse Proxy auf diesen Port.
+      - "8681:8681/tcp"
+    environment:
+      - PORT=8681
+      - TARGET=https://nicorenezweers.com
+      - KEEP_PATH=0
+      - APP_VERSION=${APP_VERSION}
+    volumes:
+      - ${APP_DATA_DIR}/app:/app:ro
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/nrz-redirect", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
