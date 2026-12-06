@@ -8,15 +8,14 @@ services:
     container_name: nrz-redirect_app_proxy_1
 
   web:
-    # Kein eigenes Image: hooks/pre-start laedt das statische Programm fuer die
-    # Architektur dieses Geraets aus dem nrzRedirect-Repo (Tag umbrel-<version>).
-    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    # Multi-Arch-Image (amd64 + arm64) aus der Registry von nrzGit (FROM scratch, nur das Programm).
+    # localhost:8390 ist nrzGit auf dem Geraet; Docker erlaubt dort HTTP.
+    image: localhost:8390/nicorenezweers/nrz-redirect:1.0.1@sha256:78e8a5f93aa5caceed1417141709507060af627921dca202e54741aa6ea1732c
     container_name: nrz-redirect_web_1
     restart: unless-stopped
     init: true
     user: "1000:1000"
     read_only: true
-    command: ["/app/nrz-redirect"]
     ports:
       # Oeffentlich: Domain/Subdomains von zweers.ch per Router/Reverse Proxy auf diesen Port.
       - "8681:8681/tcp"
@@ -25,14 +24,12 @@ services:
       - TARGET=https://nicorenezweers.com
       - KEEP_PATH=0
       - APP_VERSION=${APP_VERSION}
-    volumes:
-      - ${APP_DATA_DIR}/app:/app:ro
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "/app/nrz-redirect", "--healthcheck"]
+      test: ["CMD", "/nrz-redirect", "--healthcheck"]
       interval: 30s
       timeout: 5s
       retries: 3

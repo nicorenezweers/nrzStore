@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-redirect
 category: "networking"
 name: "nrzRedirect"
-version: "1.0.1"
+version: "1.1.0"
 tagline: "Leitet alles auf nicorenezweers.com weiter"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-redirect/icon.png"
 port: 8680
@@ -18,15 +18,14 @@ description: >-
   Knopf der App (Port 8680) leitet ebenfalls weiter. Ping (ICMP) kennt keine
   Weiterleitung; er erreicht den Host, auf den der DNS-Eintrag zeigt.
 releaseNotes: >-
-  Download-Pfad der Binaries korrigiert (dist/).
+  Eigenes Image nicorenezweers/nrz-redirect:1.0.1 aus der nrzGit-Registry statt Download beim Start.
 developer: "nrz"
 website: "https://nicorenezweers.com"
 submitter: "nrz"
 submission: "http://100.78.107.162:8390/nicorenezweers/nrzStore"
 repo: "http://100.78.107.162:8390/nicorenezweers/nrzRedirect"
 support: "http://100.78.107.162:8390/nicorenezweers/nrzRedirect/issues"
-dependencies:
-  - nrz-git
+dependencies: []
 defaultUsername: ""
 defaultPassword: ""
 gallery: []
