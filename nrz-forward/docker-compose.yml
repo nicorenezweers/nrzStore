@@ -10,7 +10,7 @@ services:
   web:
     # Multi-Arch-Image (amd64 + arm64) aus der Registry von nrzGit (Alpine-Basis + Programm).
     # localhost:8390 ist nrzGit auf dem Geraet; Docker erlaubt dort HTTP.
-    image: localhost:8390/nicorenezweers/nrz-redirect:1.1.0@sha256:efa977e0adf3205572604bce3cdfead815c28bdb08a0339b65fac806fdd8bede
+    image: localhost:8390/nicorenezweers/nrz-redirect:1.2.0@sha256:807ca731b0015fd8dd6c899ee5af7a014d28cec0ba3857771ab94e0e6d81cad1
     container_name: nrz-forward_web_1
     restart: unless-stopped
     user: "1000:1000"
