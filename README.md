@@ -57,6 +57,7 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzSimulation (`nrz-simulation`) | https://git.zweers.ch/nicorenezweers/nrzSimulation |
 | nrzStammbaum (`nrz-stammbaum`) | https://git.zweers.ch/nicorenezweers/nrzStammbaum |
 | nrzStream (`nrz-stream`) | https://git.zweers.ch/nicorenezweers/nrzStream |
+| nrzRestream (`nrz-restream`) | https://git.zweers.ch/nicorenezweers/nrzRestream |
 | nrzGTA (`nrz-gta`) | https://git.zweers.ch/nicorenezweers/nrzGTA |
 | nrzDieter (`nrz-dieter`) | https://git.zweers.ch/nicorenezweers/nrzDietersZentrale |
 | paketblick (`nrz-paketblick`) | https://git.zweers.ch/nicorenezweers/paketblick.de |
