@@ -62,8 +62,7 @@ description: >-
   Suche abonnieren oder unter Abos & Profile importieren. Braucht die App
   nrzGit (laedt das Programm von dort).
 releaseNotes: >-
-  Yearly recap banner disappears once seen (sidebar entry stays until 31
-  December). The browser tab now shows the playing video title before nrzTube.
+  Umbrel-Paket nrzTube 1.4.1
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzTube
 submitter: nrz
