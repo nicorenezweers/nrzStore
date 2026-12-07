@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-tube
 category: media
 name: nrzTube
-version: "1.4.0"
+version: "1.4.1"
 tagline: YouTube und Twitch ohne Werbung und ohne Tracking – eine App fuer alles
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-tube/icon.png
 port: 8455
@@ -19,19 +19,11 @@ description: >-
   - **Videos ohne Werbung** - eigener Player mit HLS bis 4K, Qualitaet,
   Geschwindigkeit, Untertiteln, Kapiteln und "Meistgesehen"-Kurve.
 
-  - **Originalsprache** - Tonspur und Titel in der Sprache, in der das Video
-  veroeffentlicht wurde.
-
-  - **Autoplay-Modus und Schlafmodus** - nach dem Video automatisch das
-  naechste vom selben Kanal; im Schlafmodus landet nichts im Verlauf oder in
-  den Empfehlungen, nur im Sleep-Verlauf.
-
   - **SponsorBlock und DeArrow** - Sponsoren, Intros und Eigenwerbung
   ueberspringen; bessere Titel und Vorschaubilder der Community.
 
   - **Lokale Abos, Playlists und Verlauf** - durchsuchbar, pro Konto. Abos in
-  **Profile** ordnen fuer einen fokussierten Feed. Weiterschauen steht im
-  Verlauf.
+  **Profile** ordnen fuer einen fokussierten Feed.
 
   - **Import und Export** - FreeTube, NewPipe, Invidious, YouTube-Takeout (CSV)
   und OPML.
@@ -70,7 +62,8 @@ description: >-
   Suche abonnieren oder unter Abos & Profile importieren. Braucht die App
   nrzGit (laedt das Programm von dort).
 releaseNotes: >-
-  Videos laufen jetzt in ihrer Originalsprache (Tonspur und Titel). Kein Weiterschauen mehr auf der Startseite – das gibt es jetzt im Verlauf und laesst sich wegdruecken. Neu: Autoplay-Modus (Aus, Aehnliche, Selber Kanal) und Schlafmodus mit eigenem Sleep-Verlauf.
+  Yearly recap banner disappears once seen (sidebar entry stays until 31
+  December). The browser tab now shows the playing video title before nrzTube.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzTube
 submitter: nrz
