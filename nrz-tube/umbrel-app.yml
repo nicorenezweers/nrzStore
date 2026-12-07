@@ -62,9 +62,7 @@ description: >-
   Suche abonnieren oder unter Abos & Profile importieren. Braucht die App
   nrzGit (laedt das Programm von dort).
 releaseNotes: >-
-  YouTube look, new dynamic home feed with topic chips and endless loading (no
-  more reasons), yearly recap from 1 December. TikTok, Instagram, X and the
-  social feed were removed.
+  Umbrel-Paket nrzTube 1.3.0
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzTube
 submitter: nrz
