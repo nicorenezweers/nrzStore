@@ -1,0 +1,45 @@
+services:
+  # Injected by umbrelOS: Oberflaeche und Vorschau hinter dem umbrelOS-Login.
+  app_proxy:
+    environment:
+      APP_HOST: nrz-restream_web_1
+      APP_PORT: 8080
+    container_name: nrz-restream_app_proxy_1
+
+  web:
+    # Eigenes Image aus der nrzGit-Registry (linux/amd64): Programm (Rust, Dioxus + nrzUI) + ffmpeg.
+    image: localhost:8390/nicorenezweers/nrzrestream:0.1.0@sha256:f6733fbe4afed4d9ff7e2b4f8c42b14bdad42032401b5d78406c84288ece89a4
+    container_name: nrz-restream_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    environment:
+      - TZ=Europe/Zurich
+      - IP=0.0.0.0
+      - PORT=8080
+      - DATA_DIR=/data
+      # Erzwingt pro Release einen frischen Container.
+      - APP_VERSION=${APP_VERSION}
+      # NVENC der GPU (braucht NVIDIA Container Toolkit auf dem Geraet).
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+    ports:
+      # RTMP-Eingang fuer OBS (nur im eigenen Netz freigeben).
+      - "1935:1935/tcp"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, video]
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

@@ -1,0 +1,33 @@
+manifestVersion: 1
+id: nrz-restream
+category: "media"
+name: "nrzRestream"
+version: "0.1.0"
+tagline: "Ein OBS-Stream an Twitch, YouTube, Kick und X"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-restream/icon.png"
+port: 8770
+path: ""
+description: >-
+  nrzRestream nimmt einen RTMP-Stream von OBS entgegen und sendet ihn
+  gleichzeitig an Twitch, YouTube, Kick und X (weitere Ziele moeglich).
+  Pro Ziel laesst sich waehlen, ob der Stream unveraendert durchgereicht oder
+  neu kodiert wird, mit eigener Aufloesung, FPS, Video- und Audio-Bitrate.
+  Zum Kodieren nutzt die App die GPU (NVENC, z. B. GTX 1650 Ti), sonst x264.
+
+
+  Die Oberflaeche zeigt eine Live-Vorschau und den Status jedes Ziels.
+  OBS: Dienst "Benutzerdefiniert", Server rtmp://GERAET:1935/live, Stream-
+  Schluessel wie in der App angezeigt. Port 1935 nur fuer OBS freigeben.
+releaseNotes: >-
+  Erste Version: RTMP-Eingang, Vorschau, Weiterleitung an mehrere Plattformen,
+  Neu-Kodieren mit NVENC oder x264.
+developer: "nrz"
+website: "https://nicorenezweers.com"
+submitter: "nrz"
+submission: "http://100.78.107.162:8390/nicorenezweers/nrzStore"
+repo: "http://100.78.107.162:8390/nicorenezweers/nrzRestream"
+support: "http://100.78.107.162:8390/nicorenezweers/nrzRestream/issues"
+dependencies: []
+defaultUsername: ""
+defaultPassword: ""
+gallery: []
