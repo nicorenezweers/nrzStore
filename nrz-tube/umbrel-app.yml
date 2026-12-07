@@ -62,9 +62,7 @@ description: >-
   Suche abonnieren oder unter Abos & Profile importieren. Braucht die App
   nrzGit (laedt das Programm von dort).
 releaseNotes: >-
-  Videos play in their original language (audio and title). No Continue
-  watching on home - it moved to History and can be dismissed. New: autoplay
-  mode (off, related, same channel) and sleep mode with its own sleep history.
+  Umbrel-Paket nrzTube 1.4.0
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzTube
 submitter: nrz
