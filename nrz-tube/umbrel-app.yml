@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-tube
 category: media
 name: nrzTube
-version: "1.3.0"
+version: "1.3.1"
 tagline: YouTube und Twitch ohne Werbung und ohne Tracking – eine App fuer alles
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-tube/icon.png
 port: 8455
