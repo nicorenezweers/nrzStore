@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-bench
 category: developer
 name: nrzVS
-version: "1.23.0"
+version: "1.24.0"
 tagline: "Vergleichsportal: KI, Grafikkarten, CPUs, Browser, Programmiersprachen, Spiele-FPS und PC-Builder"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-bench/icon.png
 port: 8550
@@ -93,8 +93,12 @@ description: >-
   bench.zweers.ch leitet die App dauerhaft auf die neue um. Aufrufe ueber http leitet die
   App dauerhaft auf https um.
 releaseNotes: >-
-  Der GiraffeBench-Abschnitt auf den KI-Modellseiten ist jetzt in allen 40
-  Sprachen uebersetzt (Titel, Einleitung, Demo laden, Quelle, Giraffen-Duell).
+  Neu: PC-Konfigurator mit Kompatibilitaetspruefung und Amazon-Preisen,
+  Open-Source-Verzeichnis mit GitHub-Entwicklungsaktivitaet, Alternativen zu
+  bekannter Software (Open Source und Europa) im Vergleich,
+  Linux-Distributionen mit Bestenlisten (Gaming, Einsteiger, Server,
+  Privatsphaere), Ko-fi-Knopf. Fuer vollstaendige GitHub-Daten
+  NRZVS_GITHUB_TOKEN setzen.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzVS
 submitter: nrz
