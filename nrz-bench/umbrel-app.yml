@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-bench
 category: developer
 name: nrzVS
-version: "1.25.0"
+version: "1.26.0"
 tagline: "Vergleichsportal: KI, Grafikkarten, CPUs, Browser, Programmiersprachen, Spiele-FPS und PC-Builder"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-bench/icon.png
 port: 8550
@@ -93,8 +93,7 @@ description: >-
   bench.zweers.ch leitet die App dauerhaft auf die neue um. Aufrufe ueber http leitet die
   App dauerhaft auf https um.
 releaseNotes: >-
-  Spielerzahlen-Seiten (Steam, Roblox, Schätzung), Spiele-Release-Kalender ab
-  2000, überarbeitetes Open-Source-Verzeichnis
+  Neue Kopfzeile: sechs Gruppen mit Mega-Menüs, zentriert und responsiv
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzVS
 submitter: nrz
