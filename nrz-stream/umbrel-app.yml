@@ -35,8 +35,7 @@ description: >-
   Einstellungen Kanal und API-Schluessel eintragen. Ko-fi sendet an
   /webhooks/kofi, Kick-Ereignisse an /webhooks/kick.
 releaseNotes: >-
-  0.1.3: Port 8650 ist auf dem Geraet veroeffentlicht, die Seite ist unter
-  https://umbrel.zweers.ch:8650 erreichbar.
+  Neues Image nicorenezweers/nrzstream:0.1.3.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzStream
 submitter: nrz

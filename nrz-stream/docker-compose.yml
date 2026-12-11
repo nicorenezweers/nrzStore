@@ -6,7 +6,7 @@ services:
     container_name: nrz-stream_app_proxy_1
 
   web:
-    image: localhost:8390/nicorenezweers/nrzstream:0.1.2@sha256:e80de0fa3e974601ea395c7a53220afd0bda57a0be7c22a3e65714b9657fe35d
+    image: localhost:8390/nicorenezweers/nrzstream:0.1.3@sha256:a9ebb07c97b90217533265a565c27cd4ef0b16604eaddc492e2b53adcf219183
     container_name: nrz-stream_web_1
     restart: unless-stopped
     user: "1000:1000"
