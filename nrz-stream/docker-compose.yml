@@ -11,6 +11,9 @@ services:
     restart: unless-stopped
     user: "1000:1000"
     stop_grace_period: 15s
+    ports:
+      # Host-Port fuer https://umbrel.zweers.ch:8650 (umbrel-app.yml port).
+      - "8650:8650/tcp"
     environment:
       - TZ=Europe/Zurich
       - NRZSTREAM_BIND=0.0.0.0:8650

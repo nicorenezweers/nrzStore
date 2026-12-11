@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-stream
 category: Social
 name: nrzStream
-version: "0.1.2"
+version: "0.1.3"
 tagline: "X, YouTube, Kick, Ko-fi und Twitch in einem Chat"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-stream/icon.png
 port: 8650
@@ -35,8 +35,8 @@ description: >-
   Einstellungen Kanal und API-Schluessel eintragen. Ko-fi sendet an
   /webhooks/kofi, Kick-Ereignisse an /webhooks/kick.
 releaseNotes: >-
-  0.1.2: Debian-Image mit Benutzer 1000, die App startet, die Oberflaeche
-  folgt den nrzUI-Bausteinen.
+  0.1.3: Port 8650 ist auf dem Geraet veroeffentlicht, die Seite ist unter
+  https://umbrel.zweers.ch:8650 erreichbar.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzStream
 submitter: nrz
