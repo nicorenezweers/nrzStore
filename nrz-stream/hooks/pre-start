@@ -1,8 +1,18 @@
-#!/bin/sh
-# ${APP_DATA_DIR}/data kommt als root:root. Der Container läuft als 1000 ohne
-# Capabilities und darf dort sonst keine Datenbank anlegen.
-set -eu
-mkdir -p "${APP_DATA_DIR}/data"
-chmod 1777 "${APP_DATA_DIR}/data"
-chown -R 1000:1000 "${APP_DATA_DIR}/data" 2>/dev/null || true
+#!/usr/bin/env bash
+# Der Container laeuft als 1000 ohne Capabilities. Das Datenverzeichnis muss
+# 1000 gehoeren. Frueher fehlgeschlagene Starts haben es als root angelegt.
+set -uo pipefail
+DATA="${APP_DATA_DIR:-$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")}/data"
+
+if [ -d "$DATA" ] && [ ! -w "$DATA" ]; then
+  # Root-eigen. Leer: entfernen (der Elternordner gehoert uns).
+  rmdir "$DATA" 2>/dev/null || true
+  if [ -d "$DATA" ] && [ ! -w "$DATA" ]; then
+    # Nicht leer: Eigentuemer ueber einen Wegwerf-Container zurueckholen.
+    docker run --rm -v "$DATA:/d" --entrypoint chown debian:trixie-slim -R 1000:1000 /d 2>/dev/null || true
+  fi
+fi
+
+mkdir -p "$DATA"
+chmod 1777 "$DATA" 2>/dev/null || true
 exit 0
