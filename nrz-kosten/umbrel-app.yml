@@ -53,9 +53,7 @@ description: >-
 
   Die Anmeldung macht umbrelOS. In der App gibt es kein eigenes Konto.
 releaseNotes: >-
-  Neu als nrzKosten (vorher nrzAbos): Logos, Erinnerungen per
-  ntfy/Discord/Telegram/Gotify/Webhook, iCal-Export, Monatsbudget, API mit
-  Token.
+  nrzKosten 1.1.0
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzKosten
 submitter: nrz
