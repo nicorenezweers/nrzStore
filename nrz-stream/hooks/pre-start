@@ -1,0 +1,8 @@
+#!/bin/sh
+# ${APP_DATA_DIR}/data kommt als root:root. Der Container läuft als 1000 ohne
+# Capabilities und darf dort sonst keine Datenbank anlegen.
+set -eu
+mkdir -p "${APP_DATA_DIR}/data"
+chmod 1777 "${APP_DATA_DIR}/data"
+chown -R 1000:1000 "${APP_DATA_DIR}/data" 2>/dev/null || true
+exit 0
