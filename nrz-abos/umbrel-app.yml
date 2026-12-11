@@ -1,0 +1,59 @@
+manifestVersion: 1
+id: nrz-abos
+category: "finance"
+name: "nrzAbos"
+version: "1.0.0"
+tagline: "Abos, Vertraege und wiederkehrende Kosten - privat auf dem eigenen Geraet"
+icon: "https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-abos/icon.png"
+port: 8690
+path: ""
+description: >-
+  nrzAbos merkt sich, was regelmaessig vom Konto geht: Streaming, Software,
+  Handy, Versicherung, Miete. Komplett in Rust (Dioxus fullstack, nrzUI-Thema,
+  SQLite), gebaut fuers Handy und mit voller Desktop-Ansicht. Die Daten bleiben
+  auf diesem Geraet.
+
+
+  ## Was die App kann
+
+
+  - **Abos** - Name, Betrag, Waehrung, Intervall, Kategorie, Zahlungsart und
+  wer im Haushalt zahlt. Aktiv, pausiert oder gekuendigt.
+
+
+  - **Faelligkeiten** - naechste Zahlung, Erinnerung ein paar Tage vorher,
+  Kennzeichnung wenn sich etwas nicht automatisch verlaengert.
+
+
+  - **Kalender** - alle Zahlungen eines Monats, Summe in CHF.
+
+
+  - **Statistik** - Monat und Jahr, die naechsten sechs Monate, Aufteilung nach
+  Kategorie und nach Person, die teuersten Posten.
+
+
+  - **Waehrungen** - Eingaben in CHF, EUR, USD und weiteren Waehrungen, Summen
+  in CHF. Feste Kurse, aktuelle EZB-Kurse auf Wunsch.
+
+
+  - **Daten** - Kategorien selbst anlegen, JSON-Sicherung und Import.
+
+
+  ## Hinweis
+
+
+  Die Anmeldung macht umbrelOS. In der App gibt es kein eigenes Konto.
+releaseNotes: >-
+  Erste Version: Abos mit Intervallen und Faelligkeiten, Kalender, Statistik,
+  mehrere Waehrungen in CHF, Kategorien und JSON-Sicherung.
+developer: nrz
+website: https://git.zweers.ch/nicorenezweers/nrzAbos
+submitter: nrz
+submission: https://git.zweers.ch/nicorenezweers/nrzStore
+repo: https://git.zweers.ch/nicorenezweers/nrzAbos
+support: https://git.zweers.ch/nicorenezweers/nrzAbos/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []
