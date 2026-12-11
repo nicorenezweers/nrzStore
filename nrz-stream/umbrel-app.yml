@@ -35,7 +35,8 @@ description: >-
   Einstellungen Kanal und API-Schluessel eintragen. Ko-fi sendet an
   /webhooks/kofi, Kick-Ereignisse an /webhooks/kick.
 releaseNotes: >-
-  Neues Image nicorenezweers/nrzstream:0.1.2.
+  0.1.2: Debian-Image mit Benutzer 1000, die App startet, die Oberflaeche
+  folgt den nrzUI-Bausteinen.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzStream
 submitter: nrz

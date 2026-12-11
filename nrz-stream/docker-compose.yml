@@ -15,6 +15,7 @@ services:
       - TZ=Europe/Zurich
       - NRZSTREAM_BIND=0.0.0.0:8650
       - NRZSTREAM_DATA_DIR=/data
+      - NRZSTREAM_WEB_DIR=/web
       - NRZSTREAM_ADMIN_PASSWORD=${APP_PASSWORD}
       - NRZSTREAM_SECRET=${APP_SEED}
       - APP_VERSION=${APP_VERSION}
