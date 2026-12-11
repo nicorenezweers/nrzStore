@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-stream
 category: Social
 name: nrzStream
-version: "0.1.0"
+version: "0.1.1"
 tagline: "X, YouTube, Kick, Ko-fi und Twitch in einem Chat"
 icon: http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-stream/icon.png
 port: 8650
@@ -35,8 +35,7 @@ description: >-
   Einstellungen Kanal und API-Schluessel eintragen. Ko-fi sendet an
   /webhooks/kofi, Kick-Ereignisse an /webhooks/kick.
 releaseNotes: >-
-  Neu: eine Plattform fuer X, YouTube, Kick, Ko-fi und Twitch mit Activity
-  Feed und einheitlichem Chat.
+  0.1.1: eigenes Image, der Start haengt nicht mehr an einem Hook.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzStream
 submitter: nrz

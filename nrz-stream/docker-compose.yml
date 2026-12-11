@@ -6,14 +6,10 @@ services:
     container_name: nrz-stream_app_proxy_1
 
   web:
-    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    image: localhost:8390/nicorenezweers/nrzstream:0.1.1@sha256:8fb3182d26d33cc78e6359312766493050e736ad07837ecedeba03e12b335c63
     container_name: nrz-stream_web_1
     restart: unless-stopped
-    init: true
     user: "1000:1000"
-    read_only: true
-    working_dir: /app
-    command: ["/app/nrzstream"]
     stop_grace_period: 15s
     environment:
       - TZ=Europe/Zurich
@@ -23,20 +19,17 @@ services:
       - NRZSTREAM_SECRET=${APP_SEED}
       - APP_VERSION=${APP_VERSION}
     volumes:
-      - ${APP_DATA_DIR}/app:/app:ro
       - ${APP_DATA_DIR}/data:/data
-    tmpfs:
-      - /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "/app/nrzstream", "healthcheck"]
+      test: ["CMD", "/nrzstream", "healthcheck"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 20s
+      start_period: 15s
     logging:
       driver: json-file
       options:
