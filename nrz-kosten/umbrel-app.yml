@@ -59,9 +59,7 @@ description: >-
 
   Die Anmeldung macht umbrelOS. In der App gibt es kein eigenes Konto.
 releaseNotes: >-
-  Fixkosten-Planer: Monatsansicht mit bezahlt/offen/uebrig, schwankende
-  Betraege, Dauerauftrag automatisch, Kategorien fuer Miete, Strom, Wasser,
-  Internet.
+  nrzKosten 1.2.0
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzKosten
 submitter: nrz
