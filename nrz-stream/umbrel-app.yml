@@ -31,11 +31,13 @@ description: >-
   ## Erste Schritte
 
 
-  Das Passwort ist das von umbrelOS angezeigte App-Passwort. Unter
+  Beim ersten Aufruf legst du dein Passwort selbst fest. Unter
   Einstellungen Kanal und API-Schluessel eintragen. Ko-fi sendet an
   /webhooks/kofi, Kick-Ereignisse an /webhooks/kick.
 releaseNotes: >-
-  Neues Image nicorenezweers/nrzstream:0.2.0.
+  0.2.0: Neue Oberflaeche mit nrzUI-Komponenten (Tabs, Avatare, Badges,
+  Activity-Karten). Das Passwort legst du beim ersten Aufruf selbst fest,
+  ein App-Passwort ist nicht mehr noetig.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/nrzStream
 submitter: nrz

@@ -20,7 +20,7 @@ services:
       - NRZSTREAM_BIND=0.0.0.0:8650
       - NRZSTREAM_DATA_DIR=/data
       - NRZSTREAM_WEB_DIR=/web
-      - NRZSTREAM_ADMIN_PASSWORD=${APP_PASSWORD}
+      # Kein Passwort aus der Umgebung: Es wird beim ersten Aufruf in der App festgelegt.
       - NRZSTREAM_SECRET=${APP_SEED}
       - APP_VERSION=${APP_VERSION}
     volumes:
