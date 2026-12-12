@@ -6,7 +6,7 @@ services:
     container_name: nrz-stream_app_proxy_1
 
   web:
-    image: localhost:8390/nicorenezweers/nrzstream:0.1.5@sha256:2f09888ef1b2761f56b56e83a4cf058f063c7e80bf6b55a8044f460e18d75750
+    image: localhost:8390/nicorenezweers/nrzstream:0.2.0@sha256:2e80221e2ab1ad863e78a86d27ea0d9e0d8a5d21d868cf1c2d00171d957667e8
     container_name: nrz-stream_web_1
     restart: unless-stopped
     # Kein user: Der Entrypoint setzt /data (Docker legt es als root an) und
