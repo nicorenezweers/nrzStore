@@ -2,14 +2,16 @@ manifestVersion: 1
 id: nrz-kosten
 category: "finance"
 name: "nrzKosten"
-version: "1.1.0"
-tagline: "Abos und wiederkehrende Kosten wie Wallos - mit Erinnerungen, privat auf dem eigenen Geraet"
+version: "1.2.0"
+tagline: "Fixkosten im Griff: Miete, Strom, Internet und Abos - was diesen Monat zu zahlen ist"
 icon: "https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-kosten/icon.png"
 port: 8690
 path: ""
 description: >-
-  nrzKosten (ein Nachbau von Wallos) merkt sich, was regelmaessig vom Konto geht: Streaming, Software,
-  Handy, Versicherung, Miete. Komplett in Rust (Dioxus fullstack, nrzUI-Thema,
+  nrzKosten zeigt dir jeden Monat, was bezahlt werden muss: Miete, Strom, Gas,
+  Wasser, Internet, Handy, Krankenkasse, Versicherungen, Steuern und Abos. Haken
+  setzen, wenn bezahlt ist, und du siehst sofort, was noch offen ist und was nach
+  den Fixkosten uebrig bleibt. Komplett in Rust (Dioxus fullstack, nrzUI-Thema,
   SQLite), gebaut fuers Handy und mit voller Desktop-Ansicht. Die Daten bleiben
   auf diesem Geraet.
 
@@ -17,35 +19,39 @@ description: >-
   ## Was die App kann
 
 
-  - **Abos** - Name, Betrag, Waehrung, Intervall, Kategorie, Zahlungsart und
-  wer im Haushalt zahlt, Notizen, Webseite mit automatischem Logo. Aktiv,
-  pausiert oder gekuendigt, dazu "ersetzt durch" fuer gewechselte Abos.
+  - **Monat** - alle Zahlungen des Monats nach Datum, Summe, bezahlt, offen,
+  Fortschrittsbalken und was vom Einkommen uebrig bleibt. Mit Haken als bezahlt
+  markieren, Dauerauftrag und Lastschrift gelten am Faelligkeitstag automatisch
+  als bezahlt.
 
 
-  - **Faelligkeiten** - naechste Zahlung, Kennzeichnung wenn sich etwas nicht
-  automatisch verlaengert.
+  - **Schwankende Betraege** - Strom, Nebenkosten oder Akonto: beim Bezahlen den
+  echten Betrag eintragen, bis dahin gilt die Schaetzung.
+
+
+  - **Alle Kosten** - nach Kategorie gruppiert mit Summe pro Monat, Intervalle von
+  woechentlich bis jaehrlich, auch einmalig und eigenes Intervall. Logo von der
+  Webseite, Notizen, wer zahlt, Zahlungsart, Kuendigung und "ersetzt durch".
 
 
   - **Erinnerungen** - aufs Handy per ntfy, Discord, Telegram, Gotify oder
-  Webhook, jede Faelligkeit einmal, so viele Tage vorher wie beim Abo
-  eingestellt.
+  Webhook, jede Faelligkeit einmal, nicht fuer Bezahltes.
 
 
-  - **Kalender** - alle Zahlungen eines Monats, Summe in CHF, dazu iCal-Export
-  fuer Kalender-Apps.
+  - **Kalender** - alle Zahlungen eines Monats, iCal-Export fuer Kalender-Apps.
 
 
-  - **Statistik** - Monat und Jahr, die naechsten sechs Monate, Monatsbudget
-  mit Balken, Aufteilung nach Kategorie und nach Person, die teuersten Posten,
-  Ersparnis durch gewechselte Abos.
+  - **Statistik** - Monat und Jahr, die naechsten sechs Monate, Monatsbudget,
+  Aufteilung nach Kategorie und Person, die teuersten Posten, Ersparnis durch
+  gewechselte Anbieter.
 
 
-  - **Waehrungen** - Eingaben in CHF, EUR, USD und weiteren Waehrungen, Summen
-  in CHF. Feste Kurse, aktuelle EZB-Kurse auf Wunsch.
+  - **Waehrungen** - CHF, EUR, USD und weitere, Summen in CHF. Feste Kurse,
+  aktuelle EZB-Kurse auf Wunsch.
 
 
-  - **Daten & API** - Kategorien selbst anlegen, JSON-Sicherung und Import,
-  REST-API und iCal-Adresse mit Token.
+  - **Daten & API** - JSON-Sicherung und Import, REST-API und iCal-Adresse mit
+  Token.
 
 
   ## Hinweis
@@ -53,7 +59,9 @@ description: >-
 
   Die Anmeldung macht umbrelOS. In der App gibt es kein eigenes Konto.
 releaseNotes: >-
-  nrzKosten 1.1.0
+  Fixkosten-Planer: Monatsansicht mit bezahlt/offen/uebrig, schwankende
+  Betraege, Dauerauftrag automatisch, Kategorien fuer Miete, Strom, Wasser,
+  Internet.
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzKosten
 submitter: nrz
