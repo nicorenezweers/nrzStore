@@ -1,0 +1,76 @@
+manifestVersion: 1
+id: nrz-minigames
+category: gaming
+name: "nrzMinigames"
+version: "1.0.0"
+tagline: "Minecraft-Netzwerk mit Legacy-Edition-Lobby, Battle-Servern und eigenem Panel"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-minigames/icon.png"
+port: 8790
+path: ""
+description: >-
+  nrzMinigames ist ein komplettes Minecraft-Netzwerk (Java 1.20.4) im Stil der
+  Legacy Console Edition: Velocity-Proxy, Lobby mit dem originalen Hauptmenue der
+  Legacy Edition Minigames und zwei Battle-Servern mit allen Karten und
+  Texturpaketen. Dazu kommt ein eigenes Panel (Rust, axum + Dioxus/nrzUI) zum
+  Verwalten des ganzen Netzwerks.
+
+
+  ## Netzwerk
+
+
+  - **Lobby** - Spieler landen im Legacy-Menue und waehlen dort ihre Battle-Runde.
+  Mit /lobby, /hub oder /l geht es jederzeit zurueck, /play schickt auf einen
+  freien Battle-Server, /servers zeigt alle Server.
+
+
+  - **Ausfallsicher** - stuerzt ein Battle-Server ab oder startet neu, landen die
+  Spieler automatisch wieder in der Lobby statt getrennt zu werden.
+
+
+  - **Optimiert** - Kompression nur am Proxy (libdeflate), Krypton,
+  TCP Fast Open, Status-Anzeige aller Server in der Serverliste.
+
+
+  ## Panel
+
+
+  - **Uebersicht** - Spieler online, RAM, CPU und Speicher des Geraets, Verlauf
+  der letzten Stunde, eine Karte je Server mit RAM, CPU, Netzwerk und Spielern.
+
+
+  - **Spieler** - wer auf welchem Server ist, Ping, Version; verschieben,
+  Nachricht, Kick, Bann, OP auf allen Servern.
+
+
+  - **Verwaltung** - Rundruf, Whitelist und Bans netzwerkweit, Befehl an alle
+  Server, alle verschieben, gestaffelter Neustart der Battle-Server.
+
+
+  - **Je Server** - Live-Konsole, Starten/Stoppen/Neustarten, Backups zum
+  Herunterladen, Konfiguration.
+
+
+  ## Erste Schritte
+
+
+  Spieler verbinden sich mit Port 25565 deines Umbrel (fuer das Internet im
+  Router weiterleiten). Cracked-Clients sind erlaubt: Namen gekaufter
+  Accounts werden bei Mojang geprueft und koennen nicht geklaut werden, alle
+  anderen Spieler schuetzen ihren Namen mit /register und /login. Beim ersten Oeffnen des Panels legst du dein
+  Admin-Konto an. Mit der Installation akzeptierst du die Minecraft-EULA
+  (https://aka.ms/MinecraftEULA). Empfohlen sind mindestens 10 GB freier RAM.
+  Port 25565 darf nicht von einem anderen Server (z. B. aus nrzGamePanel)
+  belegt sein.
+releaseNotes: >-
+  Erste Version: Proxy, Lobby und zwei Battle-Server mit eigenem Verwaltungs-Panel.
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/hycracked.net
+support: http://100.78.107.162:8390/nicorenezweers/hycracked.net/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []

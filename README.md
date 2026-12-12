@@ -23,6 +23,7 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzNetwork (`nrz-dns`) | https://git.zweers.ch/nicorenezweers/nrzNetwork |
 | nrzFitness (`nrz-fitness`) | https://git.zweers.ch/nicorenezweers/nrzFitness |
 | nrzGamePanel (`nrz-gamepanel`) | https://git.zweers.ch/nicorenezweers/nrzGamePanel |
+| nrzMinigames (`nrz-minigames`) | https://git.zweers.ch/nicorenezweers/hycracked.net |
 | nrzMail (`nrz-mail`) | https://git.zweers.ch/nicorenezweers/nrzMail |
 | nrzMonitor (`nrz-monitor`) | https://git.zweers.ch/nicorenezweers/nrzMonitor |
 | nrzOS (`nrz-os`) | https://git.zweers.ch/nicorenezweers/nrzOS |

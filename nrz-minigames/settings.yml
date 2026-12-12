@@ -1,0 +1,4 @@
+dependencies: {}
+autoStart: true
+# Das Panel hat eine eigene Anmeldung (Admin-Konto bei der Ersteinrichtung, API-Tokens).
+appProxyAuthEnabled: false
