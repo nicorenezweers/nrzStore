@@ -59,8 +59,7 @@ description: >-
 
   Die Anmeldung macht umbrelOS. In der App gibt es kein eigenes Konto.
 releaseNotes: >-
-  Logos fuer alle Eintraege: bekannte Anbieter automatisch aus dem Namen,
-  sonst von der Webseite; Logo neu laden im Formular.
+  nrzKosten 1.3.0
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzKosten
 submitter: nrz
