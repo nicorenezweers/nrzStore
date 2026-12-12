@@ -12,12 +12,12 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 
 | App | Source (git.zweers.ch, mirrored to GitHub) |
 |-----|--------|
-| nrzAbos (`nrz-abos`) | https://git.zweers.ch/nicorenezweers/nrzAbos |
 | nrzAnalytics (`nrz-analytics`) | https://git.zweers.ch/nicorenezweers/nrzAnalytics |
 | nrzBackup (`nrz-backup`) | https://git.zweers.ch/nicorenezweers/nrzBackup |
 | nrzCreepypastaStudio (`nrz-creepypasta-studio`) | https://git.zweers.ch/nicorenezweers/nrzCreepypastaStudio |
 | nrzCodeMobile (`nrz-code-mobile`) | https://git.zweers.ch/nicorenezweers/nrzCode |
 | nrzCode (`nrz-code`) | https://git.zweers.ch/nicorenezweers/nrzCode |
+| nrzKosten (`nrz-kosten`) | https://git.zweers.ch/nicorenezweers/nrzKosten |
 | nrzX (`nrz-nrzx`) | https://git.zweers.ch/nicorenezweers/nrzX |
 | nrzDashboard (`nrz-dashboard`) | https://git.zweers.ch/nicorenezweers/nrzDashboard |
 | nrzNetwork (`nrz-dns`) | https://git.zweers.ch/nicorenezweers/nrzNetwork |
