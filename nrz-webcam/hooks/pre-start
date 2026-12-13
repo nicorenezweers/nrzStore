@@ -6,7 +6,7 @@ APP_DIR="${APP_DATA_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 # nrzWebcam kommt ohne eigenes Image: das Programm (Szene eingebettet) liegt im nrzWebcam-Repo
 # auf nrzGit (Zweig umbrel, Tag unten). Beim ersten Start und nach Updates wird es für die
 # Architektur dieses Geräts nach app/ geladen. Zustand und eigene Perspektiven liegen in data/.
-RELEASE="umbrel-1.1.0"
+RELEASE="umbrel-1.2.0"
 BASE="http://localhost:8390/nicorenezweers/nrzWebcam/raw/tag/${RELEASE}"
 
 case "$(uname -m)" in
