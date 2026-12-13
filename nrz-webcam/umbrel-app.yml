@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-webcam
 category: media
 name: nrzWebcam
-version: "1.1.0"
+version: "1.2.0"
 tagline: 3D-Bunker als Webcam-Hintergrund für OBS und Webseiten
 icon: https://admin.git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-webcam/icon.png
 port: 8810
@@ -43,9 +43,9 @@ description: >-
 
   Für die GPU braucht das Gerät den NVIDIA-Treiber und das nvidia-container-toolkit.
 releaseNotes: >-
-  Server-Rendering als nahtlose Schleife (Chromium + NVENC auf der
-  NVIDIA-GPU), Stream für OBS, OBS-Paket mit fünf Szenen, Einblendungen und
-  Stinger-Übergängen, eine Server-Reihe, neue Steuerung.
+  Deutlich schnelleres Rendern (rohe Pixel statt PNG), Render-Station: mit der
+  GPU des eigenen Rechners rendern (?render=auto), OBS-Ordner ohne Server mit
+  Videos, Stingern und Einblendungen als Dateien.
 developer: nrz
 website: https://admin.git.zweers.ch/nicorenezweers/nrzWebcam
 submitter: nrz
