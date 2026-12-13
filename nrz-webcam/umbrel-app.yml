@@ -1,0 +1,50 @@
+manifestVersion: 1
+id: nrz-webcam
+category: media
+name: nrzWebcam
+version: "1.0.0"
+tagline: 3D-Bunker als Webcam-Hintergrund für OBS und Webseiten
+icon: https://admin.git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-webcam/icon.png
+port: 8810
+path: ""
+description: >-
+  nrzWebcam zeigt den NRZ-Bunker als animierte 3D-Szene im Browser: Feuertonne,
+  Server-Racks, Mining-Rigs, Sofa mit schlafender Katze, Palettentisch mit Roulette und Kerze,
+  Tresortür und die NRZ-Wand. Gedacht als Webcam-Hintergrund (OBS-Browserquelle) oder als
+  ruhiges Detail auf einer Webseite.
+
+
+  ## Was die App kann
+
+
+  - **Szene** auf Port 8810: Vollbild, 30 FPS, Auflösung passt sich automatisch an die Grafikkarte an.
+
+
+  - **Perspektiven**: Schreibtisch (Hauptansicht), Sofa, Server-Racks, Tresortür, NRZ-Wand – eigene in `data/perspectives.json`.
+
+
+  - **Steuerung** unter `/control`: Perspektive und Stimmung live umschalten, alle offenen Szenen folgen sofort.
+
+
+  - **Einbetten**: `?embed` für iframes, `?view=<id>` für eine feste Perspektive, `?fps=` und `?quality=` zum Sparen.
+
+
+  ## Erste Schritte
+
+
+  In OBS eine Browserquelle mit der App-Adresse anlegen (1920×1080). Die Steuerseite fragt nach
+  Benutzer `admin` und dem App-Passwort von umbrelOS.
+releaseNotes: >-
+  Erste Version: Bunker-Szene in Three.js mit Rust-Server, fünf Perspektiven,
+  Live-Steuerung.
+developer: nrz
+website: https://admin.git.zweers.ch/nicorenezweers/nrzWebcam
+submitter: nrz
+submission: https://admin.git.zweers.ch/nicorenezweers/nrzStore
+repo: https://admin.git.zweers.ch/nicorenezweers/nrzWebcam
+support: https://admin.git.zweers.ch/nicorenezweers/nrzWebcam/issues
+dependencies:
+  - nrz-git
+defaultUsername: admin
+defaultPassword: ""
+gallery: []

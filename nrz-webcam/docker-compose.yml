@@ -1,0 +1,48 @@
+services:
+  # Injected by umbrelOS. Die Szene muss ohne umbrelOS-Login laden (OBS, iframes);
+  # settings.yml schaltet die Anmeldung ab, /control hat eine eigene.
+  app_proxy:
+    environment:
+      APP_HOST: nrz-webcam_web_1
+      APP_PORT: 8810
+    container_name: nrz-webcam_app_proxy_1
+
+  web:
+    # Gepinntes Debian (Multi-Arch-Manifest). nrzWebcam ist kein eigenes Image: hooks/pre-start
+    # lädt das statische Programm (Webseite eingebettet) für die Architektur dieses Geräts aus
+    # dem nrzWebcam-Repo (Zweig umbrel, Tag umbrel-<version>) nach ${APP_DATA_DIR}/app.
+    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    container_name: nrz-webcam_web_1
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    working_dir: /app
+    command: ["/app/nrzwebcam"]
+    stop_grace_period: 10s
+    environment:
+      - TZ=Europe/Zurich
+      - NRZWEBCAM_ADDR=0.0.0.0:8810
+      - NRZWEBCAM_DATA=/data
+      - NRZWEBCAM_PASSWORD=${APP_PASSWORD}
+      - APP_VERSION=${APP_VERSION}
+    volumes:
+      - ${APP_DATA_DIR}/app:/app:ro
+      - ${APP_DATA_DIR}/data:/data
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/nrzwebcam", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

@@ -1,0 +1,5 @@
+dependencies: {}
+autoStart: true
+# OBS-Browserquellen und eingebettete iframes müssen die Szene ohne umbrelOS-Login laden.
+# Die Steuerseite /control schützt nrzWebcam selbst (admin + APP_PASSWORD).
+appProxyAuthEnabled: false
