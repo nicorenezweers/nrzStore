@@ -9,7 +9,7 @@ services:
   # im Netz nrz-hycracked-net (Label hycracked.project=nrz-hycracked), skaliert sie und tauscht sie
   # bei Updates nach und nach aus. Braucht dafür den Docker-Socket (root, wie nrz-os).
   core:
-    image: localhost:8390/nicorenezweers/hycracked-core:2.1.0@sha256:4c0053ab798b8fd8ef971a3d83d0d0aa2b6b31653342726b99cb16294707fada
+    image: localhost:8390/nicorenezweers/hycracked-core:2.2.0@sha256:13d5cc56bd2228d3bd72f77fae3395f738712a34a8188e02f70c9ed9084fcb6b
     container_name: nrz-hycracked_core_1
     restart: unless-stopped
     init: true
@@ -23,8 +23,8 @@ services:
       - NETWORK_ADDRESS=${DEVICE_DOMAIN_NAME}:6660
       # Mit der Installation akzeptiert: https://aka.ms/MinecraftEULA
       - EULA=TRUE
-      - IMAGE_PROXY=localhost:8390/nicorenezweers/hycracked-proxy:2.0.0@sha256:db1b28bc0d22de1ac9717e49691fd72197ab642d3efcb8a59389c38b01f72c84
-      - IMAGE_PUMPKIN=localhost:8390/nicorenezweers/hycracked-pumpkin:2.0.0@sha256:97b039d8051d35af0ec5045a00c7fa237c605e49e190d9cdd91b0a27b2c7f2d1
+      - IMAGE_PROXY=localhost:8390/nicorenezweers/hycracked-proxy:2.2.0@sha256:99142fdcc1264d1b502bf75febbcc52a1f1053bc43f798ae4c1e0869e314fc9a
+      - IMAGE_PUMPKIN=localhost:8390/nicorenezweers/hycracked-pumpkin:2.2.0@sha256:05c39179c1adc2de63b2e6e7ad5dca400d696d5743ad24c432eb562dcc4e3b2a
       - IMAGE_PAPER=localhost:8390/nicorenezweers/hycracked-paper:2.0.0@sha256:d55209490779db77fb0006fe26ed4444f3ba206c327ca357bc3f350961079133
       - IMAGE_LEM_MENU=localhost:8390/nicorenezweers/hycracked-lem-menu:2.0.0@sha256:a340a4d3b13164b7fafd1ede707a4e271fc74a60b96a21f8cf908777a3b9e9aa
       - IMAGE_LEM_BATTLE=localhost:8390/nicorenezweers/hycracked-lem-battle:2.0.0@sha256:aac5ae33829628e1b05f7361a38cefff4f9c1d5c4bda519d628c4825167bd181

@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: nrz-hycracked
 category: gaming
 name: "hycracked.net"
-version: "2.1.1"
+version: "2.2.0"
 tagline: "Minecraft-Netzwerk mit PumpkinMC-Lobbys, Bedwars, Skywars, NetBird-Tunnel und Panel"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-hycracked/icon.png"
 port: 8790
@@ -11,7 +11,7 @@ description: >-
   hycracked.net ist ein komplettes, modulares Minecraft-Netzwerk mit eigenem
   Orchestrator: Lobbys, Warte-Lobbys, Runden-Server und Proxys laufen als
   Gruppen, die sich selbst skalieren und ohne Ausfall aktualisiert werden.
-  Lobbys laufen auf PumpkinMC (Rust), Bedwars/Skywars-Runden auf Paper, dazu
+  Lobbys und Bedwars laufen auf PumpkinMC (Rust), Skywars-Runden auf Paper, dazu
   die Classic Minigames der Legacy Edition.
 
 
@@ -73,9 +73,10 @@ description: >-
   Empfohlen sind mindestens 8 GB freier RAM; das RAM-Budget stellst du im
   Panel ein. Port 6660 darf nicht von einem anderen Dienst belegt sein.
 releaseNotes: >-
-  Minecraft laeuft jetzt auf Port 6660 statt 25565, damit es neben anderen
-  Minecraft-Servern (z. B. aus nrzGamePanel) laufen kann. Verbinden mit
-  <Umbrel-IP>:6660.
+  RAM-Schutz: alle Server zusammen bleiben unter einer einstellbaren Grenze (Standard 4 GB,
+  Panel > Netzwerk). Gestoerte Server werden gestoppt statt immer neu gestartet. Bedwars laeuft
+  jetzt in Rust auf Pumpkin (rund 80 MB statt 2 GB je Runde) mit eigener Karte, Shop und Betten.
+  Neue Server sind sofort betretbar.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
 submitter: nrz
