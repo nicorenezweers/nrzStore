@@ -45,8 +45,7 @@ description: >-
 releaseNotes: >-
   Server-Rendering als nahtlose Schleife (Chromium + NVENC auf der
   NVIDIA-GPU), Stream für OBS, OBS-Paket mit fünf Szenen, Einblendungen und
-  Stinger-Übergängen, aufgeräumte Szene mit einer Server-Reihe, neue
-  Steuerung.
+  Stinger-Übergängen, eine Server-Reihe, neue Steuerung.
 developer: nrz
 website: https://admin.git.zweers.ch/nicorenezweers/nrzWebcam
 submitter: nrz
