@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: nrz-hycracked
 category: gaming
 name: "hycracked.net"
-version: "3.0.0"
+version: "3.1.0"
 tagline: "Minecraft-Netzwerk komplett in Rust: PumpkinMC, Bedwars, Skywars, NetBird und Panel"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-hycracked/icon.png"
 port: 8790
@@ -74,10 +74,13 @@ description: >-
   Empfohlen sind mindestens 8 GB freier RAM; das RAM-Budget stellst du im
   Panel ein. Port 6660 darf nicht von einem anderen Dienst belegt sein.
 releaseNotes: >-
-  Alles in Rust: neuer Proxy in Rust statt Velocity (rund 1 MB statt 512 MB RAM), Skywars laeuft
-  jetzt auch auf Pumpkin (Inseln, Glaskaefige, Truhen mit Beute und Nachfuellen). Paper und die
-  Classic Minigames (LEM) sind entfernt, bestehende Gruppen werden automatisch umgestellt.
-  Achtung: ohne ViaVersion koennen nur noch Clients mit Minecraft 26.4 beitreten.
+  Entwickeln ohne neue Images: Plugins in Rust direkt im Panel schreiben, auf dem Server bauen
+  (abgeschotteter Build-Container) und ohne Ausfall auf Gruppen ausrollen, mit Versionen und
+  Zuruecknehmen. Maps: Arena-Bauplaene (JSON) und Welten (ZIP hochladen oder im Spiel bauen und
+  aufnehmen). Bot-Tests mit echten Clients ueber die Warteschlange. Neuer Modus Battle (jeder
+  gegen jeden). MCP-Zugang fuer KI-Werkzeuge mit Rechten, Freigaben, Schutzregeln, Verlauf und
+  automatischem Zuruecksetzen bei Startfehlern. Der erste Build laedt die Rust-Werkzeugkette
+  (Internet, rund 1 GB).
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
 submitter: nrz
