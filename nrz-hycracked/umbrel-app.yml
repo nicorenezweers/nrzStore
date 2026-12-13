@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: nrz-hycracked
 category: gaming
 name: "hycracked.net"
-version: "3.1.1"
+version: "3.2.0"
 tagline: "Minecraft-Netzwerk komplett in Rust: PumpkinMC, Bedwars, Skywars, NetBird und Panel"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-hycracked/icon.png"
 port: 8790
@@ -74,10 +74,11 @@ description: >-
   Empfohlen sind mindestens 8 GB freier RAM; das RAM-Budget stellst du im
   Panel ein. Port 6660 darf nicht von einem anderen Dienst belegt sein.
 releaseNotes: >-
-  Warteschlange fuer Runden (Battle, Skywars, Bedwars) laeuft jetzt zentral auf dem Server:
-  Spieler warten in der Lobby (Anzeige z. B. "1/2 Spieler"), bis genug da sind, und gehen dann
-  gemeinsam in dieselbe Runde. Laufende Wartelobbys werden zuerst aufgefuellt, egal ueber welchen
-  Proxy jemand kommt. Verlassen mit /play leave oder /hub.
+  Eigener Warteraum fuer Runden: wer Battle, Skywars oder Bedwars waehlt, wartet im Warteraum
+  (Anzeige ueber der Hotbar, z. B. "1/2 Spieler") und geht dann mit allen gemeinsam in dieselbe Runde.
+  Behoben: Klicks im Kompass-Menue und "zurueck in die Lobby" nach Rundenende kamen nie an; in der
+  Battle-Arena stand ein Baum auf einem Spawn. Welten aus aelteren Versionen (auch vor 1.13) werden
+  beim Hochladen automatisch umgewandelt, der Spawn je Map ist einstellbar.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
 submitter: nrz
