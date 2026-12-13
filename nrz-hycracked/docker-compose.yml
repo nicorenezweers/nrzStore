@@ -1,0 +1,84 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: nrz-hycracked_core_1
+      APP_PORT: 8701
+    container_name: nrz-hycracked_app_proxy_1
+
+  # Core: Orchestrator + Panel + API. Startet Proxys, Lobbys und Runden-Server als eigene Container
+  # im Netz nrz-hycracked-net (Label hycracked.project=nrz-hycracked), skaliert sie und tauscht sie
+  # bei Updates nach und nach aus. Braucht dafür den Docker-Socket (root, wie nrz-os).
+  core:
+    image: localhost:8390/nicorenezweers/hycracked-core:2.0.0@sha256:cbe1b721dd321dea21a8f73847cb51b1373a0eaa04e482aff89bc8925e28956a
+    container_name: nrz-hycracked_core_1
+    restart: unless-stopped
+    init: true
+    labels:
+      hycracked.static: core
+    environment:
+      - PROJECT=nrz-hycracked
+      - DOCKER_NETWORK=nrz-hycracked-net
+      - HOST_DATA_DIR=${APP_DATA_DIR}/data/core
+      - NETWORK_NAME=hycracked.net
+      - NETWORK_ADDRESS=${DEVICE_DOMAIN_NAME}
+      # Mit der Installation akzeptiert: https://aka.ms/MinecraftEULA
+      - EULA=TRUE
+      - IMAGE_PROXY=localhost:8390/nicorenezweers/hycracked-proxy:2.0.0@sha256:db1b28bc0d22de1ac9717e49691fd72197ab642d3efcb8a59389c38b01f72c84
+      - IMAGE_PUMPKIN=localhost:8390/nicorenezweers/hycracked-pumpkin:2.0.0@sha256:97b039d8051d35af0ec5045a00c7fa237c605e49e190d9cdd91b0a27b2c7f2d1
+      - IMAGE_PAPER=localhost:8390/nicorenezweers/hycracked-paper:2.0.0@sha256:d55209490779db77fb0006fe26ed4444f3ba206c327ca357bc3f350961079133
+      - IMAGE_LEM_MENU=localhost:8390/nicorenezweers/hycracked-lem-menu:2.0.0@sha256:a340a4d3b13164b7fafd1ede707a4e271fc74a60b96a21f8cf908777a3b9e9aa
+      - IMAGE_LEM_BATTLE=localhost:8390/nicorenezweers/hycracked-lem-battle:2.0.0@sha256:aac5ae33829628e1b05f7361a38cefff4f9c1d5c4bda519d628c4825167bd181
+      - TZ=Europe/Zurich
+      - APP_VERSION=${APP_VERSION}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${APP_DATA_DIR}/data/core:/data
+    networks:
+      default: {}
+      servers:
+        aliases: [hycracked-core]
+    security_opt:
+      - no-new-privileges:true
+    logging: &log
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  # Edge: einziger öffentlicher Eingang (25565). Verteilt Spieler auf die Proxys (PROXY-Protokoll),
+  # zeigt bei Wartung/Ausfall eine eigene Serverliste und betreibt den eingebauten NetBird-Tunnel
+  # (öffentliche Adresse, Auto-Update im Wartungsfenster).
+  edge:
+    image: localhost:8390/nicorenezweers/hycracked-edge:2.0.0@sha256:f7ab6c0e9409a118c0446bebd731059b924a7feabe492986bbcf5ceca13eeb3f
+    container_name: nrz-hycracked_edge_1
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    depends_on: [core]
+    labels:
+      hycracked.static: edge
+    ports:
+      - "25565:25565/tcp"
+    environment:
+      - TZ=Europe/Zurich
+    volumes:
+      - ${APP_DATA_DIR}/data/edge:/data
+      - ${APP_DATA_DIR}/data/netbird:/var/lib/netbird
+      - ${APP_DATA_DIR}/data/core/secret:/run/hycracked:ro
+    cap_add: [NET_ADMIN, NET_RAW]
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      net.ipv4.tcp_fastopen: 3
+      net.ipv4.tcp_slow_start_after_idle: 0
+    ulimits:
+      nofile: { soft: 65535, hard: 65535 }
+    networks:
+      default: {}
+      servers:
+        aliases: [hycracked-edge]
+    logging: *log
+
+networks:
+  # Angelegt von hooks/pre-start; bleibt bei Updates bestehen, damit die Server weiterlaufen.
+  servers:
+    name: nrz-hycracked-net
+    external: true

@@ -1,0 +1,88 @@
+manifestVersion: 1.1
+id: nrz-hycracked
+category: gaming
+name: "hycracked.net"
+version: "2.0.0"
+tagline: "Minecraft-Netzwerk mit PumpkinMC-Lobbys, Bedwars, Skywars, NetBird-Tunnel und Panel"
+icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-hycracked/icon.png"
+port: 8790
+path: ""
+description: >-
+  hycracked.net ist ein komplettes, modulares Minecraft-Netzwerk mit eigenem
+  Orchestrator: Lobbys, Warte-Lobbys, Runden-Server und Proxys laufen als
+  Gruppen, die sich selbst skalieren und ohne Ausfall aktualisiert werden.
+  Lobbys laufen auf PumpkinMC (Rust), Bedwars/Skywars-Runden auf Paper, dazu
+  die Classic Minigames der Legacy Edition.
+
+
+  ## Netzwerk
+
+
+  - **Edge mit Load Balancer** - einziger oeffentlicher Eingang (25565),
+  verteilt Spieler auf mehrere Velocity-Proxys. Proxys lassen sich tauschen,
+  ohne dass verbundene Spieler etwas merken.
+
+
+  - **NetBird eingebaut** - Tunnel fuer eine oeffentliche Adresse ohne
+  Portfreigabe, mit automatischen Updates im Wartungsfenster (nur wenn wenige
+  Spieler ueber den Tunnel spielen).
+
+
+  - **Updates ohne Ausfall** - neue Version einer Gruppe startet neue
+  Instanzen, Spieler bekommen eine Nachricht im Chat und wechseln nach und
+  nach; AFK-Spieler kommen in die AFK-Lobby. Auch App-Updates rollen so aus.
+
+
+  - **Versionen** - Clients von 1.20.4 bis 26.4 (ViaVersion im Proxy).
+  Premium-Namen werden bei Mojang geprueft, Cracked-Spieler schuetzen ihren
+  Namen mit /register und /login.
+
+
+  ## Panel
+
+
+  - **Gruppen und Instanzen** - Skalierung, Rollouts, Editor-Modus, Leeren,
+  Stoppen, Live-Werte (TPS, Spieler, RAM).
+
+
+  - **Edge und NetBird** - Status, oeffentliche Adresse, Tunnel-Aktionen,
+  Load-Balancer-Pool.
+
+
+  - **Speicher und Ressourcen** - Dateimanager mit Editor und Upload,
+  Speicherbelegung mit Aufraeumen, RAM/CPU je Server.
+
+
+  - **Community** - Spielerprofile und Ranglisten, Support-Tickets,
+  Strafen, Anticheat-Meldungen, Team und Whitelist.
+
+
+  - **KI-Assistent** - OpenRouter (eigener Schluessel), beantwortet
+  Tickets auf Wunsch selbst oder macht Vorschlaege; auch im Spiel nutzbar.
+
+
+  ## Erste Schritte
+
+
+  Beim ersten Oeffnen des Panels legst du dein Admin-Konto an. Spieler
+  verbinden sich mit Port 25565 deines Umbrel (im Router weiterleiten) oder
+  ueber den NetBird-Tunnel (Setup-Key im Panel unter Edge & NetBird). Mit der
+  Installation akzeptierst du die Minecraft-EULA (https://aka.ms/MinecraftEULA).
+  Empfohlen sind mindestens 8 GB freier RAM; das RAM-Budget stellst du im
+  Panel ein. Port 25565 darf nicht von einem anderen Server belegt sein.
+releaseNotes: >-
+  hycracked.net 2.0: ersetzt nrzMinigames. Eigener Orchestrator mit Gruppen,
+  Skalierung und Updates ohne Ausfall, Edge mit Load Balancer und eingebautem
+  NetBird-Tunnel, PumpkinMC-Lobbys, Bedwars/Skywars auf Paper, Clients 1.20.4
+  bis 26.4, Panel mit Speicher, Tickets, Moderation, Anticheat und KI-Assistent.
+developer: nrz
+website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
+submitter: nrz
+submission: http://100.78.107.162:8390/nicorenezweers/nrzStore
+repo: http://100.78.107.162:8390/nicorenezweers/hycracked.net
+support: http://100.78.107.162:8390/nicorenezweers/hycracked.net/issues
+dependencies:
+  - nrz-git
+defaultUsername: ""
+defaultPassword: ""
+gallery: []

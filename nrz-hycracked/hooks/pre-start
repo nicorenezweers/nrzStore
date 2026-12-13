@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Eigenes Netz für Core, Edge und alle Server-Container. Nicht von Compose verwaltet, damit
+# laufende Server ein App-Update überstehen (compose down entfernt nur das default-Netz).
+set -euo pipefail
+docker network inspect nrz-hycracked-net >/dev/null 2>&1 || docker network create nrz-hycracked-net >/dev/null

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Beim Stoppen/Deinstallieren auch die vom Core gestarteten Server-Container beenden
+# (Label hycracked.project=nrz-hycracked). Ausnahme: laufendes App-Update (siehe pre-update) –
+# dann bleiben sie für die Spieler online und der neue Core übernimmt sie.
+set -euo pipefail
+APP_DIR="${APP_DATA_DIR:-$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")}"
+marker="${APP_DIR}/data/core/.updating"
+if [[ -f "$marker" ]] && (( $(date +%s) - $(cat "$marker" 2>/dev/null || echo 0) < 900 )); then
+  exit 0
+fi
+ids="$(docker ps -aq --filter label=hycracked.project=nrz-hycracked 2>/dev/null || true)"
+if [[ -n "$ids" ]]; then
+  # Server speichern ihre Welten beim SIGTERM.
+  docker stop -t 60 $ids >/dev/null 2>&1 || true
+  docker rm -f $ids >/dev/null 2>&1 || true
+fi

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# App-Update: Spielserver weiterlaufen lassen. Der neue Core übernimmt sie und rollt neue Images
+# ohne Ausfall aus (pre-stop prüft diese Markierung).
+set -euo pipefail
+APP_DIR="${APP_DATA_DIR:-$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")}"
+mkdir -p "${APP_DIR}/data/core"
+date +%s > "${APP_DIR}/data/core/.updating"
