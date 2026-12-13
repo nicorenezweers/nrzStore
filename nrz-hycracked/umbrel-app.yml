@@ -2,8 +2,8 @@ manifestVersion: 1.1
 id: nrz-hycracked
 category: gaming
 name: "hycracked.net"
-version: "2.2.0"
-tagline: "Minecraft-Netzwerk mit PumpkinMC-Lobbys, Bedwars, Skywars, NetBird-Tunnel und Panel"
+version: "3.0.0"
+tagline: "Minecraft-Netzwerk komplett in Rust: PumpkinMC, Bedwars, Skywars, NetBird und Panel"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-hycracked/icon.png"
 port: 8790
 path: ""
@@ -11,15 +11,15 @@ description: >-
   hycracked.net ist ein komplettes, modulares Minecraft-Netzwerk mit eigenem
   Orchestrator: Lobbys, Warte-Lobbys, Runden-Server und Proxys laufen als
   Gruppen, die sich selbst skalieren und ohne Ausfall aktualisiert werden.
-  Lobbys und Bedwars laufen auf PumpkinMC (Rust), Skywars-Runden auf Paper, dazu
-  die Classic Minigames der Legacy Edition.
+  Alles ist in Rust geschrieben: Lobbys, Bedwars und Skywars laufen auf
+  PumpkinMC, der Proxy ist ein eigenes Rust-Programm. Kein Java.
 
 
   ## Netzwerk
 
 
   - **Edge mit Load Balancer** - einziger oeffentlicher Eingang (Port 6660),
-  verteilt Spieler auf mehrere Velocity-Proxys. Proxys lassen sich tauschen,
+  verteilt Spieler auf mehrere Rust-Proxys. Proxys lassen sich tauschen,
   ohne dass verbundene Spieler etwas merken.
 
 
@@ -34,7 +34,8 @@ description: >-
   nach; AFK-Spieler kommen in die AFK-Lobby. Auch App-Updates rollen so aus.
 
 
-  - **Versionen** - Clients von 1.20.4 bis 26.4 (ViaVersion im Proxy).
+  - **Version** - Minecraft 26.4 (Java Edition). Aeltere Clients koennen
+  nicht beitreten.
   Premium-Namen werden bei Mojang geprueft, Cracked-Spieler schuetzen ihren
   Namen mit /register und /login.
 
@@ -73,10 +74,10 @@ description: >-
   Empfohlen sind mindestens 8 GB freier RAM; das RAM-Budget stellst du im
   Panel ein. Port 6660 darf nicht von einem anderen Dienst belegt sein.
 releaseNotes: >-
-  RAM-Schutz: alle Server zusammen bleiben unter einer einstellbaren Grenze (Standard 4 GB,
-  Panel > Netzwerk). Gestoerte Server werden gestoppt statt immer neu gestartet. Bedwars laeuft
-  jetzt in Rust auf Pumpkin (rund 80 MB statt 2 GB je Runde) mit eigener Karte, Shop und Betten.
-  Neue Server sind sofort betretbar.
+  Alles in Rust: neuer Proxy in Rust statt Velocity (rund 1 MB statt 512 MB RAM), Skywars laeuft
+  jetzt auch auf Pumpkin (Inseln, Glaskaefige, Truhen mit Beute und Nachfuellen). Paper und die
+  Classic Minigames (LEM) sind entfernt, bestehende Gruppen werden automatisch umgestellt.
+  Achtung: ohne ViaVersion koennen nur noch Clients mit Minecraft 26.4 beitreten.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
 submitter: nrz
