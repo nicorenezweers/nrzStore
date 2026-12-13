@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: nrz-hycracked
 category: gaming
 name: "hycracked.net"
-version: "2.1.0"
+version: "2.1.1"
 tagline: "Minecraft-Netzwerk mit PumpkinMC-Lobbys, Bedwars, Skywars, NetBird-Tunnel und Panel"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-hycracked/icon.png"
 port: 8790
@@ -18,7 +18,7 @@ description: >-
   ## Netzwerk
 
 
-  - **Edge mit Load Balancer** - einziger oeffentlicher Eingang (25565),
+  - **Edge mit Load Balancer** - einziger oeffentlicher Eingang (Port 6660),
   verteilt Spieler auf mehrere Velocity-Proxys. Proxys lassen sich tauschen,
   ohne dass verbundene Spieler etwas merken.
 
@@ -66,18 +66,16 @@ description: >-
 
 
   Beim ersten Oeffnen des Panels legst du dein Admin-Konto an. Spieler
-  verbinden sich mit Port 25565 deines Umbrel (im Router weiterleiten) oder
+  verbinden sich mit <Umbrel-IP>:6660 (im Router weiterleiten) oder
   ueber deinen NetBird (im Panel unter Edge & NetBird: Setup-Key eintragen oder
   mit deinem NetBird-Konto per Link und Code anmelden). Mit der
   Installation akzeptierst du die Minecraft-EULA (https://aka.ms/MinecraftEULA).
   Empfohlen sind mindestens 8 GB freier RAM; das RAM-Budget stellst du im
-  Panel ein. Port 25565 darf nicht von einem anderen Server belegt sein.
+  Panel ein. Port 6660 darf nicht von einem anderen Dienst belegt sein.
 releaseNotes: >-
-  NetBird laeuft jetzt als eigener Container (hycracked-netbird) im Netz der
-  Edge: Beitritt zu deinem vorhandenen NetBird-Netz per Setup-Key oder SSO
-  (Link und Code im Panel), eigener Management-Server, Preshared-Key, eigene
-  Optionen, Routen uebernehmen und eine NetBird-Konsole im Panel. NetBird
-  0.85.1 ist im Image enthalten und aktualisiert sich weiter selbst.
+  Minecraft laeuft jetzt auf Port 6660 statt 25565, damit es neben anderen
+  Minecraft-Servern (z. B. aus nrzGamePanel) laufen kann. Verbinden mit
+  <Umbrel-IP>:6660.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
 submitter: nrz

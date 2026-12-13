@@ -20,7 +20,7 @@ services:
       - DOCKER_NETWORK=nrz-hycracked-net
       - HOST_DATA_DIR=${APP_DATA_DIR}/data/core
       - NETWORK_NAME=hycracked.net
-      - NETWORK_ADDRESS=${DEVICE_DOMAIN_NAME}
+      - NETWORK_ADDRESS=${DEVICE_DOMAIN_NAME}:6660
       # Mit der Installation akzeptiert: https://aka.ms/MinecraftEULA
       - EULA=TRUE
       - IMAGE_PROXY=localhost:8390/nicorenezweers/hycracked-proxy:2.0.0@sha256:db1b28bc0d22de1ac9717e49691fd72197ab642d3efcb8a59389c38b01f72c84
@@ -43,7 +43,7 @@ services:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
 
-  # Edge: einziger öffentlicher Eingang (25565). Verteilt Spieler auf die Proxys (PROXY-Protokoll)
+  # Edge: einziger öffentlicher Eingang (Host-Port 6660, im Container 25565). Verteilt Spieler auf die Proxys (PROXY-Protokoll)
   # und zeigt bei Wartung/Ausfall eine eigene Serverliste.
   edge:
     image: localhost:8390/nicorenezweers/hycracked-edge:2.1.0@sha256:53562e98d413e748df323a682093e8d70dc1f86f594b8f66b2be83a87b435db7
@@ -55,7 +55,7 @@ services:
     labels:
       hycracked.static: edge
     ports:
-      - "25565:25565/tcp"
+      - "6660:25565/tcp"
     environment:
       - TZ=Europe/Zurich
     volumes:
