@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: nrz-hycracked
 category: gaming
 name: "hycracked.net"
-version: "2.0.0"
+version: "2.1.0"
 tagline: "Minecraft-Netzwerk mit PumpkinMC-Lobbys, Bedwars, Skywars, NetBird-Tunnel und Panel"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-hycracked/icon.png"
 port: 8790
@@ -23,9 +23,10 @@ description: >-
   ohne dass verbundene Spieler etwas merken.
 
 
-  - **NetBird eingebaut** - Tunnel fuer eine oeffentliche Adresse ohne
-  Portfreigabe, mit automatischen Updates im Wartungsfenster (nur wenn wenige
-  Spieler ueber den Tunnel spielen).
+  - **NetBird eingebaut** - eigener NetBird-Container, der deinem
+  vorhandenen NetBird-Netz beitritt (NetBird Cloud oder eigener Server, per
+  Setup-Key oder Anmeldung mit Link und Code), Minecraft oeffentlich macht und
+  sich im Wartungsfenster selbst aktualisiert. Mit NetBird-Konsole im Panel.
 
 
   - **Updates ohne Ausfall** - neue Version einer Gruppe startet neue
@@ -45,8 +46,8 @@ description: >-
   Stoppen, Live-Werte (TPS, Spieler, RAM).
 
 
-  - **Edge und NetBird** - Status, oeffentliche Adresse, Tunnel-Aktionen,
-  Load-Balancer-Pool.
+  - **Edge und NetBird** - Status, oeffentliche Adresse, Anmeldung an deinem
+  NetBird-Netz, Tunnel-Aktionen, NetBird-Konsole, Load-Balancer-Pool.
 
 
   - **Speicher und Ressourcen** - Dateimanager mit Editor und Upload,
@@ -66,15 +67,17 @@ description: >-
 
   Beim ersten Oeffnen des Panels legst du dein Admin-Konto an. Spieler
   verbinden sich mit Port 25565 deines Umbrel (im Router weiterleiten) oder
-  ueber den NetBird-Tunnel (Setup-Key im Panel unter Edge & NetBird). Mit der
+  ueber deinen NetBird (im Panel unter Edge & NetBird: Setup-Key eintragen oder
+  mit deinem NetBird-Konto per Link und Code anmelden). Mit der
   Installation akzeptierst du die Minecraft-EULA (https://aka.ms/MinecraftEULA).
   Empfohlen sind mindestens 8 GB freier RAM; das RAM-Budget stellst du im
   Panel ein. Port 25565 darf nicht von einem anderen Server belegt sein.
 releaseNotes: >-
-  hycracked.net 2.0: ersetzt nrzMinigames. Eigener Orchestrator mit Gruppen,
-  Skalierung und Updates ohne Ausfall, Edge mit Load Balancer und eingebautem
-  NetBird-Tunnel, PumpkinMC-Lobbys, Bedwars/Skywars auf Paper, Clients 1.20.4
-  bis 26.4, Panel mit Speicher, Tickets, Moderation, Anticheat und KI-Assistent.
+  NetBird laeuft jetzt als eigener Container (hycracked-netbird) im Netz der
+  Edge: Beitritt zu deinem vorhandenen NetBird-Netz per Setup-Key oder SSO
+  (Link und Code im Panel), eigener Management-Server, Preshared-Key, eigene
+  Optionen, Routen uebernehmen und eine NetBird-Konsole im Panel. NetBird
+  0.85.1 ist im Image enthalten und aktualisiert sich weiter selbst.
 developer: nrz
 website: http://100.78.107.162:8390/nicorenezweers/hycracked.net
 submitter: nrz

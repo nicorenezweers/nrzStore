@@ -9,7 +9,7 @@ services:
   # im Netz nrz-hycracked-net (Label hycracked.project=nrz-hycracked), skaliert sie und tauscht sie
   # bei Updates nach und nach aus. Braucht dafür den Docker-Socket (root, wie nrz-os).
   core:
-    image: localhost:8390/nicorenezweers/hycracked-core:2.0.0@sha256:cbe1b721dd321dea21a8f73847cb51b1373a0eaa04e482aff89bc8925e28956a
+    image: localhost:8390/nicorenezweers/hycracked-core:2.1.0@sha256:4c0053ab798b8fd8ef971a3d83d0d0aa2b6b31653342726b99cb16294707fada
     container_name: nrz-hycracked_core_1
     restart: unless-stopped
     init: true
@@ -43,11 +43,10 @@ services:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
 
-  # Edge: einziger öffentlicher Eingang (25565). Verteilt Spieler auf die Proxys (PROXY-Protokoll),
-  # zeigt bei Wartung/Ausfall eine eigene Serverliste und betreibt den eingebauten NetBird-Tunnel
-  # (öffentliche Adresse, Auto-Update im Wartungsfenster).
+  # Edge: einziger öffentlicher Eingang (25565). Verteilt Spieler auf die Proxys (PROXY-Protokoll)
+  # und zeigt bei Wartung/Ausfall eine eigene Serverliste.
   edge:
-    image: localhost:8390/nicorenezweers/hycracked-edge:2.0.0@sha256:f7ab6c0e9409a118c0446bebd731059b924a7feabe492986bbcf5ceca13eeb3f
+    image: localhost:8390/nicorenezweers/hycracked-edge:2.1.0@sha256:53562e98d413e748df323a682093e8d70dc1f86f594b8f66b2be83a87b435db7
     container_name: nrz-hycracked_edge_1
     restart: unless-stopped
     init: true
@@ -61,11 +60,7 @@ services:
       - TZ=Europe/Zurich
     volumes:
       - ${APP_DATA_DIR}/data/edge:/data
-      - ${APP_DATA_DIR}/data/netbird:/var/lib/netbird
       - ${APP_DATA_DIR}/data/core/secret:/run/hycracked:ro
-    cap_add: [NET_ADMIN, NET_RAW]
-    devices:
-      - /dev/net/tun:/dev/net/tun
     sysctls:
       net.ipv4.tcp_fastopen: 3
       net.ipv4.tcp_slow_start_after_idle: 0
@@ -75,6 +70,29 @@ services:
       default: {}
       servers:
         aliases: [hycracked-edge]
+    logging: *log
+
+  # NetBird-Client im Netz der Edge: tritt deinem NetBird-Netz bei (Setup-Key oder SSO-Code,
+  # auch eigener Management-Server), macht Minecraft per netbird expose öffentlich und aktualisiert
+  # sich im Wartungsfenster. Steuerung und Konsole im Panel unter „Edge & NetBird“.
+  netbird:
+    image: localhost:8390/nicorenezweers/hycracked-netbird:2.1.0@sha256:144199c7bf9b73ae8e7a2df93876fca3970580fb9c083778bdd849a41393d8bc
+    container_name: nrz-hycracked_netbird_1
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    depends_on: [edge]
+    network_mode: "service:edge"
+    labels:
+      hycracked.static: netbird
+    environment:
+      - TZ=Europe/Zurich
+    volumes:
+      - ${APP_DATA_DIR}/data/netbird:/var/lib/netbird
+      - ${APP_DATA_DIR}/data/core/secret:/run/hycracked:ro
+    cap_add: [NET_ADMIN, NET_RAW]
+    devices:
+      - /dev/net/tun:/dev/net/tun
     logging: *log
 
 networks:
