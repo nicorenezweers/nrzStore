@@ -2,41 +2,51 @@ manifestVersion: 1
 id: nrz-webcam
 category: media
 name: nrzWebcam
-version: "1.0.0"
+version: "1.1.0"
 tagline: 3D-Bunker als Webcam-Hintergrund für OBS und Webseiten
 icon: https://admin.git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-webcam/icon.png
 port: 8810
 path: ""
 description: >-
-  nrzWebcam zeigt den NRZ-Bunker als animierte 3D-Szene im Browser: Feuertonne,
-  Server-Racks, Mining-Rigs, Sofa mit schlafender Katze, Palettentisch mit Roulette und Kerze,
-  Tresortür und die NRZ-Wand. Gedacht als Webcam-Hintergrund (OBS-Browserquelle) oder als
-  ruhiges Detail auf einer Webseite.
+  nrzWebcam zeigt den NRZ-Bunker als animierte 3D-Szene: Feuertonne, Server-Reihe mit blinkenden
+  LEDs, Sofa mit schlafender Katze, Palettentisch mit Roulette und Kerze, Tresortür und die
+  NRZ-Wand. Gedacht als Webcam-Hintergrund für OBS oder als ruhiges Detail auf einer Webseite.
 
 
   ## Was die App kann
 
 
-  - **Szene** auf Port 8810: Vollbild, 30 FPS, Auflösung passt sich automatisch an die Grafikkarte an.
+  - **Server-Rendering**: Die Szene wird einmal als nahtlose 20-s-Schleife gerendert (30 oder 60 FPS,
+  720p oder 1080p) – mit NVIDIA-GPU über Vulkan und NVENC, sonst auf der CPU. Danach läuft alles ohne Last.
 
 
-  - **Perspektiven**: Schreibtisch (Hauptansicht), Sofa, Server-Racks, Tresortür, NRZ-Wand – eigene in `data/perspectives.json`.
+  - **Stream für OBS**: `/stream/<perspektive>.ts` als Medienquelle, der Server kopiert nur.
 
 
-  - **Steuerung** unter `/control`: Perspektive und Stimmung live umschalten, alle offenen Szenen folgen sofort.
+  - **OBS-Paket**: Szenensammlung mit Startet gleich, Live, Pause, Technik und Ende, Einblendungen
+  mit Countdown und Bauchbinde, sieben Übergänge inklusive zwei Stinger (Bunkertor, NRZ-Blende).
 
 
-  - **Einbetten**: `?embed` für iframes, `?view=<id>` für eine feste Perspektive, `?fps=` und `?quality=` zum Sparen.
+  - **Perspektiven**: Schreibtisch, Sofa, Server-Reihe, Tresortür, NRZ-Wand – eigene in `data/perspectives.json`.
+
+
+  - **Webseiten**: `?embed` als iframe spielt die Schleife als Video ab.
 
 
   ## Erste Schritte
 
 
-  In OBS eine Browserquelle mit der App-Adresse anlegen (1920×1080). Die Steuerseite fragt nach
-  Benutzer `admin` und dem App-Passwort von umbrelOS.
+  Nach der Installation rendert die App die fehlenden Schleifen selbst (mit GPU in wenigen Minuten,
+  ohne GPU etwa 15 Minuten pro Perspektive in 1080p). Die Steuerung unter `/control` fragt nach
+  Benutzer `admin` und dem App-Passwort von umbrelOS; dort gibt es auch das OBS-Paket.
+
+
+  Für die GPU braucht das Gerät den NVIDIA-Treiber und das nvidia-container-toolkit.
 releaseNotes: >-
-  Erste Version: Bunker-Szene in Three.js mit Rust-Server, fünf Perspektiven,
-  Live-Steuerung.
+  Server-Rendering als nahtlose Schleife (Chromium + NVENC auf der
+  NVIDIA-GPU), Stream für OBS, OBS-Paket mit fünf Szenen, Einblendungen und
+  Stinger-Übergängen, aufgeräumte Szene mit einer Server-Reihe, neue
+  Steuerung.
 developer: nrz
 website: https://admin.git.zweers.ch/nicorenezweers/nrzWebcam
 submitter: nrz

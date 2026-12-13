@@ -1,6 +1,6 @@
 services:
-  # Injected by umbrelOS. Die Szene muss ohne umbrelOS-Login laden (OBS, iframes);
-  # settings.yml schaltet die Anmeldung ab, /control hat eine eigene.
+  # Injected by umbrelOS. Szene, Stream und Einblendungen muessen ohne umbrelOS-Login laden
+  # (OBS, iframes); settings.yml schaltet die Anmeldung ab, /control hat eine eigene.
   app_proxy:
     environment:
       APP_HOST: nrz-webcam_web_1
@@ -8,23 +8,33 @@ services:
     container_name: nrz-webcam_app_proxy_1
 
   web:
-    # Gepinntes Debian (Multi-Arch-Manifest). nrzWebcam ist kein eigenes Image: hooks/pre-start
-    # lädt das statische Programm (Webseite eingebettet) für die Architektur dieses Geräts aus
-    # dem nrzWebcam-Repo (Zweig umbrel, Tag umbrel-<version>) nach ${APP_DATA_DIR}/app.
-    image: debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+    # Gepinntes linuxserver/ffmpeg (Multi-Arch, ffmpeg mit NVENC/x264/VP9). nrzWebcam selbst ist
+    # kein eigenes Image: hooks/pre-start laedt das statische Programm (Seiten eingebettet) fuer
+    # die Architektur dieses Geraets aus dem nrzWebcam-Repo (Zweig umbrel, Tag umbrel-<version>).
+    image: lscr.io/linuxserver/ffmpeg@sha256:81b3bce203e02a7f8b1e031de6f54ad8581293ac3d85fb27bc9edd97c17913db
     container_name: nrz-webcam_web_1
     restart: unless-stopped
     init: true
+    # NVIDIA-GPU (NVENC), wenn vorhanden – siehe exports.sh
+    runtime: ${APP_NRZ_WEBCAM_DOCKER_RUNTIME:-runc}
     user: "1000:1000"
     read_only: true
     working_dir: /app
-    command: ["/app/nrzwebcam"]
+    entrypoint: ["/app/nrzwebcam"]
     stop_grace_period: 10s
     environment:
       - TZ=Europe/Zurich
       - NRZWEBCAM_ADDR=0.0.0.0:8810
       - NRZWEBCAM_DATA=/data
       - NRZWEBCAM_PASSWORD=${APP_PASSWORD}
+      - NRZWEBCAM_FFMPEG=/usr/local/bin/ffmpeg
+      # Render-Container (Chromium-DevTools) und wie er diesen Server erreicht
+      - NRZWEBCAM_RENDERER=nrz-webcam_renderer_1:9222
+      - NRZWEBCAM_SELF_URL=http://nrz-webcam_web_1:8810
+      # NVENC verwenden, wenn ffmpeg damit kodieren kann; "off" = nur CPU (x264)
+      - NRZWEBCAM_HWENC=auto
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
       - APP_VERSION=${APP_VERSION}
     volumes:
       - ${APP_DATA_DIR}/app:/app:ro
@@ -40,9 +50,51 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 15s
     logging:
       driver: json-file
       options:
         max-size: "5m"
         max-file: "3"
+
+  renderer:
+    # Headless-Chromium (gepinnt). Rechnet die Bunker-Schleifen Bild fuer Bild – nur nach einer
+    # Aenderung, sonst wartet es ohne Last. Mit NVIDIA ueber Vulkan auf der GPU, sonst SwiftShader.
+    image: chromedp/headless-shell@sha256:d37e2e4618c3c2616e71c17a22df2689c5c22ce526972fb759b60d009251832b
+    container_name: nrz-webcam_renderer_1
+    restart: unless-stopped
+    init: true
+    runtime: ${APP_NRZ_WEBCAM_DOCKER_RUNTIME:-runc}
+    shm_size: "1gb"
+    command:
+      - --use-angle=${APP_NRZ_WEBCAM_ANGLE:-swiftshader}
+      - --enable-features=Vulkan
+      - --enable-unsafe-swiftshader
+      - --ignore-gpu-blocklist
+      - --disable-background-timer-throttling
+      - --disable-renderer-backgrounding
+      - --disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable
+    environment:
+      - HOME=/tmp
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=graphics,utility
+      # Vulkan-Treiber: NVIDIA (mit GPU) oder SwiftShader (ohne) – exports.sh; dazu
+      # EGL/X11-Bibliotheken vom Geraet fuer den NVIDIA-Treiber (hooks/pre-start)
+      - VK_ICD_FILENAMES=${APP_NRZ_WEBCAM_VK_ICD:-/headless-shell/vk_swiftshader_icd.json}
+      - VK_DRIVER_FILES=${APP_NRZ_WEBCAM_VK_ICD:-/headless-shell/vk_swiftshader_icd.json}
+      - LD_LIBRARY_PATH=/gpu/lib
+    volumes:
+      - ${APP_DATA_DIR}/gpu:/gpu:ro
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "2"
