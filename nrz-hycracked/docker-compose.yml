@@ -9,7 +9,7 @@ services:
   # im Netz nrz-hycracked-net (Label hycracked.project=nrz-hycracked), skaliert sie und tauscht sie
   # bei Updates nach und nach aus. Braucht dafür den Docker-Socket (root, wie nrz-os).
   core:
-    image: localhost:8390/nicorenezweers/hycracked-core:3.2.0@sha256:128efdcf149f2148896ddb2df055767e5d00461bf897eaed4cc60b14211053ba
+    image: localhost:8390/nicorenezweers/hycracked-core:3.2.1@sha256:57cabe5f1d46f170c32562f1ab7bc07e8308fee616891610da739b8a203ec53c
     container_name: nrz-hycracked_core_1
     restart: unless-stopped
     init: true
