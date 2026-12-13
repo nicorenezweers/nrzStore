@@ -9,7 +9,7 @@ services:
   # im Netz nrz-hycracked-net (Label hycracked.project=nrz-hycracked), skaliert sie und tauscht sie
   # bei Updates nach und nach aus. Braucht dafür den Docker-Socket (root, wie nrz-os).
   core:
-    image: localhost:8390/nicorenezweers/hycracked-core:3.1.0@sha256:fa2bb4ce672d1d51e98c864f65bc4cd017e5ba61499a0f18214fc08e58b0beab
+    image: localhost:8390/nicorenezweers/hycracked-core:3.1.1@sha256:bf0a442a3429a4b4eb194d932ffd55127a2cce6c60eeb77eec7de2f101b3512d
     container_name: nrz-hycracked_core_1
     restart: unless-stopped
     init: true
@@ -23,7 +23,7 @@ services:
       - NETWORK_ADDRESS=${DEVICE_DOMAIN_NAME}:6660
       # Mit der Installation akzeptiert: https://aka.ms/MinecraftEULA
       - EULA=TRUE
-      - IMAGE_PROXY=localhost:8390/nicorenezweers/hycracked-proxy:3.1.0@sha256:f5d857989a91ab0cc78b9dc109577be9050afeea2704a152e582202b8c2a1f77
+      - IMAGE_PROXY=localhost:8390/nicorenezweers/hycracked-proxy:3.1.1@sha256:65291549ed540e132cf1e082cb825a7733590a24dc4a01916ccae1cc8ccb1a67
       - IMAGE_PUMPKIN=localhost:8390/nicorenezweers/hycracked-pumpkin:3.1.0@sha256:bdfacb963d01f859f35df517d6088040fdd4c7c779712663bcf2dd7514232c1e
       - TZ=Europe/Zurich
       - APP_VERSION=${APP_VERSION}
