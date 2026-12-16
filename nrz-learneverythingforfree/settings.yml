@@ -1,0 +1,5 @@
+dependencies: {}
+autoStart: true
+# Keine Konten: jeder soll ohne umbrelOS-Anmeldung lernen koennen.
+# Der Fortschritt liegt im Browser, auf dem Geraet wird nichts davon gespeichert.
+appProxyAuthEnabled: false

@@ -1,0 +1,66 @@
+manifestVersion: 1
+id: nrz-learneverythingforfree
+category: Developer
+name: LearnEverythingForFree
+version: "1.0.0"
+tagline: 48 Programmiersprachen kostenlos lernen - 40 Sprachen, ohne Konto
+icon: https://admin.git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-learneverythingforfree/icon.png
+port: 8820
+path: ""
+description: >-
+  LearnEverythingForFree ist die Lern-App hinter learneverythingforfree.com:
+  Programmieren lernen Level fuer Level, wie bei Duolingo, selbst in Rust
+  geschrieben (Dioxus, WebAssembly). Alles laeuft im Browser: kein Konto,
+  keine Anmeldung, der Fortschritt bleibt im Browser (localStorage). Der
+  Server liefert vorkomprimierte Dateien aus und zaehlt nur anonym, wie
+  viele Level abgeschlossen werden.
+
+
+  ## Was die App kann
+
+
+  - **48 Programmiersprachen** - von Python, JavaScript, Java, C#, Rust und
+  Go bis zu C, Zig, Fortran, COBOL, Assembler und Maschinencode. Jeder Kurs
+  startet bei null: Lektionen mit Beispielen, Uebungsrunden,
+  Welt-Pruefungen und Meisterpruefungen.
+
+
+  - **40 Sprachen** - alle EU-Sprachen und viele weitere, von Japanisch und
+  Chinesisch bis Arabisch und Hindi.
+
+
+  - **Link-Vorschau** - eigenes Vorschaubild fuer jede der 40 Sprachen und
+  jeden Kurs (Discord, WhatsApp, Telegram, Slack ...).
+
+
+  - **Suchmaschinenfreundlich** - statische Start- und Kursseiten pro
+  Sprache mit hreflang, strukturierten Daten, Sitemap und ads.txt.
+
+
+  - **Google AdSense** - Skript und dezente Anzeigenplaetze sind eingebaut;
+  die Datenschutzseite beschreibt die Werbung in allen 40 Sprachen.
+
+
+  - **Admin-Bereich** auf Port 8821 (Benutzer admin, das Passwort zeigt
+  umbrelOS) - anonyme Statistik, Tracking-Skript fuer die Web-Analyse und
+  Bestaetigungscodes fuer Google, Bing, Yandex, Naver und Baidu.
+
+
+  Zum Ausfuehren von Code im Rust-Kurs braucht der Browser Internet
+  (play.rust-lang.org). Auf dem Geraet speichert die App nur die
+  Einstellungen des Admin-Bereichs und die anonymen Zaehler.
+releaseNotes: >-
+  nrzStore: eigene App nrz-learneverythingforfree auf Port 8820 (Admin 8821)
+developer: nrz
+website: https://learneverythingforfree.com
+submitter: nrz
+submission: https://admin.git.zweers.ch/nicorenezweers/nrzStore
+repo: https://admin.git.zweers.ch/nicorenezweers/learneverythingforfree.com
+support: https://admin.git.zweers.ch/nicorenezweers/learneverythingforfree.com/issues
+dependencies:
+  - nrz-git
+defaultUsername: "admin"
+defaultPassword: "$APP_PASSWORD"
+# umbrelOS zeigt das echte APP_PASSWORD an (Anmeldung im Admin-Bereich auf Port 8821).
+deterministicPassword: true
+gallery: []
