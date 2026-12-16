@@ -36,6 +36,7 @@ Most apps download their program from nrzGit and depend on `nrz-git` (also in th
 | nrzAffine (`nrz-affine`) | http://100.78.107.162:8390/nicorenezweers/nrzAffine |
 | nrzNews (`nrz-rss`) | https://git.zweers.ch/nicorenezweers/nrzNews |
 | nrzLearn (`nrz-rust-learn`) | https://git.zweers.ch/nicorenezweers/nrzLearn |
+| LearnEverythingForFree (`nrz-learneverythingforfree`) | https://git.zweers.ch/nicorenezweers/learneverythingforfree.com |
 | nrzTube (`nrz-tube`) | https://git.zweers.ch/nicorenezweers/nrzTube |
 | nrzVPS (`nrz-vps`) | https://git.zweers.ch/nicorenezweers/nrzVPS |
 | nrzAtlas (`nrz-atlas`) | https://git.zweers.ch/nicorenezweers/nrzAtlas |
