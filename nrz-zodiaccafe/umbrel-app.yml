@@ -58,8 +58,13 @@ description: >-
   Der Reverse-Proxy für thezodiac.cafe zeigt auf Port 8750. Canonical und
   Sitemap nutzen https://thezodiac.cafe (änderbar über ZODIAC_SITE_URL).
 releaseNotes: >-
-  2.0.0: Tagesblog 1.12.2026-31.1.2027 in fuenf Sprachen mit Bildern,
-  Statistik-Dashboard und MCP-Server
+  2.0.0: Neuaufbau als Rust-Workspace mit Statistik-Dashboard und MCP-Server
+  für KI-Agenten. Neu ist der Tagesblog vom 1. Dezember 2026 bis 31. Januar
+  2027: jeden Tag ein Artikel in Deutsch, Englisch, Spanisch, Portugiesisch
+  und Hindi, mit eigenem Titelbild und Social-Vorschau, veröffentlicht
+  automatisch um 07:00 Uhr Ortszeit (Berlin, New York, Madrid, São Paulo,
+  Kolkata). Weiterhin: Kompatibilitäts-Check, Wiki, Mondkalender, Tests, 17
+  Sprachen, AdSense, Impressum und Datenschutz.
 developer: "nrz"
 website: "https://thezodiac.cafe"
 submitter: "nrz"
