@@ -2,7 +2,7 @@ manifestVersion: 1
 id: nrz-zodiaccafe
 category: "utilities"
 name: "thezodiac.cafe"
-version: "1.0.1"
+version: "2.0.0"
 tagline: "Sternzeichen, Kompatibilität, Heilsteine, Kräuter & Mondkalender – thezodiac.cafe"
 icon: "http://100.78.107.162:8390/nicorenezweers/nrzStore/raw/branch/main/nrz-zodiaccafe/icon.png"
 port: 8750
@@ -11,7 +11,8 @@ description: >-
   thezodiac.cafe (auf Deutsch „Das Sternzeichen Cafe") ist eine öffentliche,
   mehrsprachige Astrologie-Seite: schneller Kompatibilitäts-Check, Wiki für
   Sternzeichen, Heilsteine und Kräuter, Mondphasen-Kalender, Tests und Blog.
-  Komplett in Rust (axum + maud, nrzUI-Thema), ohne Datenbank.
+  Komplett in Rust (zodiac-core, zodiac-web, zodiac-mcp; axum + minijinja,
+  nrzUI-Thema).
 
 
   ## Was die App kann
@@ -33,11 +34,22 @@ description: >-
   Aszendent-Rechner.
 
 
+  - **Tagesblog** – jeden Tag vom 1. Dezember 2026 bis 31. Januar 2027 ein
+  eigener Artikel auf Deutsch, Englisch, Spanisch, Portugiesisch und Hindi, mit
+  Titelbild und Vorschau für soziale Netzwerke. Jeder Beitrag erscheint
+  automatisch um 07:00 Uhr Ortszeit (Berlin, New York, Madrid, São Paulo,
+  Kolkata).
+
+
   - **17 Sprachen und SEO** – hreflang, Sitemap, JSON-LD, eigene Vorschaubilder
   je Seite und Sprache, Arabisch von rechts nach links.
 
 
   - **Favoriten, Suche, Blog**, AdSense mit ads.txt, Impressum und Datenschutz.
+
+
+  - **Statistik und MCP** – cookielose Besucherstatistik (Dashboard und
+  MCP-Server für KI-Agenten nur innerhalb des Containers, nicht nach außen).
 
 
   ## Öffentliche Adresse
@@ -46,7 +58,13 @@ description: >-
   Der Reverse-Proxy für thezodiac.cafe zeigt auf Port 8750. Canonical und
   Sitemap nutzen https://thezodiac.cafe (änderbar über ZODIAC_SITE_URL).
 releaseNotes: >-
-  1.0.1: Impressum - Anschrift nach Paragraf 5 DDG zeilenweise.
+  2.0.0: Neuaufbau als Rust-Workspace mit Statistik-Dashboard und MCP-Server
+  für KI-Agenten. Neu ist der Tagesblog vom 1. Dezember 2026 bis 31. Januar
+  2027: jeden Tag ein Artikel in Deutsch, Englisch, Spanisch, Portugiesisch
+  und Hindi, mit eigenem Titelbild und Social-Vorschau, veröffentlicht
+  automatisch um 07:00 Uhr Ortszeit (Berlin, New York, Madrid, São Paulo,
+  Kolkata). Weiterhin: Kompatibilitäts-Check, Wiki, Mondkalender, Tests, 17
+  Sprachen, AdSense, Impressum und Datenschutz.
 developer: "nrz"
 website: "https://thezodiac.cafe"
 submitter: "nrz"

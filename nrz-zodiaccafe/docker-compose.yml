@@ -30,7 +30,10 @@ services:
       # Oeffentliche Seite (umbrel-app.yml: port) - Ziel des Reverse-Proxys fuer thezodiac.cafe
       - "8750:8750/tcp"
     volumes:
+      # Programm aus pre-start und dauerhafte Daten: Statistik-Datenbank, Admin-Token sowie
+      # content/, templates/ und static/, die beim Start aus dem Binary nach /data entpackt werden.
       - ${APP_DATA_DIR}/app:/app:ro
+      - ${APP_DATA_DIR}/data:/data
     tmpfs:
       - /tmp
     cap_drop:
@@ -42,7 +45,7 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 15s
     logging:
       driver: json-file
       options:

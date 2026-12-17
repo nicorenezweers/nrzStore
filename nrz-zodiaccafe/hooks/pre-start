@@ -45,6 +45,7 @@ download() {
 
 if [ "$(cat "${APP_DIR}/app/.release" 2>/dev/null || true)" != "${RELEASE}-${ARCH}" ]; then
   if ! download; then
+    # nrzGit nicht erreichbar: mit dem bisherigen Programm weiterlaufen statt gar nicht zu starten
     if [ -x "${APP_DIR}/app/zodiaccafe" ]; then
       echo "zodiaccafe: ${RELEASE} nicht von nrzGit (Port 8390) ladbar, bisherige Version bleibt" >&2
     else
@@ -53,3 +54,10 @@ if [ "$(cat "${APP_DIR}/app/.release" 2>/dev/null || true)" != "${RELEASE}-${ARC
     fi
   fi
 fi
+
+# Dauerhafte Daten (Statistik-Datenbank, Admin-Token) gehoeren dem Server-Benutzer 1000.
+# content/, templates/ und static/ entpackt das Binary bei jedem Start frisch aus sich selbst,
+# damit nach einem Update keine alten Dateien liegen bleiben.
+mkdir -p "${APP_DIR}/data"
+chown -R 1000:1000 "${APP_DIR}/data" 2>/dev/null || true
+rm -rf "${APP_DIR}/data/content" "${APP_DIR}/data/templates" "${APP_DIR}/data/static"
