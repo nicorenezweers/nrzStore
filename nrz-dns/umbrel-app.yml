@@ -2,8 +2,8 @@ manifestVersion: 1
 id: nrz-dns
 category: networking
 name: nrzNetwork
-version: "1.16.1"
-tagline: Netzwerk-Zentrale - DNS, Domains bei Cloudflare, NetBird, Reverse Proxy mit HTTPS
+version: "2.0.0"
+tagline: Netzwerk-Zentrale - DNS mit Werbeblocker, VPN je Container, Tailscale, Reverse Proxy
 icon: https://git.zweers.ch/nicorenezweers/nrzStore/raw/branch/main/nrz-dns/icon.png
 port: 8400
 path: ""
@@ -17,6 +17,21 @@ description: >-
 
 
   ## Was die App kann
+
+  - **VPN je Container** - NordVPN mit Token, jeder andere Anbieter mit
+  WireGuard-Datei. Fuer einzelne Container oder ganze Docker-Netze waehlen, ueber
+  welches VPN sie ins Internet gehen. Mit Kill Switch: ohne VPN kein Internet
+  statt der echten IP. Andere Geraete nutzen das VPN ueber einen HTTP-/
+  SOCKS5-Proxy.
+
+  - **Tailscale eingebaut** - einschalten, per Link anmelden, von ueberall auf
+  das Heimnetz zugreifen. Mit Exit Node und Heimnetz-Freigabe.
+
+  - **Verkehr** - ein- und ausgehend, getrennt nach echter IP und VPN, und
+  welcher Container oder welches Geraet ihn verursacht.
+
+  - **Netzwerkkarte** - alle Wege vom Internet bis zum Container und durchs VPN,
+  mit Zoomen, Ziehen, Suche und Filtern.
 
   - **Eigene Zonen** - A, AAAA, CNAME, MX, TXT, NS, SRV, PTR und CAA,
   Platzhalter wie *.dev, Import und Export von Zonendateien im BIND-Format.
@@ -46,8 +61,8 @@ description: >-
   Statistiken und Abfrageprotokoll ueber das Model Context Protocol
   (/mcp, mit Token); auf Wunsch auch Filter ein-/ausschalten und pausieren.
 
-  - **Reverse Proxy** - eigene Namen statt IP und Port, z. B. music.nrz.ch
-  statt 100.78.107.162:8350. nrzNetwork beantwortet den Namen selbst und reicht
+  - **Reverse Proxy** - eigene Namen statt IP und Port, z. B.
+  music.home.example statt 192.168.1.2:8350. nrzNetwork beantwortet den Namen selbst und reicht
   HTTP-Anfragen nach dem Namen an das Ziel weiter - ohne Port im Namen. Ein
   kleiner Waechter gibt Port 80 des Umbrel an den Proxy, solange er
   antwortet; die umbrelOS-Oberflaeche bleibt auf Port 80 erreichbar. Die
@@ -69,7 +84,8 @@ description: >-
   mit einem Schalter oeffentlich machen, ohne Ports zu oeffnen.
 
   - **Dieter (KI-Assistent)** - fragt, prueft und konfiguriert dein Netzwerk
-  ueber OpenRouter, Grok (xAI) oder die Claude CLI. Springt bei Problemen
+  ueber OpenRouter, Grok (xAI) oder die Claude CLI. Eigene Chat-Seite mit
+  allen Gespraechen, Antworten erscheinen live und lassen sich abbrechen. Springt bei Problemen
   mit DNS, Tunnel, NetBird, Proxy oder Zertifikat automatisch ein und
   berichtet, was er gefunden und behoben hat.
 
@@ -79,9 +95,9 @@ description: >-
   jedem Punkt, taeglichem Scan und Verlauf der Aenderungen.
 
   - **HTTPS fuer eigene Domains** - echtes Zertifikat von Let's Encrypt fuer
-  eine Domain bei Cloudflare (z. B. *.zweers.ch), Nachweis ueber das
+  eine Domain bei Cloudflare (z. B. *.example.com), Nachweis ueber das
   Cloudflare-API-Token - von aussen muss nichts erreichbar sein. Danach
-  oeffnen sich die Eintraege als https://music.zweers.ch ohne Warnung.
+  oeffnen sich die Eintraege als https://music.example.com ohne Warnung.
   Erneuert sich von selbst; das HTTPS von umbrelOS bleibt unberuehrt.
 
   - **Sperrseite** - gesperrte Seiten zeigen "Diese Seite wurde durch
@@ -120,7 +136,7 @@ description: >-
   DNS-Server eintragen (oder an einzelnen Geraeten in den
   Netzwerkeinstellungen). Die Geraete uebernehmen sie beim naechsten
   Verbinden. Dem Umbrel vorher im Router eine feste IP-Adresse geben.
-releaseNotes: "Umzug ueber MCP: alle Daten und Einstellungen exportieren und auf einem anderen nrzNetwork importieren. Reverse Proxy: unbekannte Namen (auch Tippfehler ohne Punkt) zeigen jetzt die eigene Fehlerseite statt der umbrelOS-Oberflaeche. Sicherheits-Updates der Bibliotheken."
+releaseNotes: "Grosses Update. Neu: VPN je Container oder Docker-Netz (NordVPN und jede WireGuard-Datei) mit Kill Switch, Tailscale eingebaut, Dashboard mit ein- und ausgehendem Verkehr nach echter IP und VPN, neue Netzwerkkarte mit Zoom und Suche, Chat-Seite fuer Dieter mit Abbrechen und allen Gespraechen. VPN und Tailscale sind aus, bis du sie einrichtest. Die Datenbank wird beim ersten Start erweitert - vorher am besten app-data/nrz-dns/data sichern."
 developer: nrz
 website: https://git.zweers.ch/nicorenezweers/nrzNetwork
 submitter: nrz

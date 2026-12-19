@@ -19,7 +19,9 @@ services:
     init: true
     # Host network and full privileges: the built-in NetBird gets a real
     # WireGuard interface (wt0, routing, all ports) and the built-in Cloudflare
-    # Tunnel reaches every device and port in the network.
+    # Tunnel reaches every device and port in the network. VPN per container
+    # (nrzvpn*, policy routing, kill switch), Tailscale (tailscale0) and the
+    # traffic figures (conntrack) need it too.
     network_mode: host
     privileged: true
     user: "0:0"
@@ -51,7 +53,8 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app:/app:ro
       - ${APP_DATA_DIR}/data:/data
-      # Docker page (containers, internal IPs, networks, logs - read only).
+      # Docker page and VPN assignment. nrzNetwork only changes Docker (its own
+      # networks) when that is switched on under VPN > Docker-Netze.
       - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
       test: ["CMD", "/app/nrzdns", "healthcheck"]
